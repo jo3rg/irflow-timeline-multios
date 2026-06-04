@@ -59,6 +59,46 @@ const config = {
     synopsis: "DFIR Timeline Analysis",
     description: "High-performance DFIR timeline viewer for CSV, TSV, XLSX, EVTX, Plaso, $MFT, and $J files.",
   },
+  win: {
+    // NSIS gives a Start-menu / per-user installer (.exe) — the standard
+    // distribution for most Windows apps. Portable produces a single-file
+    // standalone .exe that runs without installation (no admin needed) — useful
+    // for incident-response jump bags or running from a USB stick.
+    //
+    // The icon is a multi-resolution .ico (16/24/32/48/64/128/256) generated
+    // from assets/icon.svg — electron-builder picks the right frame for the
+    // installer, the executable, the Start-menu shortcut, and the uninstaller.
+    icon: "assets/icon.ico",
+    target: [
+      { target: "nsis", arch: ["x64", "arm64"] },
+      { target: "portable", arch: ["x64", "arm64"] },
+    ],
+    executableName: "irflow-timeline",
+    artifactName: "IRFlow-Timeline-${version}-${arch}.${ext}",
+    // SmartScreen: without a code-signing certificate Windows shows an "Unknown
+    // publisher" warning. The user (or release workflow) can supply a cert via
+    // CSC_LINK / CSC_KEY_PASSWORD env vars and electron-builder will sign
+    // automatically. We don't enforce signing here so dev builds still work.
+    signingHashAlgorithms: ["sha256"],
+  },
+  // NSIS installer config — TOP-LEVEL (sibling of win:/mac:/linux:), not nested
+  // inside win:. oneClick=false asks for an install path; perMachine=false makes
+  // it a per-user install (no UAC prompt) which is what most DFIR analysts
+  // running on a corporate image want. The bundled Hayabusa .exe lives under
+  // extraResources, which on Windows the installer puts next to the .exe (in
+  // the program files dir); Electron's app.getPath("userData") is
+  // %APPDATA%\irflow-timeline.
+  nsis: {
+    oneClick: false,
+    perMachine: false,
+    allowToChangeInstallationDirectory: true,
+    createDesktopShortcut: true,
+    createStartMenuShortcut: true,
+    shortcutName: "IRFlow Timeline",
+    // Don't delete the user's data directory on uninstall — DFIR analysts may
+    // have saved sessions / bookmarks / Sigma scan history there.
+    deleteAppDataOnUninstall: false,
+  },
   afterSign: "scripts/notarize.js",
   electronUpdaterCompatibility: ">=2.16",
   dmg: {

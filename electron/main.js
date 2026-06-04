@@ -59,7 +59,7 @@ function addRecentFile(filePath) {
 
 // ── Debug trace logger (shared singleton — see logger.js) ─────
 const { dbg, debugLogPath } = require("./logger");
-dbg("INIT", `IRFlow Timeline starting, debug log: ${debugLogPath}`);
+dbg("INIT", `IRFlow Timeline starting, debug log: ${debugLogPath()}`);
 
 // ── Global crash guards ──────────────────────────────────────────
 process.on("uncaughtException", (err) => {

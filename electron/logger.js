@@ -10,10 +10,34 @@ const path = require("path");
 const fs = require("fs");
 const os = require("os");
 
-const debugLogPath = path.join(os.homedir(), "tle-debug.log");
+// Lazily resolved: app.getPath("userData") throws until app is ready on macOS/Linux,
+// and isn't safe to call at module-import time when this module is required from
+// preload / worker contexts. The userData path differs per OS:
+//   macOS:   ~/Library/Application Support/irflow-timeline/
+//   Linux:   ~/.config/irflow-timeline/
+//   Windows: %APPDATA%\irflow-timeline\
+// os.tmpdir() is a safe fallback for very early import (e.g. workers spawned
+// before app is ready) — the file gets rotated/moved by Electron on first use.
+let _debugLogPath = null;
+function resolveDebugLogPath() {
+  if (_debugLogPath) return _debugLogPath;
+  try {
+    const { app } = require("electron");
+    if (app && typeof app.getPath === "function") {
+      _debugLogPath = path.join(app.getPath("userData"), "tle-debug.log");
+      return _debugLogPath;
+    }
+  } catch {}
+  _debugLogPath = path.join(os.tmpdir(), "tle-debug.log");
+  return _debugLogPath;
+}
+function getDebugLogPath() { return resolveDebugLogPath(); }
 
 // Rotate on startup: truncate if >5 MB to prevent unbounded growth
-try { if (fs.existsSync(debugLogPath) && fs.statSync(debugLogPath).size > 5 * 1024 * 1024) fs.writeFileSync(debugLogPath, ""); } catch {}
+try {
+  const p = resolveDebugLogPath();
+  if (fs.existsSync(p) && fs.statSync(p).size > 5 * 1024 * 1024) fs.writeFileSync(p, "");
+} catch {}
 
 let _logBuf = [];
 let _flushPending = false;
@@ -31,12 +55,12 @@ function _flushLog() {
   _flushPending = true;
   const chunk = _logBuf.join("\n") + "\n";
   _logBuf = [];
-  fs.appendFile(debugLogPath, chunk, () => { _flushPending = false; });
+  fs.appendFile(resolveDebugLogPath(), chunk, () => { _flushPending = false; });
 }
 
 function _flushLogSync() {
   if (!_logBuf.length) return;
-  try { fs.appendFileSync(debugLogPath, _logBuf.join("\n") + "\n"); } catch {}
+  try { fs.appendFileSync(resolveDebugLogPath(), _logBuf.join("\n") + "\n"); } catch {}
   _logBuf = [];
 }
 
@@ -46,4 +70,4 @@ function _flushLogSync() {
 setInterval(_flushLog, 2000).unref();
 process.on("exit", _flushLogSync);
 
-module.exports = { dbg, debugLogPath };
+module.exports = { dbg, debugLogPath: getDebugLogPath };

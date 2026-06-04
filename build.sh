@@ -29,6 +29,27 @@ check_cmd() {
     fi
 }
 
+# If we're on Windows, prefer the .ps1 scripts. They handle PATH quirks
+# (PROCESSOR_ARCHITECTURE, .exe extension, `py` vs `python3`) that the .sh
+# version doesn't. This branch only fires when build.sh is invoked from
+# Git Bash / WSL on a Windows host.
+if [ "$HOST_OS" = "MINGW"* ] || [ "$HOST_OS" = "MSYS"* ] || [ "$HOST_OS" = "CYGWIN"* ]; then
+    if command -v pwsh &> /dev/null; then
+        echo "💡 Detected PowerShell on this Windows host — forwarding to bundle-hayabusa.ps1 / bundle-bmc-tools.ps1"
+        BUNDLE_HAYABUSA="pwsh scripts/bundle-hayabusa.ps1"
+        BUNDLE_BMC="pwsh scripts/bundle-bmc-tools.ps1"
+    else
+        echo "⚠️  PowerShell (pwsh) not found. The .sh bundle scripts work under Git Bash but"
+        echo "   the .ps1 versions handle Windows-specific quirks better."
+        echo "   Install with: winget install Microsoft.PowerShell"
+        BUNDLE_HAYABUSA="bash scripts/bundle-hayabusa.sh"
+        BUNDLE_BMC="bash scripts/bundle-bmc-tools.sh"
+    fi
+else
+    BUNDLE_HAYABUSA="bash scripts/bundle-hayabusa.sh"
+    BUNDLE_BMC="bash scripts/bundle-bmc-tools.sh"
+fi
+
 # Pick the right install command + message per platform. The macOS hint is
 # `brew install ...`; on Linux we just point at the distro's package manager
 # without auto-installing (some envs forbid sudo) — the analyst can re-run.
@@ -87,7 +108,7 @@ echo ""
 
 # Rebuild native modules (better-sqlite3) for Electron
 echo "🔧 Rebuilding native modules for Electron..."
-npx electron-rebuild -f -w better-sqlite3 2>&1 | tail -3
+npx @electron/rebuild -f -w better-sqlite3 2>&1 | tail -3
 echo ""
 
 # Build choice — show the targets that actually make sense for this host.
@@ -107,7 +128,8 @@ case "$HOST_OS" in
         ;;
     MINGW*|MSYS*|CYGWIN*)
         echo "  3) NSIS installer (Windows)"
-        echo "  4) Portable .exe"
+        echo "  4) Portable .exe (Windows)"
+        echo "  5) Both NSIS + portable"
         ;;
 esac
 echo ""
@@ -154,6 +176,7 @@ case "$choice" in
                 npx electron-builder --win nsis
                 echo ""
                 echo "✅ NSIS installer is in: release/"
+                ls -la release/*.exe 2>/dev/null
                 ;;
         esac
         ;;
@@ -177,15 +200,17 @@ case "$choice" in
                 echo "  (use 'sudo apt install -f' afterward if any deps are missing)"
                 ;;
             MINGW*|MSYS*|CYGWIN*)
-                npm run dist
+                npm run bundle:tools:ps1
+                npm run dist:nsis
                 echo ""
-                echo "✅ Installer is in: release/"
+                echo "✅ NSIS installer is in: release/"
+                ls -la release/*.exe 2>/dev/null
                 ;;
         esac
         ;;
     5)
         echo ""
-        echo "🔨 Building renderer + packaging universal target..."
+        echo "🔨 Building renderer + packaging universal/portable target..."
         case "$HOST_OS" in
             Darwin)
                 npm run dist:universal
@@ -199,6 +224,14 @@ case "$choice" in
                 echo ""
                 echo "✅ Artifacts are in: release/"
                 ls -la release/ | head
+                ;;
+            MINGW*|MSYS*|CYGWIN*)
+                npm run bundle:tools:ps1
+                echo "Building both NSIS + portable..."
+                npx electron-builder --win nsis portable
+                echo ""
+                echo "✅ Artifacts are in: release/"
+                ls -la release/*.exe 2>/dev/null
                 ;;
         esac
         ;;
