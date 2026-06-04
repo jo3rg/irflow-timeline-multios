@@ -37,7 +37,7 @@ export default function FilterBar({
     return () => window.removeEventListener("keydown", onKey);
   }, [regexPaletteOpen]);
 
-  const tb = { display: "flex", alignItems: "center", gap: 5, padding: "5px 12px", background: "transparent", color: th.textDim, border: "none", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: "-apple-system,sans-serif", whiteSpace: "nowrap" };
+  const tb = { display: "flex", alignItems: "center", gap: 5, padding: "5px 12px", background: "transparent", color: th.textDim, border: "none", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", whiteSpace: "nowrap" };
 
   return (
     <>
@@ -65,7 +65,7 @@ export default function FilterBar({
         <Tooltip content={ct?.searchHighlight ? "Highlight mode — showing all rows, highlighting matches" : "Filter mode — hiding non-matching rows"}>
           <button onClick={() => ct && up("searchHighlight", !ct.searchHighlight)}
             aria-label={ct?.searchHighlight ? "Switch to filter mode" : "Switch to highlight mode"}
-            style={{ background: ct?.searchHighlight ? `${th.warning}33` : "none", border: ct?.searchHighlight ? `1px solid ${th.warning}66` : "1px solid transparent", color: ct?.searchHighlight ? th.warning : th.textMuted, cursor: "pointer", fontSize: 10, padding: "1px 5px", borderRadius: 3, fontFamily: "-apple-system,sans-serif", whiteSpace: "nowrap" }}>
+            style={{ background: ct?.searchHighlight ? `${th.warning}33` : "none", border: ct?.searchHighlight ? `1px solid ${th.warning}66` : "1px solid transparent", color: ct?.searchHighlight ? th.warning : th.textMuted, cursor: "pointer", fontSize: 10, padding: "1px 5px", borderRadius: 3, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", whiteSpace: "nowrap" }}>
             {ct?.searchHighlight ? "HL" : "FL"}
           </button>
         </Tooltip>
@@ -99,7 +99,7 @@ export default function FilterBar({
             <div onClick={() => setRegexPaletteOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 149 }} />
             <div style={{ position: "absolute", top: "100%", right: 0, marginTop: 6, background: th.modalBg + "f2", border: `1px solid ${th.glassBorder}`, borderRadius: 10, backdropFilter: "blur(20px) saturate(180%)", WebkitBackdropFilter: "blur(20px) saturate(180%)", padding: "6px 0", zIndex: 150, boxShadow: "0 12px 40px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04) inset", minWidth: 260, maxHeight: "70vh", overflow: "auto", animation: "tle-modal-in var(--m-modal) var(--ease-out)" }}>
               <div style={{ padding: "4px 12px 6px", borderBottom: `1px solid ${th.border}`, marginBottom: 4 }}>
-                <span style={{ fontSize: 10, fontWeight: 600, color: th.textDim, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" }}>Forensic Regex Patterns</span>
+                <span style={{ fontSize: 10, fontWeight: 600, color: th.textDim, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Forensic Regex Patterns</span>
               </div>
               {[
                 { label: "IPv4 Address", pattern: "\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b", icon: "IP" },
@@ -131,7 +131,7 @@ export default function FilterBar({
                 }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = th.btnBg; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
-                  style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "5px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                  style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "5px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   <span style={{ width: 22, textAlign: "center", fontSize: 9, fontWeight: 700, color: th.accent, fontFamily: "'SF Mono',Menlo,monospace", flexShrink: 0 }}>{item.icon}</span>
                   <span style={{ flex: 1 }}>{item.label}</span>
                   <span style={{ color: th.textMuted, fontSize: 9, fontFamily: "'SF Mono',Menlo,monospace", maxWidth: 120, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={item.pattern}>{item.pattern.length > 18 ? item.pattern.slice(0, 18) + "..." : item.pattern}</span>

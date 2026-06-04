@@ -46,7 +46,7 @@ export default function StatusBar({
   const Sdiv = () => <span style={{ width: 1, height: 12, background: th.border, display: "inline-block" }} />;
 
   return (
-    <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 12px", background: th.toolbarBg, backdropFilter: "blur(20px) saturate(180%)", WebkitBackdropFilter: "blur(20px) saturate(180%)", borderTop: `1px solid ${th.glassBorder}`, fontSize: 11, color: th.textDim, flexShrink: 0, fontFamily: "-apple-system, sans-serif" }}>
+    <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 12px", background: th.toolbarBg, backdropFilter: "blur(20px) saturate(180%)", WebkitBackdropFilter: "blur(20px) saturate(180%)", borderTop: `1px solid ${th.glassBorder}`, fontSize: 11, color: th.textDim, flexShrink: 0, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <Tooltip content={ct.filePath ? `Double-click to copy: ${ct.filePath}` : ct.name}>
           <span style={{ color: th.accent, fontWeight: 500, cursor: "pointer", maxWidth: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "inline-block", verticalAlign: "middle" }}

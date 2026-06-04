@@ -168,8 +168,8 @@ export default function IocModal() {
         {/* Header */}
         <div style={{ padding: "16px 20px 12px", borderBottom: `1px solid ${th.border}`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
-            <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Known-Bad IOC Matching</h3>
-            <p style={{ margin: "3px 0 0", color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>Load an IOC list and auto-tag every matching row</p>
+            <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Known-Bad IOC Matching</h3>
+            <p style={{ margin: "3px 0 0", color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Load an IOC list and auto-tag every matching row</p>
           </div>
           <button onClick={() => {
             if (vtEnriching && vtRequestId) tle.vtCancel(vtRequestId);
@@ -188,7 +188,7 @@ export default function IocModal() {
             {/* VirusTotal API Key Config */}
             <div style={{ background: th.bgAlt, borderRadius: 6, border: `1px solid ${th.border}`, overflow: "hidden" }}>
               <button onClick={() => setModal((p) => ({ ...p, vtConfigExpanded: !vtConfigExpanded }))}
-                style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "8px 12px", background: "none", border: "none", color: th.text, fontSize: 12, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "8px 12px", background: "none", border: "none", color: th.text, fontSize: 12, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                 <span style={{ width: 8, height: 8, borderRadius: "50%", background: vtKeyStatus?.hasKey ? th.success : th.textMuted, flexShrink: 0 }} />
                 <span style={{ fontWeight: 500 }}>VirusTotal</span>
                 <span style={{ color: th.textMuted, fontSize: 11, marginLeft: "auto" }}>{vtConfigExpanded ? "Hide" : "Configure"}</span>
@@ -281,7 +281,7 @@ export default function IocModal() {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {Object.entries(categories).map(([cat, count]) => {
                     const clr = /^(IPv[46]|Domain|Email|URL|Crypto|User_Agent|Phone|Payment)/.test(cat) ? th.accent : /^(SHA|MD5)/.test(cat) ? th.warning : cat === "Other" ? th.textMuted : th.sev.custom;
-                    return <span key={cat} style={{ padding: "2px 8px", background: `${clr}22`, border: `1px solid ${clr}44`, borderRadius: 4, fontSize: 11, color: clr, fontFamily: "-apple-system, sans-serif" }}>{cat.replace(/_/g, " ")}: {count}</span>;
+                    return <span key={cat} style={{ padding: "2px 8px", background: `${clr}22`, border: `1px solid ${clr}44`, borderRadius: 4, fontSize: 11, color: clr, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{cat.replace(/_/g, " ")}: {count}</span>;
                   })}
                 </div>
               </div>
@@ -474,15 +474,15 @@ export default function IocModal() {
             <div style={{ display: "flex", gap: 8 }}>
               <div style={{ flex: 1, padding: "10px 14px", background: results.matchedCount > 0 ? `${th.danger}22` : th.bgAlt, border: `1px solid ${results.matchedCount > 0 ? th.danger + "44" : th.border}`, borderRadius: 8, textAlign: "center" }}>
                 <div style={{ fontSize: 22, fontWeight: 700, color: results.matchedCount > 0 ? th.danger : th.textDim }}>{results.matchedCount != null ? formatNumber(results.matchedCount) : "\u2014"}</div>
-                <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{results.matchedCount != null ? "matching rows" : "re-scan for count"}</div>
+                <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{results.matchedCount != null ? "matching rows" : "re-scan for count"}</div>
               </div>
               <div style={{ flex: 1, padding: "10px 14px", background: foundCount > 0 ? `${th.warning}22` : th.bgAlt, border: `1px solid ${foundCount > 0 ? th.warning + "44" : th.border}`, borderRadius: 8, textAlign: "center" }}>
                 <div style={{ fontSize: 22, fontWeight: 700, color: foundCount > 0 ? th.warning : th.textDim }}>{foundCount}</div>
-                <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>IOCs hit</div>
+                <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>IOCs hit</div>
               </div>
               <div style={{ flex: 1, padding: "10px 14px", background: th.bgAlt, border: `1px solid ${th.border}`, borderRadius: 8, textAlign: "center" }}>
                 <div style={{ fontSize: 22, fontWeight: 700, color: th.textDim }}>{missedCount}</div>
-                <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>IOCs not found</div>
+                <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>IOCs not found</div>
               </div>
             </div>
 
@@ -500,7 +500,7 @@ export default function IocModal() {
                       border: `1px solid ${vtFilterVerdict === card.filter ? card.color + "66" : th.border}`, borderRadius: 6, textAlign: "center",
                       cursor: hasVtData ? "pointer" : "default", transition: "all var(--m-base)", opacity: hasVtData ? 1 : 0.5 }}>
                     <div style={{ fontSize: 18, fontWeight: 700, color: card.count > 0 ? card.color : th.textDim }}>{hasVtData ? card.count : "\u2014"}</div>
-                    <div style={{ fontSize: 9, color: card.count > 0 ? card.color : th.textMuted, fontFamily: "-apple-system, sans-serif" }}>VT {card.label}</div>
+                    <div style={{ fontSize: 9, color: card.count > 0 ? card.color : th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>VT {card.label}</div>
                   </button>
                 ))}
               </div>
@@ -610,7 +610,7 @@ export default function IocModal() {
                       <button key={s.key} onClick={() => setModal((p) => ({ ...p, vtSortBy: s.key }))}
                         style={{ fontSize: 10, padding: "1px 6px", borderRadius: 3, border: `1px solid ${vtSortBy === s.key ? th.accent + "66" : th.border}`,
                           background: vtSortBy === s.key ? `${th.accent}22` : "transparent", color: vtSortBy === s.key ? th.accent : th.textMuted,
-                          cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>{s.label}</button>
+                          cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{s.label}</button>
                     ))}
                   </div>
                 )}
@@ -628,7 +628,7 @@ export default function IocModal() {
                   <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "5px 10px", borderBottom: relExpanded ? "none" : `1px solid ${th.border}22`, background: i % 2 === 0 ? "transparent" : `${th.bgAlt}44` }}>
                     <span style={{ width: 8, height: 8, borderRadius: "50%", flexShrink: 0, background: ioc.hits > 0 ? th.danger : th.textMuted, opacity: ioc.hits > 0 ? 1 : 0.4 }} />
                     <span style={{ flex: 1, fontFamily: "'SF Mono', Menlo, monospace", fontSize: 11, color: ioc.hits > 0 ? th.text : th.textMuted, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={ioc.raw}>{ioc.raw}</span>
-                    <span style={{ fontSize: 9, padding: "1px 6px", borderRadius: 3, flexShrink: 0, fontFamily: "-apple-system, sans-serif",
+                    <span style={{ fontSize: 9, padding: "1px 6px", borderRadius: 3, flexShrink: 0, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif',
                       background: /^(IPv[46]|Domain|Email|URL|Crypto|User_Agent|Phone|Payment)/.test(ioc.category) ? `${th.accent}20` : /^(SHA|MD5)/.test(ioc.category) ? `${th.warning}20` : ioc.category === "Other" ? `${th.textMuted}20` : `${th.sev.custom}20`,
                       color: /^(IPv[46]|Domain|Email|URL|Crypto|User_Agent|Phone|Payment)/.test(ioc.category) ? th.accent : /^(SHA|MD5)/.test(ioc.category) ? th.warning : ioc.category === "Other" ? th.textMuted : th.sev.custom,
                     }}>{ioc.category.replace(/_/g, " ")}</span>

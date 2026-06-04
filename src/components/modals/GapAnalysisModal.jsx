@@ -34,7 +34,7 @@ export default function GapAnalysisModal() {
     };
   }, []);
 
-  const labelStyle = { display: "block", fontSize: 10, color: th.textDim, marginBottom: 3, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" };
+  const labelStyle = { display: "block", fontSize: 10, color: th.textDim, marginBottom: 3, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' };
   const fgStyle = { marginBottom: 10 };
   const slStyle = { width: "100%", padding: "6px 8px", background: th.bgInput, border: `1px solid ${th.btnBorder}`, borderRadius: 6, color: th.text, fontSize: 12, outline: "none", fontFamily: "inherit" };
 
@@ -162,7 +162,7 @@ export default function GapAnalysisModal() {
               fullWidth={false}
               style={{ width: 70 }}
             />
-            <span style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>minutes</span>
+            <span style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>minutes</span>
           </div>
         </div>
         {modal.error && <div style={{ color: th.danger, fontSize: 11, padding: "8px 10px", background: `${th.danger}15`, borderRadius: 6, marginBottom: 10 }}>Error: {modal.error}</div>}
@@ -170,7 +170,7 @@ export default function GapAnalysisModal() {
 
       {phase === "loading" && (
         <div style={{ textAlign: "center", padding: 40 }}>
-          <div style={{ color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>Analyzing timeline for gaps &gt;{gapThreshold}m...</div>
+          <div style={{ color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Analyzing timeline for gaps &gt;{gapThreshold}m...</div>
         </div>
       )}
 
@@ -182,8 +182,8 @@ export default function GapAnalysisModal() {
             { val: data.totalEvents.toLocaleString(), label: "total events", color: th.textDim },
           ].map((c, i) => (
             <div key={i} style={{ flex: 1, textAlign: "center", padding: "12px 8px", background: th.panelBg, borderRadius: 8, border: `1px solid ${th.border}` }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: c.color, fontFamily: "-apple-system, sans-serif" }}>{c.val}</div>
-              <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2, fontFamily: "-apple-system, sans-serif" }}>{c.label}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: c.color, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.val}</div>
+              <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.label}</div>
             </div>
           ))}
         </div>
@@ -195,7 +195,7 @@ export default function GapAnalysisModal() {
               <div key={s.idx} style={rowStyle(i)} onClick={() => zoomTo(s.from, s.to)}
                 onMouseEnter={(e) => e.currentTarget.style.background = th.rowHover}
                 onMouseLeave={(e) => e.currentTarget.style.background = i % 2 === 0 ? "transparent" : th.rowAlt}>
-                <span style={{ padding: "1px 8px", borderRadius: 3, fontSize: 10, fontWeight: 600, color: "#fff", background: [th.sev.info, th.sev.clean, th.sev.custom, th.sev.high, th.sev.med, th.sev.critical, th.sev.critical, th.sev.low][(s.idx - 1) % 8], fontFamily: "-apple-system, sans-serif" }}>Session {s.idx}</span>
+                <span style={{ padding: "1px 8px", borderRadius: 3, fontSize: 10, fontWeight: 600, color: "#fff", background: [th.sev.info, th.sev.clean, th.sev.custom, th.sev.high, th.sev.med, th.sev.critical, th.sev.critical, th.sev.low][(s.idx - 1) % 8], fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Session {s.idx}</span>
                 <span style={{ color: th.textDim, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.from} {"\u2014"} {s.to}</span>
                 <span style={{ color: th.textMuted, fontSize: 10, whiteSpace: "nowrap" }}>{s.eventCount.toLocaleString()} events</span>
                 <span style={{ color: th.accent, fontSize: 10, fontWeight: 600, whiteSpace: "nowrap" }}>{fmtDur(s.durationMinutes)}</span>
@@ -222,7 +222,7 @@ export default function GapAnalysisModal() {
         )}
 
         {modal.tagged && (
-          <div style={{ padding: "8px 12px", background: `${th.success}15`, border: `1px solid ${th.success}33`, borderRadius: 6, color: th.success, fontSize: 11, fontFamily: "-apple-system, sans-serif", marginBottom: 10 }}>
+          <div style={{ padding: "8px 12px", background: `${th.success}15`, border: `1px solid ${th.success}33`, borderRadius: 6, color: th.success, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 10 }}>
             Tagged {modal.taggedCount?.toLocaleString()} rows across {data.sessions.length} sessions
           </div>
         )}

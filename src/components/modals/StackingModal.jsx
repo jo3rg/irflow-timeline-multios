@@ -93,7 +93,7 @@ export default function StackingModal() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="1.5" strokeLinecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="18" x2="10" y2="18"/></svg>
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.3px" }}>Value Frequency Analysis</h3>
+                <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.3px" }}>Value Frequency Analysis</h3>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 2 }}>
                   <select value={colName} onChange={(e) => {
                     setModal((p) => ({ ...p, colName: e.target.value, loading: true, filterText: "" }));
@@ -104,7 +104,7 @@ export default function StackingModal() {
                 </div>
               </div>
             </div>
-            <button onClick={() => setModal(null)} style={{ width: 24, height: 24, borderRadius: 12, background: th.textMuted + "15", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 13, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", justifyContent: "center", transition: "all var(--m-base)" }}
+            <button onClick={() => setModal(null)} style={{ width: 24, height: 24, borderRadius: 12, background: th.textMuted + "15", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", justifyContent: "center", transition: "all var(--m-base)" }}
               onMouseEnter={(ev) => { ev.currentTarget.style.background = (th.danger) + "33"; ev.currentTarget.style.color = th.danger; }}
               onMouseLeave={(ev) => { ev.currentTarget.style.background = th.textMuted + "15"; ev.currentTarget.style.color = th.textMuted; }}>{"\u2715"}</button>
           </div>
@@ -120,7 +120,7 @@ export default function StackingModal() {
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={s.color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.6, flexShrink: 0 }}><path d={s.icon}/></svg>
                   <div>
                     <div style={{ fontSize: 16, fontWeight: 600, color: th.text, fontFamily: "'SF Mono',Menlo,monospace", letterSpacing: "-0.5px" }}>{formatNumber(s.val)}</div>
-                    <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" }}>{s.label}</div>
+                    <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{s.label}</div>
                   </div>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export default function StackingModal() {
               const ns = sortBy === "count" ? "value" : "count";
               setModal((p) => ({ ...p, sortBy: ns, loading: true }));
               reloadStack(colName, ns);
-            }} style={{ padding: "3px 10px", background: th.btnBg, border: `1px solid ${th.btnBorder}`, borderRadius: 6, color: th.textDim, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system,sans-serif", whiteSpace: "nowrap" }}>
+            }} style={{ padding: "3px 10px", background: th.btnBg, border: `1px solid ${th.btnBorder}`, borderRadius: 6, color: th.textDim, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", whiteSpace: "nowrap" }}>
               {sortBy === "count" ? "Count \u2193" : "A\u2192Z"}
             </button>
             <button onClick={() => {
@@ -146,13 +146,13 @@ export default function StackingModal() {
                 lines.push(`${v.val ?? "(empty)"}\t${v.cnt}\t${p}%`);
               }
               navigator.clipboard?.writeText?.(lines.join("\n"));
-            }} style={{ padding: "3px 10px", background: th.btnBg, border: `1px solid ${th.btnBorder}`, borderRadius: 6, color: th.textDim, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system,sans-serif", whiteSpace: "nowrap" }}>
+            }} style={{ padding: "3px 10px", background: th.btnBg, border: `1px solid ${th.btnBorder}`, borderRadius: 6, color: th.textDim, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", whiteSpace: "nowrap" }}>
               Copy
             </button>
           </div>
         </div>
         {/* Table header */}
-        <div style={{ display: "flex", padding: "6px 20px", borderBottom: `1px solid ${th.border}33`, background: `${th.bgAlt}cc`, fontSize: 9, color: th.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system,sans-serif" }}>
+        <div style={{ display: "flex", padding: "6px 20px", borderBottom: `1px solid ${th.border}33`, background: `${th.bgAlt}cc`, fontSize: 9, color: th.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>
           <span style={{ width: 40, flexShrink: 0, textAlign: "right", paddingRight: 10 }}>#</span>
           <span style={{ width: vw, flexShrink: 0, position: "relative" }}>
             Value
@@ -169,13 +169,13 @@ export default function StackingModal() {
           {modal.loading ? (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: 40, flexDirection: "column", gap: 8 }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="1.5" strokeLinecap="round"><line x1="4" y1="6" x2="20" y2="6" opacity="0.3"/><line x1="4" y1="12" x2="16" y2="12" opacity="0.5"/><line x1="4" y1="18" x2="10" y2="18" opacity="0.7"/></svg>
-              <span style={{ color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>Loading...</span>
+              <span style={{ color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Loading...</span>
             </div>
           ) : modal.error ? (
             <div style={{ padding: 20 }}><ErrorState message={modal.error} /></div>
           ) : displayed.length === 0 ? (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: 40 }}>
-              <span style={{ color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>{filterText ? "No matching values" : "No data"}</span>
+              <span style={{ color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{filterText ? "No matching values" : "No data"}</span>
             </div>
           ) : displayed.map((v, i) => {
             const pct = data.totalRows > 0 ? (v.cnt / data.totalRows) * 100 : 0;
@@ -208,7 +208,7 @@ export default function StackingModal() {
           })}
         </div>
         {/* Footer — glass */}
-        <div style={{ padding: "10px 20px", borderTop: `1px solid ${th.border}22`, display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0, background: `linear-gradient(135deg, ${th.panelBg}ee, ${th.modalBg}dd)`, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", fontSize: 11, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+        <div style={{ padding: "10px 20px", borderTop: `1px solid ${th.border}22`, display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0, background: `linear-gradient(135deg, ${th.panelBg}ee, ${th.modalBg}dd)`, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", fontSize: 11, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
           <span>{filterText ? `${formatNumber(displayed.length)} of ${formatNumber(data.totalUnique)} values shown` : `${formatNumber(data.totalUnique)} unique values`}{data.truncated ? <span style={{ color: th.warning, marginLeft: 6 }}>(top 10k)</span> : ""}</span>
           <span style={{ color: th.textDim, fontSize: 10 }}>Click row to filter</span>
         </div>

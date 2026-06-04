@@ -211,8 +211,8 @@ export default function TimestompingModal() {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={th.warning} strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="10" fill={(th.warning) + "18"}/><polyline points="12 6 12 12 16 14"/><circle cx="19" cy="5" r="2" fill={th.danger} stroke="none"/></svg>
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.01em" }}>Timestomp Indicator Review</h3>
-              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>Score likely timestomp indicators from SI &lt; FN plus NTFS confidence heuristics</p>
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.01em" }}>Timestomp Indicator Review</h3>
+              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Score likely timestomp indicators from SI &lt; FN plus NTFS confidence heuristics</p>
             </div>
           </div>
           <button onClick={() => setModal(null)} style={{ background: "none", border: "none", color: th.textMuted, fontSize: 18, cursor: "pointer", padding: "4px 8px", lineHeight: 1 }}>{"\u2715"}</button>
@@ -225,7 +225,7 @@ export default function TimestompingModal() {
               <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg, ${th.warning}33, ${th.warning}11)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <div style={{ width: 20, height: 20, border: `2px solid ${th.warning}`, borderTopColor: "transparent", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
               </div>
-              <span style={{ color: th.textDim, fontSize: 13, fontFamily: "-apple-system, sans-serif" }}>Scoring timestomp indicators...</span>
+              <span style={{ color: th.textDim, fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Scoring timestomp indicators...</span>
             </div>
           )}
 
@@ -242,8 +242,8 @@ export default function TimestompingModal() {
               <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg, ${th.success}33, ${th.success}11)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={th.success} strokeWidth="2" strokeLinecap="round"><path d="M20 6L9 17l-5-5"/></svg>
               </div>
-              <span style={{ color: th.textDim, fontSize: 13, fontFamily: "-apple-system, sans-serif" }}>No $MFT timestomp indicators detected</span>
-              <span style={{ color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif", maxWidth: 460, textAlign: "center", lineHeight: 1.5 }}>SI&lt;FN catches incomplete stomps only; a full-copy $SI==$FN zeroed stomp, or one that also rewrites $FN, is not detectable from $MFT alone. Open a Sysmon EVTX (EID 2) and USN ($J) companion tab to corroborate.</span>
+              <span style={{ color: th.textDim, fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>No $MFT timestomp indicators detected</span>
+              <span style={{ color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', maxWidth: 460, textAlign: "center", lineHeight: 1.5 }}>SI&lt;FN catches incomplete stomps only; a full-copy $SI==$FN zeroed stomp, or one that also rewrites $FN, is not detectable from $MFT alone. Open a Sysmon EVTX (EID 2) and USN ($J) companion tab to corroborate.</span>
             </div>
           )}
 
@@ -269,12 +269,12 @@ export default function TimestompingModal() {
                       <span title="$STANDARD_INFORMATION ($SI / 0x10) is attacker-settable; $FILE_NAME ($FN / 0x30) is OS-maintained but a full-copy $SI==$FN stomp leaves no $MFT mismatch. Corroborate with Sysmon EID 2 + USN." style={{ padding: "2px 9px", borderRadius: 999, fontSize: 9, fontWeight: 600, letterSpacing: "0.03em", color: th.textMuted, background: `${th.border}22`, border: `1px solid ${th.border}33`, cursor: "help" }}>$SI-derived</span>
                       {v.severityScore > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>score {v.severityScore}/100</span>}
                     </div>
-                    <div style={{ fontSize: 12, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4, marginBottom: 6 }}>{v.headline}</div>
-                    <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", lineHeight: 1.5 }}>{v.narrative}</div>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4, marginBottom: 6 }}>{v.headline}</div>
+                    <div style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.5 }}>{v.narrative}</div>
                     {(v.factors?.length ?? 0) > 0 && (
                       <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", gap: 6 }}>
                         {v.factors.map((f, i) => (
-                          <span key={i} title={f.detail} style={{ padding: "3px 8px", borderRadius: 8, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif", color: f.severity === "high" ? th.danger : f.severity === "medium" ? th.warning : th.textDim, background: `${th.border}22`, border: `1px solid ${th.border}33`, cursor: "help" }}>{f.label}</span>
+                          <span key={i} title={f.detail} style={{ padding: "3px 8px", borderRadius: 8, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: f.severity === "high" ? th.danger : f.severity === "medium" ? th.warning : th.textDim, background: `${th.border}22`, border: `1px solid ${th.border}33`, cursor: "help" }}>{f.label}</span>
                         ))}
                       </div>
                     )}
@@ -290,7 +290,7 @@ export default function TimestompingModal() {
                       <div style={{ marginTop: 10, paddingTop: 8, borderTop: `1px solid ${th.border}22`, display: "flex", flexWrap: "wrap", gap: 8 }}>
                         <span style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", width: "100%" }}>Coverage</span>
                         {v.coverage.map((c, i) => (
-                          <span key={i} title={c.detail} style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 9, color: th.textDim, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>
+                          <span key={i} title={c.detail} style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 9, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>
                             <span style={{ width: 7, height: 7, borderRadius: 999, background: covColor(c.status), flexShrink: 0 }} />{c.label}
                           </span>
                         ))}
@@ -309,9 +309,9 @@ export default function TimestompingModal() {
                   { label: "Context", value: d.contextCount.toLocaleString(), sub: "Weak / lower-confidence indicators", color: th.textDim },
                 ].map((c, i) => (
                   <div key={i} style={{ padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                    <div style={{ fontSize: 10, color: c.color, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>{c.label}</div>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.02em" }}>{c.value}</div>
-                    <div style={{ fontSize: 10, color: th.textMuted, marginTop: 3, fontFamily: "-apple-system, sans-serif" }}>{c.sub}</div>
+                    <div style={{ fontSize: 10, color: c.color, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.label}</div>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.02em" }}>{c.value}</div>
+                    <div style={{ fontSize: 10, color: th.textMuted, marginTop: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.sub}</div>
                   </div>
                 ))}
               </div>
@@ -320,16 +320,16 @@ export default function TimestompingModal() {
               {d.truncated && (
                 <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 14px", marginBottom: 12, borderRadius: 10, background: `${th.warning}14`, border: `1px solid ${th.warning}44` }}>
                   <span style={{ fontSize: 13 }}>⚠</span>
-                  <span style={{ fontSize: 11, color: th.warning, fontFamily: "-apple-system, sans-serif" }}>Scan capped at {(d.files?.length || 0).toLocaleString()} of {(d.rawSiFnCount || 0).toLocaleString()} candidates — the newest / forward-dated records may be omitted. Narrow the tab or re-run after indexing.</span>
+                  <span style={{ fontSize: 11, color: th.warning, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Scan capped at {(d.files?.length || 0).toLocaleString()} of {(d.rawSiFnCount || 0).toLocaleString()} candidates — the newest / forward-dated records may be omitted. Narrow the tab or re-run after indexing.</span>
                 </div>
               )}
 
               {/* Coverage chips: forward / future / cluster lanes (Tier-2 capabilities the cards don't show) (D5) */}
               {((d.forwardCount || 0) + (d.futureCount || 0) + (d.clusterCount || 0)) > 0 && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
-                  {(d.clusterCount || 0) > 0 && <span title="Groups of files sharing one exact $SI Created with an aligned stomp signal — a bulk-timestomp tool hallmark." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.danger}1e`, border: `1px solid ${th.danger}44`, color: th.danger, fontWeight: 600, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>{d.clusterCount} bulk-stomp cluster{d.clusterCount === 1 ? "" : "s"}</span>}
-                  {(d.forwardCount || 0) > 0 && <span title="$SI is LATER than $FN on some field (forward/post-dating)." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.warning}1e`, border: `1px solid ${th.warning}44`, color: th.warning, fontWeight: 600, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>{d.forwardCount} forward-dated</span>}
-                  {(d.futureCount || 0) > 0 && <span title="$SI is dated in the future (beyond a 1-day clock-skew tolerance)." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.warning}1e`, border: `1px solid ${th.warning}44`, color: th.warning, fontWeight: 600, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>{d.futureCount} future-dated</span>}
+                  {(d.clusterCount || 0) > 0 && <span title="Groups of files sharing one exact $SI Created with an aligned stomp signal — a bulk-timestomp tool hallmark." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.danger}1e`, border: `1px solid ${th.danger}44`, color: th.danger, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>{d.clusterCount} bulk-stomp cluster{d.clusterCount === 1 ? "" : "s"}</span>}
+                  {(d.forwardCount || 0) > 0 && <span title="$SI is LATER than $FN on some field (forward/post-dating)." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.warning}1e`, border: `1px solid ${th.warning}44`, color: th.warning, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>{d.forwardCount} forward-dated</span>}
+                  {(d.futureCount || 0) > 0 && <span title="$SI is dated in the future (beyond a 1-day clock-skew tolerance)." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.warning}1e`, border: `1px solid ${th.warning}44`, color: th.warning, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>{d.futureCount} future-dated</span>}
                 </div>
               )}
 
@@ -340,20 +340,20 @@ export default function TimestompingModal() {
                 return (
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16, alignItems: "center" }}>
                     {c.evtxAvailable
-                      ? <span title="Sysmon EID 2 (FileCreateTime) is the literal timestomp event; a match confirms the stomp and recovers the pre-stomp creation time + the tool." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.success}1e`, border: `1px solid ${th.success}44`, color: th.success, fontWeight: 600, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>✓ Sysmon EID 2: {(c.candidatesEid2Corroborated || 0)} confirmed{(d.confirmedStompsNoMftMatch || []).length ? ` · ${d.confirmedStompsNoMftMatch.length} not in $MFT` : ""}</span>
-                      : <span title="No Sysmon EVTX companion loaded — the literal timestomp event (EID 2) and the pre-stomp time/tool are unavailable." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.border}22`, border: `1px solid ${th.border}44`, color: th.textMuted, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>Sysmon EID 2: not loaded</span>}
+                      ? <span title="Sysmon EID 2 (FileCreateTime) is the literal timestomp event; a match confirms the stomp and recovers the pre-stomp creation time + the tool." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.success}1e`, border: `1px solid ${th.success}44`, color: th.success, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>✓ Sysmon EID 2: {(c.candidatesEid2Corroborated || 0)} confirmed{(d.confirmedStompsNoMftMatch || []).length ? ` · ${d.confirmedStompsNoMftMatch.length} not in $MFT` : ""}</span>
+                      : <span title="No Sysmon EVTX companion loaded — the literal timestomp event (EID 2) and the pre-stomp time/tool are unavailable." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.border}22`, border: `1px solid ${th.border}44`, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>Sysmon EID 2: not loaded</span>}
                     {c.usnAvailable
-                      ? <span title="A USN ($J) FileCreate that postdates the backdated $SI Created is a forgery-resistant contradiction (beats the path-class floor)." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.success}1e`, border: `1px solid ${th.success}44`, color: th.success, fontWeight: 600, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>✓ USN ($J): {(c.candidatesUsnContradicted || 0)} contradicted</span>
-                      : <span title="No USN ($J) companion loaded — the forgery-resistant create-time contradiction check did not run." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.border}22`, border: `1px solid ${th.border}44`, color: th.textMuted, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>USN ($J): not loaded</span>}
-                    {!haveComp && <span style={{ fontSize: 9, color: th.warning, fontFamily: "-apple-system, sans-serif" }}>⚠ single-source $MFT — open a Sysmon EVTX / USN tab to corroborate</span>}
-                    {(c.evtxCapped || c.usnCapped) && <span title="The companion scan hit its row cap; corroboration covers a subset — counts are a floor, not a ceiling." style={{ fontSize: 9, color: th.warning, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>⚠ companion scan capped — corroboration is a floor</span>}
+                      ? <span title="A USN ($J) FileCreate that postdates the backdated $SI Created is a forgery-resistant contradiction (beats the path-class floor)." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.success}1e`, border: `1px solid ${th.success}44`, color: th.success, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>✓ USN ($J): {(c.candidatesUsnContradicted || 0)} contradicted</span>
+                      : <span title="No USN ($J) companion loaded — the forgery-resistant create-time contradiction check did not run." style={{ fontSize: 10, padding: "3px 9px", borderRadius: 999, background: `${th.border}22`, border: `1px solid ${th.border}44`, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>USN ($J): not loaded</span>}
+                    {!haveComp && <span style={{ fontSize: 9, color: th.warning, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>⚠ single-source $MFT — open a Sysmon EVTX / USN tab to corroborate</span>}
+                    {(c.evtxCapped || c.usnCapped) && <span title="The companion scan hit its row cap; corroboration covers a subset — counts are a floor, not a ceiling." style={{ fontSize: 9, color: th.warning, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>⚠ companion scan capped — corroboration is a floor</span>}
                   </div>
                 );
               })()}
 
               {/* Severity distribution bar */}
               <div style={{ padding: "10px 14px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, marginBottom: 16 }}>
-                <div style={{ fontSize: 10, color: th.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, fontFamily: "-apple-system, sans-serif" }}>Severity Distribution</div>
+                <div style={{ fontSize: 10, color: th.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Severity Distribution</div>
                 <div style={{ display: "flex", height: 18, borderRadius: 6, overflow: "hidden", border: `1px solid ${th.border}33` }}>
                   {[
                     { count: d.criticalCount, color: sevColors.critical, label: "Critical" },
@@ -361,7 +361,7 @@ export default function TimestompingModal() {
                     { count: d.mediumCount, color: sevColors.medium, label: "Medium" },
                     { count: d.lowCount, color: sevColors.low, label: "Low" },
                   ].filter((s) => s.count > 0).map((s, i) => (
-                    <div key={i} title={`${s.label}: ${s.count}`} style={{ flex: s.count, background: `linear-gradient(180deg, ${s.color}cc, ${s.color}88)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 600, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,0.4)", fontFamily: "-apple-system, sans-serif" }}>
+                    <div key={i} title={`${s.label}: ${s.count}`} style={{ flex: s.count, background: `linear-gradient(180deg, ${s.color}cc, ${s.color}88)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 600, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,0.4)", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {s.count > 0 && d.totalTimestomped > 0 && (s.count / d.totalTimestomped * 100) >= 8 ? `${s.label} ${s.count}` : ""}
                     </div>
                   ))}
@@ -372,8 +372,8 @@ export default function TimestompingModal() {
               {(d.clusters || []).length > 0 && (
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.danger}33`, borderRadius: 10, marginBottom: 16, overflow: "hidden" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Bulk-Timestomp Clusters ({d.clusters.length})</span>
-                    <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>files sharing one exact $SI Created + an aligned stomp signal</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Bulk-Timestomp Clusters ({d.clusters.length})</span>
+                    <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>files sharing one exact $SI Created + an aligned stomp signal</span>
                   </div>
                   <div style={{ maxHeight: 180, overflow: "auto" }}>
                     {d.clusters.map((c, i) => (
@@ -397,8 +397,8 @@ export default function TimestompingModal() {
               {(d.confirmedStompsNoMftMatch || []).length > 0 && (
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.danger}55`, borderRadius: 10, marginBottom: 16, overflow: "hidden" }}>
                   <div style={{ padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: th.danger, fontFamily: "-apple-system, sans-serif" }}>⚑ Confirmed Timestomps With No $MFT Mismatch ({d.confirmedStompsNoMftMatch.length})</span>
-                    <div style={{ marginTop: 3, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4 }}>Sysmon EID 2 (FileCreateTime) fired but $SI &lt; $FN did not — a full-copy ($SI==$FN) or $FN-rewriting stomp the $MFT cannot reveal. Forgery-resistant.</div>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: th.danger, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>⚑ Confirmed Timestomps With No $MFT Mismatch ({d.confirmedStompsNoMftMatch.length})</span>
+                    <div style={{ marginTop: 3, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4 }}>Sysmon EID 2 (FileCreateTime) fired but $SI &lt; $FN did not — a full-copy ($SI==$FN) or $FN-rewriting stomp the $MFT cannot reveal. Forgery-resistant.</div>
                   </div>
                   <div style={{ maxHeight: 180, overflow: "auto" }}>
                     {d.confirmedStompsNoMftMatch.map((s, i) => (
@@ -419,12 +419,12 @@ export default function TimestompingModal() {
                     <div onClick={() => toggleAll("tsSelFiles", files.length)} style={cbStyle(selFiles.size === files.length && files.length > 0)}>
                       {selFiles.size === files.length && files.length > 0 && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>}
                     </div>
-                    <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Potential Timestomp Indicators ({files.length.toLocaleString()}{d.totalTimestomped > files.length ? ` of ${d.totalTimestomped.toLocaleString()}` : ""})</span>
+                    <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Potential Timestomp Indicators ({files.length.toLocaleString()}{d.totalTimestomped > files.length ? ` of ${d.totalTimestomped.toLocaleString()}` : ""})</span>
                   </div>
                 </div>
                 <div style={{ maxHeight: 320, overflow: "auto" }}>
                   {/* Header row */}
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
                     <div style={{ width: 14, flexShrink: 0 }} />
                     {tsHdrCol(tsW[0], "Sev", "severity", 0)}
                     {tsHdrCol(tsW[1], "FileName", "fileName", 1)}
@@ -474,7 +474,7 @@ export default function TimestompingModal() {
                       <div onClick={() => toggleAll("tsSelDirs", (d.topDirectories || []).length)} style={cbStyle(selDirs.size === (d.topDirectories || []).length && (d.topDirectories || []).length > 0)}>
                         {selDirs.size === (d.topDirectories || []).length && (d.topDirectories || []).length > 0 && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>}
                       </div>
-                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Top Directories</span>
+                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Top Directories</span>
                     </div>
                   </div>
                   <div style={{ maxHeight: 200, overflow: "auto", padding: "4px 0" }}>
@@ -503,7 +503,7 @@ export default function TimestompingModal() {
                 {/* Extension Breakdown */}
                 <div style={{ flex: 1, minWidth: 0, background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, overflow: "hidden" }}>
                   <div style={{ padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                    <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Extension Breakdown</span>
+                    <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Extension Breakdown</span>
                   </div>
                   <div style={{ maxHeight: 200, overflow: "auto", padding: "4px 0" }}>
                     {(d.extensionBreakdown || []).map((eb, i) => {
@@ -530,10 +530,10 @@ export default function TimestompingModal() {
               {/* Coverage / limitations — the honesty caveat ($SI is forgeable; full-copy & $FN-side stomps are invisible here) (D5) */}
               {(d.notes || []).length > 0 && (
                 <div style={{ padding: "10px 14px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, border: `1px solid ${th.border}33`, borderRadius: 10, marginBottom: 4 }}>
-                  <div style={{ fontSize: 10, color: th.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Coverage &amp; Limitations</div>
+                  <div style={{ fontSize: 10, color: th.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Coverage &amp; Limitations</div>
                   <ul style={{ margin: 0, paddingLeft: 16, display: "flex", flexDirection: "column", gap: 3 }}>
                     {d.notes.map((n, i) => (
-                      <li key={i} style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", lineHeight: 1.45 }}>{n}</li>
+                      <li key={i} style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.45 }}>{n}</li>
                     ))}
                   </ul>
                 </div>
@@ -545,7 +545,7 @@ export default function TimestompingModal() {
         {/* Footer */}
         {!loading && data && !isIpcError(data) && (
           <div style={{ padding: "12px 20px", borderTop: `1px solid ${th.border}22`, display: "flex", gap: 10, alignItems: "center", justifyContent: "flex-end", flexShrink: 0, background: `linear-gradient(135deg, ${th.panelBg}ee, ${th.modalBg}dd)`, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}>
-            {modal.tsTagMsg && <span style={{ marginRight: "auto", fontSize: 11, color: /failed/i.test(modal.tsTagMsg) ? th.danger : th.success, fontFamily: "-apple-system, sans-serif" }}>{modal.tsTagMsg}</span>}
+            {modal.tsTagMsg && <span style={{ marginRight: "auto", fontSize: 11, color: /failed/i.test(modal.tsTagMsg) ? th.danger : th.success, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{modal.tsTagMsg}</span>}
             {totalSelected > 0 && <button onClick={copySelected} style={{ ...ms.bs, position: "relative" }}>Copy Selected <span style={{ marginLeft: 4, fontSize: 9, padding: "1px 5px", borderRadius: 8, background: `${th.accent}33`, color: th.accent }}>{totalSelected}</span></button>}
             {data && (data.totalTimestomped > 0 || (data.confirmedStompsNoMftMatch || []).length > 0) && <button onClick={copyReport} style={ms.bs}>Copy Summary</button>}
             {data && data.totalTimestomped > 0 && <button onClick={tagIndicators} style={{ ...ms.bp, background: th.warning }}>Tag Indicators</button>}

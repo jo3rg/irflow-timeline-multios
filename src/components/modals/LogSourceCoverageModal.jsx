@@ -141,7 +141,7 @@ export default function LogSourceCoverageModal() {
 
           {phase === "loading" && (
             <div style={{ textAlign: "center", padding: 40 }}>
-              <div style={{ color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>Analyzing log source coverage...</div>
+              <div style={{ color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Analyzing log source coverage...</div>
             </div>
           )}
 
@@ -181,8 +181,8 @@ export default function LogSourceCoverageModal() {
                   { val: fmtDur(gEnd - gStart), label: "time span", color: th.textDim },
                 ].map((c, i) => (
                   <div key={i} style={{ flex: 1, textAlign: "center", padding: "12px 8px", background: th.panelBg, borderRadius: 8, border: `1px solid ${th.border}` }}>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: c.color, fontFamily: "-apple-system, sans-serif" }}>{c.val}</div>
-                    <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2, fontFamily: "-apple-system, sans-serif" }}>{c.label}</div>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: c.color, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.val}</div>
+                    <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.label}</div>
                   </div>
                 ))}
               </div>
@@ -191,7 +191,7 @@ export default function LogSourceCoverageModal() {
               <div style={{ marginBottom: 14 }}>
                 <div style={ms.lb}>Coverage Timeline</div>
                 <div style={{ border: `1px solid ${th.border}`, borderRadius: 6, overflow: "hidden" }}>
-                  <div style={{ display: "flex", padding: "4px 10px", borderBottom: `1px solid ${th.border}`, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                  <div style={{ display: "flex", padding: "4px 10px", borderBottom: `1px solid ${th.border}`, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     <span style={{ width: 160, flexShrink: 0 }}>Source</span>
                     <span style={{ flex: 1, display: "flex", justifyContent: "space-between" }}>
                       <span>{data.globalEarliest?.slice(0, 16)}</span>
@@ -227,10 +227,10 @@ export default function LogSourceCoverageModal() {
 
               {/* Sort controls */}
               <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
-                <span style={{ color: th.textMuted, fontSize: 10, alignSelf: "center", fontFamily: "-apple-system, sans-serif" }}>Sort:</span>
+                <span style={{ color: th.textMuted, fontSize: 10, alignSelf: "center", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Sort:</span>
                 {["count", "name", "earliest", "duration"].map((s) => (
                   <button key={s} onClick={() => setModal((p) => ({ ...p, sortBy: s }))}
-                    style={{ padding: "3px 10px", background: sortBy === s ? th.accent : th.btnBg, color: sortBy === s ? "#fff" : th.text, border: `1px solid ${sortBy === s ? th.accent : th.btnBorder}`, borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>
+                    style={{ padding: "3px 10px", background: sortBy === s ? th.accent : th.btnBg, color: sortBy === s ? "#fff" : th.text, border: `1px solid ${sortBy === s ? th.accent : th.btnBorder}`, borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     {s.charAt(0).toUpperCase() + s.slice(1)}
                   </button>
                 ))}

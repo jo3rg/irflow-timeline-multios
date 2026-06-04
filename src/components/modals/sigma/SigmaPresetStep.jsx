@@ -41,11 +41,11 @@ export default function SigmaPresetStep() {
         style={{ display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", cursor: "pointer", padding: "4px 0", width: "100%", minWidth: 0 }}
       >
         <span style={{ fontSize: 9, color: th.textMuted, transition: "transform var(--m-base)", transform: open ? "rotate(90deg)" : "rotate(0deg)", flexShrink: 0 }}>{"▶"}</span>
-        <span style={{ fontSize: 10, color: th.textDim, fontWeight: 700, fontFamily: "-apple-system,sans-serif", textTransform: "uppercase", letterSpacing: "0.06em", flexShrink: 0 }}>Detection profile</span>
+        <span style={{ fontSize: 10, color: th.textDim, fontWeight: 700, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", textTransform: "uppercase", letterSpacing: "0.06em", flexShrink: 0 }}>Detection profile</span>
         {!open && (
           <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>{summaryChip}</span>
         )}
-        <span style={{ marginLeft: "auto", fontSize: 9, color: th.textMuted, fontFamily: "-apple-system,sans-serif", flexShrink: 0 }}>{open ? "Hide" : "Presets, severity & status"}</span>
+        <span style={{ marginLeft: "auto", fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", flexShrink: 0 }}>{open ? "Hide" : "Presets, severity & status"}</span>
       </button>
 
       {open && (
@@ -135,7 +135,7 @@ export default function SigmaPresetStep() {
                           background: sel ? `${catColor}15` : "transparent",
                           color: sel ? catColor : th.textMuted,
                           border: `1px solid ${sel ? catColor + "44" : th.border + "33"}`,
-                          fontFamily: "-apple-system, sans-serif", fontWeight: sel ? 500 : 400,
+                          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: sel ? 500 : 400,
                           transition: "all var(--m-base)", opacity: sel ? 1 : 0.6 }}>
                         <span style={{ fontSize: 9 }}>{sel ? "✓" : "○"}</span>
                         {cat}

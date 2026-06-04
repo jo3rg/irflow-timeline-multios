@@ -176,7 +176,7 @@ export default function PresetsModal() {
     </Button>
   );
 
-  const labelStyle = { fontSize: 10, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system,sans-serif" };
+  const labelStyle = { fontSize: 10, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" };
 
   return (
     <Modal
@@ -235,7 +235,7 @@ export default function PresetsModal() {
       </div>
 
       <div style={{ ...labelStyle, marginTop: 14 }}>Noise Suppression</div>
-      <div style={{ fontSize: 10, color: th.textMuted, marginBottom: 8, fontFamily: "-apple-system,sans-serif", lineHeight: 1.4 }}>
+      <div style={{ fontSize: 10, color: th.textMuted, marginBottom: 8, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", lineHeight: 1.4 }}>
         Exclude common benign Windows event sources. Targets Provider/Channel columns — filters are ignored if those columns don't exist in your data.
       </div>
       <div style={{ maxHeight: "30vh", overflow: "auto" }}>
@@ -246,7 +246,7 @@ export default function PresetsModal() {
               <div style={{ color: th.textMuted, fontSize: 10, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{(p.advancedFilters || []).length} exclusion rules</div>
             </div>
             <button onClick={() => applyPreset(p)}
-              style={{ padding: "3px 10px", background: th.warning + "22", border: `1px solid ${th.warning}44`, color: th.warning, borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system,sans-serif", whiteSpace: "nowrap" }}>
+              style={{ padding: "3px 10px", background: th.warning + "22", border: `1px solid ${th.warning}44`, color: th.warning, borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", whiteSpace: "nowrap" }}>
               Apply
             </button>
           </div>

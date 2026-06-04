@@ -2310,10 +2310,10 @@ export default function App() {
             <line x1="32" y1="20" x2="32" y2="17.5" stroke={th.accent} strokeWidth="1.2" opacity="0.7" strokeLinecap="round" />
             <line x1="32" y1="20" x2="34.5" y2="20" stroke={th.accent} strokeWidth="1.2" opacity="0.7" strokeLinecap="round" />
           </svg>
-          <h1 style={{ fontSize: 24, fontWeight: 700, color: th.text, margin: 0, fontFamily: "-apple-system, 'SF Pro Display', sans-serif", letterSpacing: "-0.01em" }}>IRFlow <span style={{ color: th.accent }}>Timeline</span></h1>
+          <h1 style={{ fontSize: 24, fontWeight: 700, color: th.text, margin: 0, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", letterSpacing: "-0.01em" }}>IRFlow <span style={{ color: th.accent }}>Timeline</span></h1>
           <p style={{ color: th.textDim, fontSize: 14, letterSpacing: "0.14em", textTransform: "uppercase", margin: "10px 0 6px", fontWeight: 600 }}>DFIR Timeline Analysis</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "stretch", width: "100%", marginTop: 26, WebkitAppRegion: "no-drag" }}>
-            <button onClick={() => tle?.openFileDialog()} style={{ padding: "14px 48px", background: th.primaryBtn, color: "#fff", border: "none", borderRadius: 8, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}
+            <button onClick={() => tle?.openFileDialog()} style={{ padding: "14px 48px", background: th.primaryBtn, color: "#fff", border: "none", borderRadius: 8, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}
               onMouseEnter={(e) => { e.currentTarget.style.filter = "brightness(1.1)"; }}
               onMouseLeave={(e) => { e.currentTarget.style.filter = ""; }}>Open File</button>
 	          </div>
@@ -2325,14 +2325,14 @@ export default function App() {
                 <path d="M12 8v4l3 2" /><circle cx="12" cy="12" r="9" />
               </svg>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ color: th.text, fontSize: 12, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ color: th.text, fontSize: 12, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   Restore previous session?
                 </div>
-                <div style={{ color: th.textDim, fontSize: 11, fontFamily: "-apple-system, sans-serif", marginTop: 2 }}>
+                <div style={{ color: th.textDim, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 2 }}>
                   {autoRestorable.tabs?.length || 0} tab{autoRestorable.tabs?.length === 1 ? "" : "s"} · auto-saved {(() => { try { const d = new Date(autoRestorable.savedAt); const mins = Math.round((Date.now() - d.getTime()) / 60000); return mins < 1 ? "just now" : mins < 60 ? `${mins} min ago` : `${Math.round(mins/60)} hr ago`; } catch { return "recently"; } })()}
                 </div>
               </div>
-              <button onClick={handleAutoRestore} style={{ padding: "6px 14px", background: th.warning, color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "-apple-system, sans-serif", transition: "background var(--m-base) var(--ease-out)", flexShrink: 0 }}>Restore</button>
+              <button onClick={handleAutoRestore} style={{ padding: "6px 14px", background: th.warning, color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', transition: "background var(--m-base) var(--ease-out)", flexShrink: 0 }}>Restore</button>
               <button onClick={handleDismissAutoRestore} aria-label="Dismiss" style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 16, padding: "4px 6px", lineHeight: 1, flexShrink: 0 }}>✕</button>
             </div>
           )}
@@ -2340,7 +2340,7 @@ export default function App() {
           {/* Recent Files */}
           {recentFiles.length > 0 && (
             <div style={{ marginTop: 24, width: "100%", maxWidth: 420, WebkitAppRegion: "no-drag" }}>
-              <div style={{ fontSize: 10, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8, fontFamily: "-apple-system, sans-serif", fontWeight: 600 }}>Recent Files</div>
+              <div style={{ fontSize: 10, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600 }}>Recent Files</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 2, maxHeight: 180, overflow: "auto" }}>
                 {recentFiles.slice(0, 8).map((fp, i) => {
                   const fileName = fp.split("/").pop();
@@ -2354,7 +2354,7 @@ export default function App() {
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
                       </svg>
                       <div style={{ flex: 1, overflow: "hidden" }}>
-                        <div style={{ fontSize: 11, color: th.text, fontFamily: "-apple-system, sans-serif", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{fileName}</div>
+                        <div style={{ fontSize: 11, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{fileName}</div>
                         <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{dirPath}</div>
                       </div>
                     </button>
@@ -2365,7 +2365,7 @@ export default function App() {
           )}
 
           <p style={{ color: th.textMuted, fontSize: 11, marginTop: "auto", paddingTop: 20 }}>⌘O open · ⌘F search · ⌘B bookmarks · ⌘E export</p>
-          <p style={{ color: th.textMuted, fontSize: 11, marginTop: 20, fontFamily: "-apple-system, sans-serif" }}>Created by <span style={{ color: th.textDim }}>Renzon Cruz</span> | <span style={{ color: th.accent }}>@r3nzsec</span></p>
+          <p style={{ color: th.textMuted, fontSize: 11, marginTop: 20, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Created by <span style={{ color: th.textDim }}>Renzon Cruz</span> | <span style={{ color: th.accent }}>@r3nzsec</span></p>
         </div>
 
         {/* ── MAIN CANVAS — capability command center over a faint, honest data motif ── */}
@@ -2415,8 +2415,8 @@ export default function App() {
           </svg>
           <div style={{ position: "relative", zIndex: 1, flex: 1, overflowY: "auto", padding: "52px 52px 40px" }}>
             <div style={{ WebkitAppRegion: "no-drag", maxWidth: 980 }}>
-              <h1 style={{ fontSize: 27, fontWeight: 700, color: th.text, margin: 0, fontFamily: "-apple-system, 'SF Pro Display', sans-serif", letterSpacing: "-0.015em" }}>Start an investigation</h1>
-              <p style={{ fontSize: 13, color: th.textDim, margin: "9px 0 0", fontFamily: "-apple-system, sans-serif", maxWidth: 620, lineHeight: 1.55 }}>Drop a timeline anywhere in this window, or launch a capability below. SQLite-backed · built for 30–50GB+ files · CSV / TSV / XLSX / EVTX / Plaso / $MFT / $J.</p>
+              <h1 style={{ fontSize: 27, fontWeight: 700, color: th.text, margin: 0, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", letterSpacing: "-0.015em" }}>Start an investigation</h1>
+              <p style={{ fontSize: 13, color: th.textDim, margin: "9px 0 0", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', maxWidth: 620, lineHeight: 1.55 }}>Drop a timeline anywhere in this window, or launch a capability below. SQLite-backed · built for 30–50GB+ files · CSV / TSV / XLSX / EVTX / Plaso / $MFT / $J.</p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 14, marginTop: 26 }}>
                 {homeTiles.map((t, i) => (
                   <button key={i} onClick={t.onClick}
@@ -2429,11 +2429,11 @@ export default function App() {
                       </div>
                       {t.ready
                         ? <span style={{ fontSize: 8, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: th.sev.clean, background: th.sev.clean + "1a", border: `1px solid ${th.sev.clean}44`, borderRadius: 5, padding: "2px 6px" }}>Ready</span>
-                        : t.chip && <span title="Input this analyzer needs" style={{ fontSize: 9, fontWeight: 600, color: th.textDim, background: th.textMuted + "14", border: `1px solid ${th.glassBorder}`, borderRadius: 5, padding: "2px 7px", whiteSpace: "nowrap", fontFamily: "-apple-system, sans-serif" }}>{t.chip}</span>}
+                        : t.chip && <span title="Input this analyzer needs" style={{ fontSize: 9, fontWeight: 600, color: th.textDim, background: th.textMuted + "14", border: `1px solid ${th.glassBorder}`, borderRadius: 5, padding: "2px 7px", whiteSpace: "nowrap", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{t.chip}</span>}
                     </div>
-                    <div style={{ fontSize: 13.5, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{t.title}</div>
-                    <div style={{ fontSize: 11, color: th.textDim, fontFamily: "-apple-system, sans-serif", lineHeight: 1.45, flex: 1 }}>{t.desc}</div>
-                    <div style={{ fontSize: 10, color: t.color, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>{t.outcome}</div>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{t.title}</div>
+                    <div style={{ fontSize: 11, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.45, flex: 1 }}>{t.desc}</div>
+                    <div style={{ fontSize: 10, color: t.color, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{t.outcome}</div>
                   </button>
                 ))}
               </div>
@@ -2446,8 +2446,8 @@ export default function App() {
           <div style={{ position: "absolute", inset: 0, zIndex: 20, display: "flex", alignItems: "center", justifyContent: "center", background: th.overlay, backdropFilter: "blur(3px)", WebkitBackdropFilter: "blur(3px)", pointerEvents: "none" }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "36px 60px", border: `2px dashed ${th.borderAccent}`, borderRadius: 16, background: th.selection }}>
               <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <div style={{ color: th.accent, fontSize: 18, fontWeight: 700, fontFamily: "-apple-system, sans-serif" }}>Drop files to import</div>
-              <div style={{ color: th.textDim, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>CSV · TSV · XLSX · EVTX · Plaso · $MFT · $J</div>
+              <div style={{ color: th.accent, fontSize: 18, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Drop files to import</div>
+              <div style={{ color: th.textDim, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>CSV · TSV · XLSX · EVTX · Plaso · $MFT · $J</div>
             </div>
           </div>
         )}
@@ -2537,9 +2537,9 @@ export default function App() {
         <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
           <div style={{ padding: "40px 60px", border: `3px dashed ${th.accent}`, borderRadius: 14, background: `${th.bg}DD`, textAlign: "center" }}>
             <div style={{ fontSize: 32, marginBottom: 8 }}>+</div>
-            <div style={{ color: th.accent, fontSize: 16, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>Drop files to import</div>
-            <div style={{ color: th.textMuted, fontSize: 11, marginTop: 4, fontFamily: "-apple-system, sans-serif" }}>CSV · TSV · XLSX · EVTX · Plaso · Raw $MFT · $J</div>
-            <div style={{ color: th.textMuted, fontSize: 10, marginTop: 2, fontFamily: "-apple-system, sans-serif", opacity: 0.7 }}>Extensionless files auto-detected by content</div>
+            <div style={{ color: th.accent, fontSize: 16, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Drop files to import</div>
+            <div style={{ color: th.textMuted, fontSize: 11, marginTop: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>CSV · TSV · XLSX · EVTX · Plaso · Raw $MFT · $J</div>
+            <div style={{ color: th.textMuted, fontSize: 10, marginTop: 2, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', opacity: 0.7 }}>Extensionless files auto-detected by content</div>
           </div>
         </div>
       )}
@@ -2607,7 +2607,7 @@ export default function App() {
             <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
           </svg>
           {groupDragOver && !isGrouped ? (
-            <span style={{ color: th.accent, fontSize: 10, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>Drop here to group by column</span>
+            <span style={{ color: th.accent, fontSize: 10, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Drop here to group by column</span>
           ) : isGrouped ? (<>
             {(ct.groupByColumns || []).map((col, i) => (
               <span key={col} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
@@ -2617,23 +2617,23 @@ export default function App() {
                   onDragEnd={() => setGroupReorderDrag(null)}
                   onDragOver={(e) => { if (groupReorderDrag && groupReorderDrag !== col) { e.preventDefault(); e.dataTransfer.dropEffect = "move"; } }}
                   onDrop={(e) => { e.preventDefault(); e.stopPropagation(); const dragCol = e.dataTransfer.getData("text/group-reorder"); if (dragCol && dragCol !== col) { setTabs((prev) => prev.map((t) => { if (t.id !== ct.id) return t; const cols = [...(t.groupByColumns || [])]; const fromIdx = cols.indexOf(dragCol); const toIdx = cols.indexOf(col); if (fromIdx < 0 || toIdx < 0) return t; cols.splice(fromIdx, 1); cols.splice(toIdx, 0, dragCol); return { ...t, groupByColumns: cols, expandedGroups: {}, groupData: [] }; })); setGroupReorderDrag(null); } }}
-                  style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 8px", background: groupReorderDrag === col ? `${th.accent}44` : `${th.accent}22`, border: `1px solid ${th.accent}4D`, borderRadius: 4, color: th.accent, fontSize: 10, fontWeight: 500, fontFamily: "-apple-system, sans-serif", cursor: "grab" }}>
+                  style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 8px", background: groupReorderDrag === col ? `${th.accent}44` : `${th.accent}22`, border: `1px solid ${th.accent}4D`, borderRadius: 4, color: th.accent, fontSize: 10, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "grab" }}>
                   {col}
                   <button onClick={() => removeGroupBy(col)} style={{ background: "none", border: "none", color: th.accent, cursor: "pointer", fontSize: 9, padding: 0, lineHeight: 1, opacity: 0.7 }} title={`Remove ${col} grouping`}>✕</button>
                 </span>
               </span>
             ))}
-            <button onClick={() => setTabs((prev) => prev.map((t) => t.id === ct.id ? { ...t, groupByColumns: [], expandedGroups: {}, groupData: [] } : t))} style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 9, padding: "1px 4px", fontFamily: "-apple-system, sans-serif" }} title="Clear all grouping">Clear</button>
+            <button onClick={() => setTabs((prev) => prev.map((t) => t.id === ct.id ? { ...t, groupByColumns: [], expandedGroups: {}, groupData: [] } : t))} style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 9, padding: "1px 4px", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }} title="Clear all grouping">Clear</button>
           </>) : (
-            <span style={{ color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>Drag a column header here to group</span>
+            <span style={{ color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Drag a column header here to group</span>
           )}
           {totalActiveFilters > 0 && (
-            <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 8, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+            <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 8, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
               <span style={{ color: th.borderAccent }}>
                 {totalActiveFilters} filter{totalActiveFilters > 1 ? "s" : ""} active
                 {activeCheckboxCount > 0 ? ` (${activeCheckboxCount} value)` : ""}
               </span>
-              <button onClick={clearAllFilters} style={{ background: (th.danger) + "18", border: `1px solid ${(th.danger)}55`, borderRadius: 4, color: th.danger, cursor: "pointer", fontSize: 10, padding: "1px 8px", fontFamily: "-apple-system, sans-serif", fontWeight: 600 }}>Clear All</button>
+              <button onClick={clearAllFilters} style={{ background: (th.danger) + "18", border: `1px solid ${(th.danger)}55`, borderRadius: 4, color: th.danger, cursor: "pointer", fontSize: 10, padding: "1px 8px", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600 }}>Clear All</button>
             </span>
           )}
         </div>
@@ -2642,7 +2642,7 @@ export default function App() {
 
       {/* EVTX fast-message mode notice */}
       {ct?.messagesDeferred && (
-        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 14px", background: `${th.warning}0d`, borderBottom: `1px solid ${(th.warning)}22`, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 14px", background: `${th.warning}0d`, borderBottom: `1px solid ${(th.warning)}22`, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={th.warning} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>
           </svg>
@@ -2766,7 +2766,7 @@ export default function App() {
                   )}
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ color: th.text, fontSize: 14, fontWeight: 700, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{title}</div>
+                  <div style={{ color: th.text, fontSize: 14, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{title}</div>
                   {updaterPopup.version && phase !== "no-update" && phase !== "checking" && (
                     <div style={{ color: th.textMuted, fontSize: 11, marginTop: 2, fontFamily: "'SF Mono', Menlo, monospace" }}>Version {updaterPopup.version}</div>
                   )}
@@ -2778,10 +2778,10 @@ export default function App() {
             </div>
 
             <div style={{ padding: "12px 14px 14px" }}>
-              <div style={{ color: th.text, fontSize: 13, lineHeight: 1.45, fontFamily: "-apple-system, sans-serif" }}>
+              <div style={{ color: th.text, fontSize: 13, lineHeight: 1.45, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                 {updaterPopup.message || (phase === "checking" ? "Checking for updates..." : "")}
               </div>
-              {detailText && <div style={{ color: th.textMuted, fontSize: 11, lineHeight: 1.45, marginTop: 6, fontFamily: "-apple-system, sans-serif" }}>{detailText}</div>}
+              {detailText && <div style={{ color: th.textMuted, fontSize: 11, lineHeight: 1.45, marginTop: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{detailText}</div>}
 
               {phase === "downloading" && (
                 <div style={{ marginTop: 12 }}>
@@ -2792,13 +2792,13 @@ export default function App() {
               )}
 
               {phase === "downloaded" && (
-                <div style={{ marginTop: 12, padding: "10px 11px", borderRadius: 10, background: `${th.success}14`, border: `1px solid ${(th.success)}33`, color: th.text, fontSize: 12, lineHeight: 1.45, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ marginTop: 12, padding: "10px 11px", borderRadius: 10, background: `${th.success}14`, border: `1px solid ${(th.success)}33`, color: th.text, fontSize: 12, lineHeight: 1.45, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   Restart required. Install the update to apply the new version to the app currently open.
                 </div>
               )}
 
               {releaseNotes && phase !== "checking" && phase !== "installing" && (
-                <div style={{ marginTop: 12, maxHeight: 112, overflow: "auto", padding: "10px 11px", borderRadius: 10, background: `${th.border}12`, border: `1px solid ${th.border}22`, color: th.textMuted, fontSize: 11, lineHeight: 1.45, whiteSpace: "pre-wrap", fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ marginTop: 12, maxHeight: 112, overflow: "auto", padding: "10px 11px", borderRadius: 10, background: `${th.border}12`, border: `1px solid ${th.border}22`, color: th.textMuted, fontSize: 11, lineHeight: 1.45, whiteSpace: "pre-wrap", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   {releaseNotes}
                 </div>
               )}
@@ -2835,29 +2835,29 @@ export default function App() {
         <Overlay th={th}>
           <div style={{ textAlign: "center" }}>
             <div style={{ fontSize: 40, marginBottom: 8 }}>⌬</div>
-            <h2 style={{ margin: "0 0 4px", fontSize: 20, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>IRFlow Timeline</h2>
-            <div style={{ fontSize: 12, color: th.textMuted, marginBottom: 16, fontFamily: "-apple-system, sans-serif" }}>Version {APP_VERSION}</div>
+            <h2 style={{ margin: "0 0 4px", fontSize: 20, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>IRFlow Timeline</h2>
+            <div style={{ fontSize: 12, color: th.textMuted, marginBottom: 16, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Version {APP_VERSION}</div>
             <div style={{ textAlign: "left", background: th.bgAlt, borderRadius: 8, padding: 16, marginBottom: 16 }}>
-              <p style={{ margin: "0 0 8px", fontSize: 12, color: th.text, lineHeight: 1.6, fontFamily: "-apple-system, sans-serif" }}>
+              <p style={{ margin: "0 0 8px", fontSize: 12, color: th.text, lineHeight: 1.6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                 A high-performance native macOS timeline tool for DFIR — ingests millions of rows from CSV, XLSX, EVTX, Plaso, raw $MFT, and $J ($UsnJrnl) on a SQLite engine.
               </p>
-              <p style={{ margin: "0 0 8px", fontSize: 12, color: th.text, lineHeight: 1.6, fontFamily: "-apple-system, sans-serif" }}>
+              <p style={{ margin: "0 0 8px", fontSize: 12, color: th.text, lineHeight: 1.6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                 Built-in threat detection: dual-engine Sigma (Hayabusa + in-app JS), process tree analysis with 340+ MITRE ATT&CK rules, lateral movement tracking, persistence detection, and ransomware/NTFS analytics.
               </p>
-              <p style={{ margin: 0, fontSize: 12, color: th.text, lineHeight: 1.6, fontFamily: "-apple-system, sans-serif" }}>
+              <p style={{ margin: 0, fontSize: 12, color: th.text, lineHeight: 1.6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                 A modern replacement for Windows-only forensic viewers — with IOC matching, VirusTotal enrichment, RDP bitmap cache recovery, tagging, and one-click HTML reports.
               </p>
             </div>
             <div style={{ marginBottom: 16 }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: th.text, marginBottom: 8, fontFamily: "-apple-system, sans-serif" }}>Author</div>
-              <div style={{ fontSize: 13, color: th.text, marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Renzon Cruz</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: th.text, marginBottom: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Author</div>
+              <div style={{ fontSize: 13, color: th.text, marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Renzon Cruz</div>
               <div style={{ display: "flex", justifyContent: "center", gap: 16 }}>
                 <a href="#" onClick={(e) => { e.preventDefault(); window.tle?.openExternal("https://www.linkedin.com/in/renzoncruz"); }}
-                  style={{ fontSize: 12, color: th.accent, textDecoration: "none", cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>LinkedIn</a>
+                  style={{ fontSize: 12, color: th.accent, textDecoration: "none", cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>LinkedIn</a>
                 <a href="#" onClick={(e) => { e.preventDefault(); window.tle?.openExternal("https://x.com/r3nzsec"); }}
-                  style={{ fontSize: 12, color: th.accent, textDecoration: "none", cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Twitter</a>
+                  style={{ fontSize: 12, color: th.accent, textDecoration: "none", cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Twitter</a>
                 <a href="#" onClick={(e) => { e.preventDefault(); window.tle?.openExternal("https://github.com/r3nzsec/irflow-timeline"); }}
-                  style={{ fontSize: 12, color: th.accent, textDecoration: "none", cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>GitHub</a>
+                  style={{ fontSize: 12, color: th.accent, textDecoration: "none", cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>GitHub</a>
               </div>
             </div>
             <button onClick={() => setModal(null)} style={ms.bp}>OK</button>
@@ -2988,7 +2988,7 @@ export default function App() {
                     onClick={() => applyProximity(selCol, pivotVal, p.ms, p.short)}
                     onMouseEnter={(e) => { if (pivotVal) e.currentTarget.style.borderColor = th.accent; }}
                     onMouseLeave={(e) => { e.currentTarget.style.borderColor = th.btnBorder; }}
-                    style={{ padding: "5px 12px", background: th.btnBg, border: `1px solid ${th.btnBorder}`, borderRadius: 6, color: pivotVal ? th.text : th.textMuted, fontSize: 12, cursor: pivotVal ? "pointer" : "not-allowed", fontFamily: "-apple-system,sans-serif", transition: "border-color var(--m-base)" }}>
+                    style={{ padding: "5px 12px", background: th.btnBg, border: `1px solid ${th.btnBorder}`, borderRadius: 6, color: pivotVal ? th.text : th.textMuted, fontSize: 12, cursor: pivotVal ? "pointer" : "not-allowed", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", transition: "border-color var(--m-base)" }}>
                     {p.label}
                   </button>
                 ))}
@@ -3163,12 +3163,12 @@ export default function App() {
                 return (
                   <div style={{ marginTop: 12, padding: "10px 12px", background: th.accentSubtle, border: `1px solid ${th.accent}33`, borderRadius: 8 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}>
-                      <span style={{ fontSize: 11, color: th.accent, fontWeight: 600, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.01em" }}>Timestamp Converter</span>
+                      <span style={{ fontSize: 11, color: th.accent, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.01em" }}>Timestamp Converter</span>
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "4px 12px", alignItems: "baseline" }}>
                       {formats.map(([label, val]) => (
                         <Fragment key={label}>
-                          <span style={{ color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif", textAlign: "right", whiteSpace: "nowrap" }}>{label}</span>
+                          <span style={{ color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textAlign: "right", whiteSpace: "nowrap" }}>{label}</span>
                           <span onClick={() => { navigator.clipboard?.writeText(val); setCopiedMsg(true); setTimeout(() => setCopiedMsg(false), 1200); }}
                             style={{ color: th.text, fontSize: 11, fontFamily: "'SF Mono', Menlo, monospace", cursor: "pointer", padding: "1px 4px", borderRadius: 3, wordBreak: "break-all" }}
                             title="Click to copy"
@@ -3186,7 +3186,7 @@ export default function App() {
               {cpDecoded && (
                 <div style={{ marginTop: 12, padding: "10px 12px", background: `${th.danger}11`, border: `1px solid ${th.danger}33`, borderRadius: 8 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                    <span style={{ fontSize: 11, color: th.danger, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>Decoded PowerShell (-enc)</span>
+                    <span style={{ fontSize: 11, color: th.danger, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Decoded PowerShell (-enc)</span>
                     <button onClick={() => { navigator.clipboard?.writeText(cpDecoded); setCopiedMsg(true); setTimeout(() => setCopiedMsg(false), 1200); }}
                       style={{ background: th.btnBg, border: `1px solid ${th.btnBorder}`, borderRadius: 4, color: th.text, fontSize: 10, padding: "2px 8px", cursor: "pointer", display: "flex", alignItems: "center", gap: 3 }}>
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
@@ -3224,7 +3224,7 @@ export default function App() {
                 document.addEventListener("mousemove", onMove);
                 document.addEventListener("mouseup", onUp, true);
               }}>
-              <span style={{ color: th.textDim, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif", flex: 1 }}>Filter — {filterDropdown.colName === "__tags__" ? "Tags" : filterDropdown.colName === "__vt__" ? "VT Verdict" : filterDropdown.colName}</span>
+              <span style={{ color: th.textDim, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1 }}>Filter — {filterDropdown.colName === "__tags__" ? "Tags" : filterDropdown.colName === "__vt__" ? "VT Verdict" : filterDropdown.colName}</span>
               <button onClick={() => setFilterDropdown(null)} style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 13, padding: "0 2px", lineHeight: 1 }}>✕</button>
             </div>
             <div style={{ padding: "8px 8px 4px", flexShrink: 0, display: "flex", gap: 4 }}>
@@ -3261,7 +3261,7 @@ export default function App() {
                 const newCbf = { ...ct.checkboxFilters }; delete newCbf[filterDropdown.colName]; up("checkboxFilters", newCbf); setFilterDropdown(null);
               }} style={ms.bsm}>Reset</button>
               <button onClick={() => setFilterDropdown(null)} style={ms.bsm}>Cancel</button>
-              <button onClick={applyCheckboxFilter} style={{ padding: "3px 10px", background: th.primaryBtn, color: "#fff", border: "none", borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Apply</button>
+              <button onClick={applyCheckboxFilter} style={{ padding: "3px 10px", background: th.primaryBtn, color: "#fff", border: "none", borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Apply</button>
             </div>
           </div>
         </>
@@ -3272,14 +3272,14 @@ export default function App() {
         <>
           <div onClick={() => setDateRangeDropdown(null)} style={{ position: "fixed", inset: 0, zIndex: 199 }} />
           <div onClick={(e) => e.stopPropagation()} style={{ WebkitAppRegion: "no-drag", position: "fixed", left: Math.min(dateRangeDropdown.x, window.innerWidth - 300), top: Math.min(dateRangeDropdown.y, window.innerHeight - 220), width: 290, background: th.modalBg + "f2", border: `1px solid ${th.glassBorder}`, borderRadius: 10, backdropFilter: "blur(20px) saturate(180%)", WebkitBackdropFilter: "blur(20px) saturate(180%)", boxShadow: "0 12px 40px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04) inset", zIndex: 200, padding: 12, animation: "tle-modal-in var(--m-modal) var(--ease-out)" }}>
-            <div style={{ color: th.textDim, fontSize: 10, marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" }}>Date Range — {dateRangeDropdown.colName}</div>
+            <div style={{ color: th.textDim, fontSize: 10, marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Date Range — {dateRangeDropdown.colName}</div>
             <div style={{ marginBottom: 8 }}>
-              <label style={{ display: "block", color: th.textMuted, fontSize: 10, marginBottom: 2, fontFamily: "-apple-system, sans-serif" }}>From</label>
+              <label style={{ display: "block", color: th.textMuted, fontSize: 10, marginBottom: 2, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>From</label>
               <input type="datetime-local" value={dateRangeDropdown.from} onChange={(e) => setDateRangeDropdown({ ...dateRangeDropdown, from: e.target.value })}
                 style={{ width: "100%", background: th.bgInput, border: `1px solid ${th.btnBorder}`, borderRadius: 4, color: th.text, fontSize: 11, padding: "4px 6px", outline: "none", fontFamily: "inherit", boxSizing: "border-box", colorScheme: themeName }} />
             </div>
             <div style={{ marginBottom: 10 }}>
-              <label style={{ display: "block", color: th.textMuted, fontSize: 10, marginBottom: 2, fontFamily: "-apple-system, sans-serif" }}>To</label>
+              <label style={{ display: "block", color: th.textMuted, fontSize: 10, marginBottom: 2, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>To</label>
               <input type="datetime-local" value={dateRangeDropdown.to} onChange={(e) => setDateRangeDropdown({ ...dateRangeDropdown, to: e.target.value })}
                 style={{ width: "100%", background: th.bgInput, border: `1px solid ${th.btnBorder}`, borderRadius: 4, color: th.text, fontSize: 11, padding: "4px 6px", outline: "none", fontFamily: "inherit", boxSizing: "border-box", colorScheme: themeName }} />
             </div>
@@ -3302,7 +3302,7 @@ export default function App() {
                 }
                 up("dateRangeFilters", newDrf);
                 setDateRangeDropdown(null);
-              }} style={{ padding: "3px 10px", background: th.primaryBtn, color: "#fff", border: "none", borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Apply</button>
+              }} style={{ padding: "3px 10px", background: th.primaryBtn, color: "#fff", border: "none", borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Apply</button>
             </div>
           </div>
         </>
@@ -3325,8 +3325,8 @@ export default function App() {
             <div onClick={(e) => e.stopPropagation()} style={{ WebkitAppRegion: "no-drag", background: th.modalBg + "f2", border: `1px solid ${th.glassBorder}`, borderRadius: 12, padding: 0, width: 560, maxWidth: "94vw", maxHeight: "88vh", display: "flex", flexDirection: "column", backdropFilter: "blur(40px) saturate(1.6)", WebkitBackdropFilter: "blur(40px) saturate(1.6)", boxShadow: "0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04) inset", animation: "tle-modal-in var(--m-modal) var(--ease-out)" }}>
               <div style={{ padding: "16px 20px 12px", borderBottom: `1px solid ${th.border}`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Merge Tabs</h3>
-                  <p style={{ margin: "3px 0 0", color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Merge Tabs</h3>
+                  <p style={{ margin: "3px 0 0", color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     Combine {checkedTabs.length} tab{checkedTabs.length !== 1 ? "s" : ""} into a unified timeline ({formatNumber(totalMergeRows)} rows)
                   </p>
                 </div>
@@ -3363,7 +3363,7 @@ export default function App() {
                   </div>
                 ))}
                 {checkedTabs.length < 2 && (
-                  <div style={{ padding: "12px 0", color: th.warning, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>
+                  <div style={{ padding: "12px 0", color: th.warning, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     Select at least 2 tabs to merge.
                   </div>
                 )}
@@ -3683,7 +3683,7 @@ export default function App() {
                 }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = th.btnBg; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
-                  style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 12, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                  style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 12, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   <span style={{ width: 16, textAlign: "center", fontSize: 11 }}>🔍</span>
                   Lookup on VirusTotal
                 </button>
@@ -3709,7 +3709,7 @@ export default function App() {
                 }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = th.btnBg; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
-                  style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.danger, fontSize: 12, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                  style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.danger, fontSize: 12, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   <span style={{ width: 16, textAlign: "center", fontSize: 11 }}>{'</>'}</span>
                   Decode Base64 PowerShell
                 </button>
@@ -3725,7 +3725,7 @@ export default function App() {
               }}
                 onMouseEnter={(e) => { e.currentTarget.style.background = th.btnBg; }}
                 onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
-                style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 12, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 12, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                 <span style={{ width: 16, textAlign: "center", fontSize: 11 }}>⏱</span>
                 Find Nearby Events...
               </button>

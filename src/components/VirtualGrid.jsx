@@ -161,7 +161,7 @@ export default function VirtualGrid({
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3, height: HEADER_BAR - 6 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 5, padding: "2px 8px", background: `${th.panelBg}88`, borderRadius: 6, border: `1px solid ${th.border}33` }}>
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="2"><rect x="3" y="12" width="4" height="9" rx="1" /><rect x="10" y="6" width="4" height="15" rx="1" /><rect x="17" y="3" width="4" height="18" rx="1" /></svg>
-                <span style={{ color: th.textDim, fontSize: 10, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>Timeline</span>
+                <span style={{ color: th.textDim, fontSize: 10, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Timeline</span>
               </div>
               <select value={effectiveHistCol || ""} onChange={(e) => { setHistogramCol(e.target.value); histBrushRef.current = { startIdx: null, endIdx: null, active: false }; hideBrushDOM(); }}
                 style={{ background: th.bgInput, border: `1px solid ${th.btnBorder}`, color: th.textDim, fontSize: 10, padding: "2px 6px", borderRadius: 4, cursor: "pointer", outline: "none" }}>
@@ -171,11 +171,11 @@ export default function VirtualGrid({
               <div style={{ display: "flex", background: th.btnBg, borderRadius: 6, border: `1px solid ${th.btnBorder}`, overflow: "hidden" }}>
                 {["day", "hour"].map((g) => (
                   <button key={g} onClick={() => { setHistGranularity(g); histBrushRef.current = { startIdx: null, endIdx: null, active: false }; hideBrushDOM(); }}
-                    style={{ padding: "2px 8px", fontSize: 9, fontWeight: histGranularity === g ? 600 : 400, background: histGranularity === g ? th.accent + "22" : "transparent", color: histGranularity === g ? th.accent : th.textMuted, border: "none", cursor: "pointer", fontFamily: "-apple-system,sans-serif", textTransform: "capitalize" }}>{g}</button>
+                    style={{ padding: "2px 8px", fontSize: 9, fontWeight: histGranularity === g ? 600 : 400, background: histGranularity === g ? th.accent + "22" : "transparent", color: histGranularity === g ? th.accent : th.textMuted, border: "none", cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", textTransform: "capitalize" }}>{g}</button>
                 ))}
               </div>
               {histogramData.length > 0 && (
-                <span style={{ color: th.textMuted, fontSize: 9, fontFamily: "-apple-system, sans-serif" }}>
+                <span style={{ color: th.textMuted, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   {histogramData[0]?.day} — {histogramData[histogramData.length - 1]?.day} ({histogramData.length} {bucketLabel}{histogramData.length !== 1 ? "s" : ""})
                 </span>
               )}
@@ -184,7 +184,7 @@ export default function VirtualGrid({
                   const next = { ...(ct.dateRangeFilters || {}) };
                   delete next[effectiveHistCol];
                   up("dateRangeFilters", next);
-                }} style={{ background: `${th.warning}22`, border: `1px solid ${th.warning}4D`, color: th.warning, cursor: "pointer", fontSize: 9, padding: "1px 8px", borderRadius: 3, marginLeft: "auto", fontFamily: "-apple-system,sans-serif" }}>
+                }} style={{ background: `${th.warning}22`, border: `1px solid ${th.warning}4D`, color: th.warning, cursor: "pointer", fontSize: 9, padding: "1px 8px", borderRadius: 3, marginLeft: "auto", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>
                   Clear filter
                 </button>
               )}
@@ -225,7 +225,7 @@ export default function VirtualGrid({
                       const y = CHART_PAD_T + chartH - (v / yMax) * chartH;
                       return <g key={`y-${v}`}>
                         <line x1={Y_AXIS_W} y1={y} x2={Y_AXIS_W + chartW} y2={y} stroke={gridColor} strokeWidth={1} strokeOpacity={0.6} />
-                        <text x={Y_AXIS_W - 4} y={y + 3} textAnchor="end" fill={textColor} fontSize={9} fontFamily="-apple-system,sans-serif">{v >= 1000 ? `${(v/1000).toFixed(v >= 10000 ? 0 : 1)}k` : v}</text>
+                        <text x={Y_AXIS_W - 4} y={y + 3} textAnchor="end" fill={textColor} fontSize={9} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">{v >= 1000 ? `${(v/1000).toFixed(v >= 10000 ? 0 : 1)}k` : v}</text>
                       </g>;
                     })}
                     {histogramData.map((d, i) => {
@@ -246,7 +246,7 @@ export default function VirtualGrid({
                       fill={th.accent + "15"} stroke={th.accent} strokeWidth={1} strokeDasharray="3 2" rx={2}
                       style={{ pointerEvents: "none", display: "none" }} />
                     <text ref={histBrushLabelRef} x={0} y={CHART_PAD_T - 3} textAnchor="middle"
-                      fill={th.accent} fontSize={8} fontWeight="600" fontFamily="-apple-system,sans-serif"
+                      fill={th.accent} fontSize={8} fontWeight="600" fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif"
                       style={{ pointerEvents: "none", display: "none" }} />
                     <line x1={Y_AXIS_W} y1={CHART_PAD_T + chartH} x2={Y_AXIS_W + chartW} y2={CHART_PAD_T + chartH} stroke={gridColor} strokeWidth={1} />
                     {histogramData.map((d, i) => {
@@ -256,18 +256,18 @@ export default function VirtualGrid({
                         const p = d.day.split(" ");
                         const dateParts = (p[0] || "").split("-");
                         const label = dateParts.length === 3 ? `${dateParts[1]}/${dateParts[2]} ${p[1] || ""}:00` : d.day;
-                        return <text key={`xl-${i}`} x={x} y={svgH - 2} textAnchor="middle" fill={textColor} fontSize={7} fontFamily="-apple-system,sans-serif">{label}</text>;
+                        return <text key={`xl-${i}`} x={x} y={svgH - 2} textAnchor="middle" fill={textColor} fontSize={7} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">{label}</text>;
                       }
                       const parts = d.day.split("-");
                       const label = parts.length === 3 ? `${parts[1]}/${parts[2]}` : d.day;
-                      return <text key={`xl-${i}`} x={x} y={svgH - 2} textAnchor="middle" fill={textColor} fontSize={8} fontFamily="-apple-system,sans-serif">{label}</text>;
+                      return <text key={`xl-${i}`} x={x} y={svgH - 2} textAnchor="middle" fill={textColor} fontSize={8} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">{label}</text>;
                     })}
                   </>);
                 })()}
               </svg>
             ) : (
               <div style={{ height: svgH, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <span style={{ color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>{histogramLoaded ? "No timestamp data to display" : "Loading histogram..."}</span>
+                <span style={{ color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{histogramLoaded ? "No timestamp data to display" : "Loading histogram..."}</span>
               </div>
             )}
             {/* Drag handle */}
@@ -298,7 +298,7 @@ export default function VirtualGrid({
                 indexes build in the background (queries work via WAL + lazy _ensureIndex,
                 search via LIKE). pointerEvents:none so it never intercepts clicks. */}
             {ct && ct.dataReady && !ct.indexesReady && !ct.indexError && (
-              <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", zIndex: 50, pointerEvents: "none", display: "flex", alignItems: "center", gap: 10, padding: "7px 14px", borderRadius: 8, background: (th.panelBg || th.bg) + "f2", border: `1px solid ${th.border}`, boxShadow: "0 4px 16px rgba(0,0,0,0.35)", fontFamily: "-apple-system, sans-serif", maxWidth: "90%" }}>
+              <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", zIndex: 50, pointerEvents: "none", display: "flex", alignItems: "center", gap: 10, padding: "7px 14px", borderRadius: 8, background: (th.panelBg || th.bg) + "f2", border: `1px solid ${th.border}`, boxShadow: "0 4px 16px rgba(0,0,0,0.35)", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', maxWidth: "90%" }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="2" style={{ animation: "tle-pulse 2s ease-in-out infinite", flexShrink: 0 }}>
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill={(th.accent) + "18"} />
                 </svg>
@@ -316,7 +316,7 @@ export default function VirtualGrid({
             {/* Non-blocking search-index banner — grid stays interactive; search uses the
                 substring (LIKE) scan until this finishes. pointerEvents:none = click-through. */}
             {ct && ct.dataReady && ct.indexesReady && ftsTotal > 0 && !ct.ftsReady && !ct.ftsError && (
-              <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", zIndex: 50, pointerEvents: "none", display: "flex", alignItems: "center", gap: 10, padding: "7px 14px", borderRadius: 8, background: (th.panelBg || th.bg) + "f2", border: `1px solid ${th.border}`, boxShadow: "0 4px 16px rgba(0,0,0,0.35)", fontFamily: "-apple-system, sans-serif", maxWidth: "90%" }}>
+              <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", zIndex: 50, pointerEvents: "none", display: "flex", alignItems: "center", gap: 10, padding: "7px 14px", borderRadius: 8, background: (th.panelBg || th.bg) + "f2", border: `1px solid ${th.border}`, boxShadow: "0 4px 16px rgba(0,0,0,0.35)", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', maxWidth: "90%" }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="2" style={{ animation: "tle-pulse 2s ease-in-out infinite", flexShrink: 0 }}>
                   <circle cx="11" cy="11" r="8" fill={(th.accent) + "18"} />
                   <path d="M21 21l-4.35-4.35" strokeLinecap="round" />
@@ -340,10 +340,10 @@ export default function VirtualGrid({
                   <line x1="16" y1="13" x2="8" y2="13" />
                   <line x1="16" y1="17" x2="8" y2="17" />
                 </svg>
-                <div style={{ color: th.text, fontSize: 15, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ color: th.text, fontSize: 15, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   Extracting Resident Data
                 </div>
-                <div style={{ color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif", textAlign: "center", maxWidth: 320, lineHeight: 1.5 }}>
+                <div style={{ color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textAlign: "center", maxWidth: 320, lineHeight: 1.5 }}>
                   {extractProgress.total > 0
                     ? `${extractProgress.percent}% — ${extractProgress.processed.toLocaleString()} / ${extractProgress.total.toLocaleString()} records`
                     : "Preparing..."}
@@ -505,7 +505,7 @@ export default function VirtualGrid({
                   
                   
                   return (
-                    <div style={{ width: evW, minWidth: EVIDENCE_COL_MIN_WIDTH, boxSizing: "border-box", padding: "0 6px", display: "flex", alignItems: "center", height: FILTER_HEIGHT, borderRight: `1px solid ${th.border}`, position: "sticky", left: leftBase, zIndex: 11, background: th.bg + "cc", fontSize: 9, color: ct.evidencePillFilter ? th.accent : th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ width: evW, minWidth: EVIDENCE_COL_MIN_WIDTH, boxSizing: "border-box", padding: "0 6px", display: "flex", alignItems: "center", height: FILTER_HEIGHT, borderRight: `1px solid ${th.border}`, position: "sticky", left: leftBase, zIndex: 11, background: th.bg + "cc", fontSize: 9, color: ct.evidencePillFilter ? th.accent : th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {ct.evidencePillFilter ? `Focus: ${ct.evidencePillFilter}` : `${Object.keys(pillsMap).length} tagged`}
                     </div>
                   );
@@ -574,9 +574,9 @@ export default function VirtualGrid({
                           </div>
                         )}
                         <span style={{ color: th.accent, fontSize: 10, width: 14, textAlign: "center", flexShrink: 0 }}>{isExpanded ? "▼" : "▶"}</span>
-                        <span style={{ color: th.text, fontSize: 12, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>{item.colName}:</span>
-                        <span style={{ color: th.text, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>{item.value || "(empty)"}</span>
-                        <span style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>— {formatNumber(item.count)} rows</span>
+                        <span style={{ color: th.text, fontSize: 12, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{item.colName}:</span>
+                        <span style={{ color: th.text, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{item.value || "(empty)"}</span>
+                        <span style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>— {formatNumber(item.count)} rows</span>
                       </div>
                     );
                   }
@@ -586,7 +586,7 @@ export default function VirtualGrid({
                     const indent = (item.depth || 0) * 20 + 32;
                     const remaining = item.total - item.loaded;
                     return (
-                      <div key={`m-${item.pathKey}`} style={{ height: ROW_HEIGHT, position: "absolute", top: ai * ROW_HEIGHT - (pageOffset || 0), display: "flex", alignItems: "center", paddingLeft: indent, color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif", gap: 8 }}>
+                      <div key={`m-${item.pathKey}`} style={{ height: ROW_HEIGHT, position: "absolute", top: ai * ROW_HEIGHT - (pageOffset || 0), display: "flex", alignItems: "center", paddingLeft: indent, color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', gap: 8 }}>
                         <span style={{ fontStyle: "italic" }}>Showing {formatNumber(item.loaded)} of {formatNumber(item.total)}</span>
                         <button onClick={() => loadMoreGroupRows(item.pathKey, false)}
                           style={{ background: th.accent + "22", color: th.accent, border: `1px solid ${th.accent}44`, borderRadius: 3, padding: "1px 8px", fontSize: 10, cursor: "pointer", fontFamily: "inherit" }}>
@@ -748,7 +748,7 @@ export default function VirtualGrid({
                 <div style={{ width: 36, height: 3, borderRadius: 2, background: th.textMuted + "55" }} />
               </div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "4px 12px", background: th.toolbarBg, backdropFilter: "blur(20px) saturate(180%)", WebkitBackdropFilter: "blur(20px) saturate(180%)", borderBottom: `1px solid ${th.glassBorder}`, flexShrink: 0 }}>
-                <span style={{ color: th.accent, fontSize: 11, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>
+                <span style={{ color: th.accent, fontSize: 11, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   Row Detail — Row {selectedRow + 1} (ID: {selectedRowData.__idx})
                 </span>
                 <button onClick={() => setDetailPanelOpen(false)} aria-label="Close row detail" title="Close row detail" style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 13, padding: "2px 6px" }}>✕</button>
@@ -756,7 +756,7 @@ export default function VirtualGrid({
               <div style={{ flex: 1, overflow: "auto", padding: "4px 12px" }}>
                 {ct.headers.map((h) => (
                   <div key={h} style={{ display: "flex", gap: 12, padding: "3px 0", borderBottom: `1px solid ${th.bgAlt}`, alignItems: "flex-start" }}>
-                    <span style={{ width: 180, minWidth: 180, fontWeight: 600, color: ct.hiddenColumns.has(h) ? th.textMuted : th.textDim, fontSize: 11, flexShrink: 0, fontFamily: "-apple-system, sans-serif" }}>
+                    <span style={{ width: 180, minWidth: 180, fontWeight: 600, color: ct.hiddenColumns.has(h) ? th.textMuted : th.textDim, fontSize: 11, flexShrink: 0, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {h}{ct.hiddenColumns.has(h) && <span style={{ fontSize: 9, marginLeft: 4, color: th.textMuted }}>(hidden)</span>}
                     </span>
                     <span style={{ flex: 1, color: th.text, fontSize: 11, fontFamily: "'SF Mono', Menlo, monospace", wordBreak: "break-all", whiteSpace: "pre-wrap" }}>

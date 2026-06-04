@@ -371,7 +371,7 @@ export default function RdpBitmapCacheModal() {
     fontSize: 13,
     fontWeight: 700,
     cursor: "pointer",
-    fontFamily: "-apple-system, sans-serif",
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif',
   };
   const primaryButton = { ...buttonBase, background: th.accent, color: "#fff", borderColor: th.accent };
   const secondaryButton = { ...buttonBase, background: th.panelBg, color: th.text };
@@ -643,7 +643,7 @@ export default function RdpBitmapCacheModal() {
                           color: th.text,
                           cursor: "pointer",
                           textAlign: "left",
-                          fontFamily: "-apple-system, sans-serif",
+                          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif',
                         }}
                       >
                         <span style={{ height: 68, display: "flex", alignItems: "center", justifyContent: "center", background: "#050607", borderRadius: 5, overflow: "hidden" }}>

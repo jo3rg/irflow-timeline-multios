@@ -39,7 +39,7 @@ export default function SigmaTargetStep() {
                     const active = (modal.scanMode || "evtx-dir") === v.id;
                     return (
                       <button key={v.id} onClick={() => !v.disabled && setModal((p) => ({ ...p, scanMode: v.id, largeJsSigmaScanConfirmed: false, scanPreflight: null }))} disabled={v.disabled}
-                        style={{ padding: "9px 11px", minHeight: 58, borderRadius: 8, textAlign: "left", cursor: v.disabled ? "not-allowed" : "pointer", background: active ? `${v.color}18` : th.panelBg, border: `1px solid ${active ? v.color + "66" : th.border + "44"}`, opacity: v.disabled ? 0.45 : 1, fontFamily: "-apple-system,sans-serif" }}>
+                        style={{ padding: "9px 11px", minHeight: 58, borderRadius: 8, textAlign: "left", cursor: v.disabled ? "not-allowed" : "pointer", background: active ? `${v.color}18` : th.panelBg, border: `1px solid ${active ? v.color + "66" : th.border + "44"}`, opacity: v.disabled ? 0.45 : 1, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>
                         <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
                           <span style={{ width: 10, height: 10, borderRadius: 999, background: active ? v.color : "transparent", border: `1px solid ${active ? v.color : th.textMuted}`, flexShrink: 0 }} />
                           <span style={{ color: active ? th.text : th.textDim, fontSize: 12, lineHeight: 1.25, fontWeight: 700, minWidth: 0, ...wrapTextStyle }}>{v.label}</span>
@@ -73,7 +73,7 @@ export default function SigmaTargetStep() {
                       )}
                     </div>
                     {info ? (
-                      <div style={{ padding: "8px 12px", background: `${color}08`, border: `1px solid ${color}18`, borderRadius: 8, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                      <div style={{ padding: "8px 12px", background: `${color}08`, border: `1px solid ${color}18`, borderRadius: 8, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: info.files?.length > 0 ? 6 : 0 }}>
                           <span style={{ color: th.text, fontWeight: 600 }}>
                             <span style={{ color }}>{formatNumber(info.fileCount || 0)}</span> EvtxECmd file{(info.fileCount || 0) === 1 ? "" : "s"}
@@ -122,7 +122,7 @@ export default function SigmaTargetStep() {
                   : isHayabusa ? "Fields extracted from Details/ExtraFieldInfo compact format"
                   : "Best-effort column matching";
                 return (
-                  <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "5px 8px", padding: "6px 12px", background: `${fmtColor}08`, border: `1px solid ${fmtColor}18`, borderRadius: 8, marginBottom: 10, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                  <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "5px 8px", padding: "6px 12px", background: `${fmtColor}08`, border: `1px solid ${fmtColor}18`, borderRadius: 8, marginBottom: 10, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={fmtColor} strokeWidth="2" strokeLinecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                     <span style={{ color: th.text, fontWeight: 600 }}>Format: <span style={{ color: fmtColor }}>{fmt}</span></span>
                     <span style={{ color: th.textMuted }}>{"\u00B7"}</span>
@@ -142,7 +142,7 @@ export default function SigmaTargetStep() {
                 return (
                   <div style={{ marginBottom: 10 }}>
                     {/* Hayabusa engine status */}
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 12px", background: hbInstalled ? th.sev.clean + "08" : `${evtxColor}08`, border: `1px solid ${hbInstalled ? th.sev.clean + "18" : evtxColor + "18"}`, borderRadius: 8, marginBottom: 8, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 12px", background: hbInstalled ? th.sev.clean + "08" : `${evtxColor}08`, border: `1px solid ${hbInstalled ? th.sev.clean + "18" : evtxColor + "18"}`, borderRadius: 8, marginBottom: 8, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {hbInstalled ? (
                         <Fragment>
                           <span style={{ color: th.text, flex: 1 }}>
@@ -178,7 +178,7 @@ export default function SigmaTargetStep() {
                       )}
                     </div>
                     {dirInfo && (
-                      <div style={{ padding: "8px 12px", background: `${evtxColor}08`, border: `1px solid ${evtxColor}18`, borderRadius: 8, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                      <div style={{ padding: "8px 12px", background: `${evtxColor}08`, border: `1px solid ${evtxColor}18`, borderRadius: 8, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: dirInfo.files?.length > 0 ? 6 : 0 }}>
                           <span style={{ color: th.text, fontWeight: 600 }}>
                             <span style={{ color: evtxColor }}>{dirInfo.fileCount}</span> EVTX file{dirInfo.fileCount !== 1 ? "s" : ""}
@@ -202,8 +202,8 @@ export default function SigmaTargetStep() {
                       <div style={{ marginTop: 8 }}>
                         <button onClick={() => setModal((p) => ({ ...p, showTriage: !p.showTriage }))} style={{ display: "flex", alignItems: "center", gap: 6, background: "none", border: "none", cursor: "pointer", padding: "4px 0", width: "100%" }}>
                           <span style={{ fontSize: 9, color: th.textMuted, transition: "transform var(--m-base)", transform: modal.showTriage ? "rotate(90deg)" : "rotate(0deg)" }}>{"\u25B6"}</span>
-                          <span style={{ fontSize: 10, color: th.textDim, fontWeight: 600, fontFamily: "-apple-system,sans-serif", textTransform: "uppercase", letterSpacing: "0.06em" }}>Triage Tools</span>
-                          <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system,sans-serif" }}>Log metrics, computers, event IDs, logons, pivot IOCs</span>
+                          <span style={{ fontSize: 10, color: th.textDim, fontWeight: 600, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", textTransform: "uppercase", letterSpacing: "0.06em" }}>Triage Tools</span>
+                          <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>Log metrics, computers, event IDs, logons, pivot IOCs</span>
                         </button>
                         {modal.showTriage && <div style={{ marginTop: 4 }}>
                         <div style={{ display: "flex", gap: 4, marginBottom: 6 }}>
@@ -220,7 +220,7 @@ export default function SigmaTargetStep() {
                             const cached = !!modal.metricsData?.[m.id];
                             return (
                               <button key={m.id} onClick={() => handleRunMetrics(m.id)} disabled={loading}
-                                style={{ padding: "3px 10px", borderRadius: 4, fontSize: 9, cursor: loading ? "wait" : "pointer", fontWeight: active ? 600 : 400, fontFamily: "-apple-system,sans-serif",
+                                style={{ padding: "3px 10px", borderRadius: 4, fontSize: 9, cursor: loading ? "wait" : "pointer", fontWeight: active ? 600 : 400, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif",
                                   background: active ? `${th.accent}18` : "transparent", color: active ? th.accent : cached ? th.text : th.textMuted,
                                   border: `1px solid ${active ? th.accent + "44" : cached ? th.border + "44" : th.border + "22"}`,
                                 }}>

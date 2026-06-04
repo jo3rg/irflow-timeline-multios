@@ -105,7 +105,7 @@ export default function MenuBar({
   const setActiveTab = useTabStore((s) => s.setActiveTab);
   const setTabs = useTabStore((s) => s.setTabs);
 
-  const tb = { display: "flex", alignItems: "center", gap: 5, padding: "5px 12px", background: "transparent", color: th.textDim, border: "none", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: "-apple-system,sans-serif", whiteSpace: "nowrap" };
+  const tb = { display: "flex", alignItems: "center", gap: 5, padding: "5px 12px", background: "transparent", color: th.textDim, border: "none", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", whiteSpace: "nowrap" };
 
   // Icon helper used in View/Actions/Tools menus
   const ic = (d, color) => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={color || th.accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>{d}</svg>;
@@ -115,14 +115,14 @@ export default function MenuBar({
     if (item.type === "separator") return <div key={`sep-${i}`} style={{ height: 1, background: th.border, margin: "4px 12px" }} />;
     if (item.type === "section") return (
       <div key={item.label} style={{ padding: "6px 14px 4px", borderTop: `1px solid ${th.border}33`, marginTop: 2 }}>
-        <span style={{ fontSize: 9, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "-apple-system, sans-serif" }}>{item.label}</span>
+        <span style={{ fontSize: 9, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{item.label}</span>
       </div>
     );
     return (
       <button key={item.label} role="menuitem" onClick={() => { closeFn(); item.action?.(); }} disabled={item.disabled}
         onMouseEnter={(e) => { if (!item.disabled) { e.currentTarget.style.background = `${th.accent}15`; e.currentTarget.style.borderLeft = `2px solid ${th.accent}`; e.currentTarget.style.paddingLeft = "12px"; } }}
         onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderLeft = "2px solid transparent"; e.currentTarget.style.paddingLeft = "12px"; }}
-        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "7px 14px 7px 12px", background: "none", border: "none", borderLeft: "2px solid transparent", color: item.disabled ? th.textMuted : th.text, fontSize: 13, cursor: item.disabled ? "default" : "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif", opacity: item.disabled ? 0.4 : 1, transition: "background var(--m-fast) var(--ease-out), border-color var(--m-fast) var(--ease-out)" }}>
+        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "7px 14px 7px 12px", background: "none", border: "none", borderLeft: "2px solid transparent", color: item.disabled ? th.textMuted : th.text, fontSize: 13, cursor: item.disabled ? "default" : "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', opacity: item.disabled ? 0.4 : 1, transition: "background var(--m-fast) var(--ease-out), border-color var(--m-fast) var(--ease-out)" }}>
         {item.icon}
         {item.label}
       </button>
@@ -280,7 +280,7 @@ export default function MenuBar({
     <button key={item.label} role="menuitem" onClick={() => { setToolsOpen(false); item.action(); }} disabled={item.disabled}
       onMouseEnter={(e) => { if (!item.disabled) { e.currentTarget.style.background = `${th.accent}15`; e.currentTarget.style.borderLeft = `2px solid ${th.accent}`; e.currentTarget.style.paddingLeft = `${indent}px`; } }}
       onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderLeft = "2px solid transparent"; e.currentTarget.style.paddingLeft = `${indent}px`; }}
-      style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: `7px 14px 7px ${indent}px`, background: "none", border: "none", borderLeft: "2px solid transparent", color: item.disabled ? th.textMuted : th.text, fontSize: 13, cursor: item.disabled ? "default" : "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif", opacity: item.disabled ? 0.4 : 1, transition: "background var(--m-fast) var(--ease-out), border-color var(--m-fast) var(--ease-out)" }}>
+      style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: `7px 14px 7px ${indent}px`, background: "none", border: "none", borderLeft: "2px solid transparent", color: item.disabled ? th.textMuted : th.text, fontSize: 13, cursor: item.disabled ? "default" : "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', opacity: item.disabled ? 0.4 : 1, transition: "background var(--m-fast) var(--ease-out), border-color var(--m-fast) var(--ease-out)" }}>
       {item.icon}
       {item.label}
     </button>
@@ -292,7 +292,7 @@ export default function MenuBar({
     if (item.section) {
       return (
         <div key={`sec-${item.section}`} style={{ padding: isFirst ? "2px 14px 4px" : "6px 14px 4px", borderTop: isFirst ? "none" : `1px solid ${th.border}33`, marginTop: isFirst ? 0 : 2 }}>
-          <span style={{ fontSize: 9, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "-apple-system, sans-serif" }}>{item.section}</span>
+          <span style={{ fontSize: 9, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{item.section}</span>
         </div>
       );
     }
@@ -304,7 +304,7 @@ export default function MenuBar({
           <button onClick={() => setToolsMenuExpanded((p) => ({ ...p, [item.group]: !p[item.group] }))}
             onMouseEnter={(e) => { e.currentTarget.style.background = `${th.accent}10`; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
-            style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: `7px 14px 7px ${indent}px`, background: "none", border: "none", borderLeft: "2px solid transparent", color: th.text, fontSize: 13, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif", transition: "background var(--m-fast) var(--ease-out), border-color var(--m-fast) var(--ease-out)" }}>
+            style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: `7px 14px 7px ${indent}px`, background: "none", border: "none", borderLeft: "2px solid transparent", color: th.text, fontSize: 13, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', transition: "background var(--m-fast) var(--ease-out), border-color var(--m-fast) var(--ease-out)" }}>
             {item.icon}
             <span style={{ flex: 1 }}>{item.group}</span>
             <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke={th.textMuted} strokeWidth="1.5" strokeLinecap="round" style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)", transition: "transform var(--m-base) ease", flexShrink: 0 }}>
@@ -412,7 +412,7 @@ export default function MenuBar({
                     <div key={item.label} style={{ position: "relative" }}
                       onMouseEnter={(e) => { const el = e.currentTarget; el.dataset.hover = "1"; el.querySelector("[data-submenu]")?.style.setProperty("display", "block"); }}
                       onMouseLeave={(e) => { const el = e.currentTarget; el.dataset.hover = ""; el.querySelector("[data-submenu]")?.style.setProperty("display", "none"); }}>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "6px 16px", cursor: "default", fontSize: 13, fontFamily: "-apple-system, sans-serif", color: th.text }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "6px 16px", cursor: "default", fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.text }}>
                         <span>{item.label}</span>
                         <span style={{ fontSize: 10, color: th.textMuted, marginLeft: 12 }}>▶</span>
                       </div>
@@ -421,7 +421,7 @@ export default function MenuBar({
                           {recentFiles.map((fp, ri) => (
                             <div key={ri} onClick={() => { setFileMenuOpen(false); tle?.openRecentFile(fp).then((r) => { if (r?.error) toast.error("Could not open file", { detail: `${r.error}\n${fp}` }); }); }}
                               title={fp}
-                              style={{ padding: "6px 16px", cursor: "pointer", fontSize: 12, fontFamily: "-apple-system, sans-serif", color: th.text, overflow: "hidden", textOverflow: "ellipsis" }}
+                              style={{ padding: "6px 16px", cursor: "pointer", fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.text, overflow: "hidden", textOverflow: "ellipsis" }}
                               onMouseEnter={(e) => e.currentTarget.style.background = th.selection}
                               onMouseLeave={(e) => e.currentTarget.style.background = "transparent"}>
                               {fp.split("/").pop()}
@@ -430,13 +430,13 @@ export default function MenuBar({
                           ))}
                           <div style={{ height: 1, background: th.border, margin: "4px 12px" }} />
                           <div onClick={() => { setFileMenuOpen(false); tle?.clearRecentFiles(); setRecentFiles([]); }}
-                            style={{ padding: "6px 16px", cursor: "pointer", fontSize: 12, fontFamily: "-apple-system, sans-serif", color: th.textMuted }}
+                            style={{ padding: "6px 16px", cursor: "pointer", fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.textMuted }}
                             onMouseEnter={(e) => e.currentTarget.style.background = th.selection}
                             onMouseLeave={(e) => e.currentTarget.style.background = "transparent"}>
                             Clear Recent Files
                           </div>
                         </>) : (
-                          <div style={{ padding: "6px 16px", fontSize: 12, fontFamily: "-apple-system, sans-serif", color: th.textMuted, fontStyle: "italic" }}>No recent files</div>
+                          <div style={{ padding: "6px 16px", fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.textMuted, fontStyle: "italic" }}>No recent files</div>
                         )}
                       </div>
                     </div>
@@ -444,7 +444,7 @@ export default function MenuBar({
                 }
                 return (
                   <button key={item.label} type="button" role="menuitem" disabled={item.disabled} onClick={() => { if (!item.disabled) { setFileMenuOpen(false); item.action?.(); } }}
-                    style={{ width: "100%", border: "none", background: "transparent", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "6px 16px", cursor: item.disabled ? "default" : "pointer", fontSize: 13, fontFamily: "-apple-system, sans-serif", color: item.disabled ? th.textMuted : th.text, opacity: item.disabled ? 0.5 : 1 }}
+                    style={{ width: "100%", border: "none", background: "transparent", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "6px 16px", cursor: item.disabled ? "default" : "pointer", fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: item.disabled ? th.textMuted : th.text, opacity: item.disabled ? 0.5 : 1 }}
                     onMouseEnter={(e) => { if (!item.disabled) e.currentTarget.style.background = th.selection; }}
                     onMouseLeave={(e) => e.currentTarget.style.background = "transparent"}>
                     <span>{item.label}</span>
@@ -506,7 +506,7 @@ export default function MenuBar({
                 if (item.type === "separator") return <div key={`sep-${i}`} style={{ height: 1, background: th.border, margin: "4px 12px" }} />;
                 return (
                   <button key={item.label} type="button" role="menuitem" onClick={() => { setHelpMenuOpen(false); item.action?.(); }}
-                    style={{ width: "100%", border: "none", background: "transparent", textAlign: "left", display: "flex", alignItems: "center", gap: 10, padding: "7px 14px", cursor: "pointer", fontSize: 13, fontFamily: "-apple-system, sans-serif", color: th.text }}
+                    style={{ width: "100%", border: "none", background: "transparent", textAlign: "left", display: "flex", alignItems: "center", gap: 10, padding: "7px 14px", cursor: "pointer", fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.text }}
                     onMouseEnter={(e) => e.currentTarget.style.background = th.selection}
                     onMouseLeave={(e) => e.currentTarget.style.background = "transparent"}>
                     {item.icon}
@@ -544,7 +544,7 @@ export default function MenuBar({
 
         {/* Proximity filter pill */}
         {proximityFilter && ct?.dateRangeFilters?.[proximityFilter.tsCol] && (
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "3px 8px", background: `${th.warning}22`, border: `1px solid ${th.warning}4D`, borderRadius: 10, color: th.warning, fontSize: 10, fontFamily: "-apple-system,sans-serif", whiteSpace: "nowrap" }}
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "3px 8px", background: `${th.warning}22`, border: `1px solid ${th.warning}4D`, borderRadius: 10, color: th.warning, fontSize: 10, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", whiteSpace: "nowrap" }}
             title={`Proximity: ±${proximityFilter.label} around ${proximityFilter.pivotRaw}`}>
             ⏱ ±{proximityFilter.label}
             <span style={{ color: th.textMuted, maxWidth: 80, overflow: "hidden", textOverflow: "ellipsis" }}>{" near "}{(proximityFilter.pivotRaw || "").slice(11, 19)}</span>
@@ -563,7 +563,7 @@ export default function MenuBar({
         <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "0 6px", flexShrink: 0 }}>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={th.warning} strokeWidth="2.5" style={{ animation: "tle-spin 1s linear infinite", flexShrink: 0 }}>
             <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" /></svg>
-          <span style={{ color: th.warning, fontSize: 9, fontFamily: "-apple-system,sans-serif", whiteSpace: "nowrap" }}>
+          <span style={{ color: th.warning, fontSize: 9, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", whiteSpace: "nowrap" }}>
             {!ct.indexesReady && (!ct.ftsReady && ct.ftsTotal > 0)
               ? `Indexing cols ${ct.indexesBuilt || 0}/${ct.indexesTotal || "..."} + search ${ftsPct}%`
               : !ct.indexesReady

@@ -96,10 +96,10 @@ export default function SigmaResultsView() {
                 const exact = modal.sourceAction === "open";
                 return (
                   <div style={{ padding: "24px 0", textAlign: "center" }}>
-                    <div style={{ fontSize: 13, color: th.text, fontWeight: 600, marginBottom: 4, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ fontSize: 13, color: th.text, fontWeight: 600, marginBottom: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {isDone ? "Tab created" : exact ? "Importing exact source rows into new tab" : "Importing scan results into new tab"}
                     </div>
-                    <div style={{ fontSize: 11, color: th.textDim, marginBottom: 10, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ fontSize: 11, color: th.textDim, marginBottom: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {formatNumber(inserted)} / {formatNumber(total)} events
                       <span style={{ marginLeft: 10, color: th.accent, fontFamily: "'SF Mono',Menlo,monospace", fontWeight: 600 }}>{pct}%</span>
                     </div>
@@ -113,7 +113,7 @@ export default function SigmaResultsView() {
                         boxShadow: `0 0 8px ${th.accent}44`,
                       }} />
                     </div>
-                    <div style={{ fontSize: 10, color: th.textMuted, marginTop: 8, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ fontSize: 10, color: th.textMuted, marginTop: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {ip.text || (isDone ? "Indexes building in background — modal will close shortly" : "Inserting rows into SQLite tab...")}
                     </div>
                   </div>
@@ -122,13 +122,13 @@ export default function SigmaResultsView() {
 
               {/* Scan messages */}
               {!modal.openingTab && modal.sourceAction !== "open" && resultErrors.length > 0 && (
-                <div style={{ padding: "8px 12px", background: th.sev.critical + "15", border: `1px solid ${th.sev.critical}33`, borderRadius: 6, marginBottom: 10, fontSize: 11, color: th.sev.critical, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ padding: "8px 12px", background: th.sev.critical + "15", border: `1px solid ${th.sev.critical}33`, borderRadius: 6, marginBottom: 10, fontSize: 11, color: th.sev.critical, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   <div style={{ fontWeight: 700, marginBottom: 3 }}>Scan errors</div>
                   {resultErrors.map((e, i) => <div key={i}>{e}</div>)}
                 </div>
               )}
               {!modal.openingTab && modal.sourceAction !== "open" && resultWarnings.length > 0 && (
-                <div style={{ padding: "8px 12px", background: th.sev.med + "15", border: `1px solid ${th.sev.med}44`, borderRadius: 6, marginBottom: 10, fontSize: 11, color: th.sev.med, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ padding: "8px 12px", background: th.sev.med + "15", border: `1px solid ${th.sev.med}44`, borderRadius: 6, marginBottom: 10, fontSize: 11, color: th.sev.med, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   <div style={{ fontWeight: 700, marginBottom: 3 }}>Scan notices</div>
                   {resultWarnings.map((w, i) => <div key={i}>{w}</div>)}
                 </div>
@@ -136,7 +136,7 @@ export default function SigmaResultsView() {
 
               {/* Row-cap warning — shown when the scan matched more events than we materialized */}
               {!modal.openingTab && modal.sourceAction !== "open" && results.stats?.eventRowsCapped && (
-                <div style={{ padding: "8px 12px", background: th.sev.med + "15", border: `1px solid ${th.sev.med}44`, borderRadius: 6, marginBottom: 10, fontSize: 11, color: th.sev.med, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "flex-start", gap: 8 }}>
+                <div style={{ padding: "8px 12px", background: th.sev.med + "15", border: `1px solid ${th.sev.med}44`, borderRadius: 6, marginBottom: 10, fontSize: 11, color: th.sev.med, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "flex-start", gap: 8 }}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={th.sev.med} strokeWidth="2" strokeLinecap="round" style={{ flexShrink: 0, marginTop: 1 }}><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                   <div>
                     <div style={{ fontWeight: 600, marginBottom: 2 }}>
@@ -186,7 +186,7 @@ export default function SigmaResultsView() {
                   ))}
                 </div>
                 {(results.eventRowCount || 0) > 0 && (
-                  <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginLeft: 4 }}>
+                  <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginLeft: 4 }}>
                     Preview shows {formatNumber((sigmaResultsRef.current?.eventRows || []).length)} of {formatNumber(results.eventRowCount || 0)} rows. Export and Open as Tab use all persisted results.
                   </span>
                 )}
@@ -236,7 +236,7 @@ export default function SigmaResultsView() {
                 const totalW = COLS.reduce((s, c) => s + c.w, 0);
                 return (
                   <div style={{ borderRadius: 6, border: `1px solid ${th.border}`, overflow: "hidden", background: th.modalBg }}>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "6px 8px", background: th.panelBg, borderBottom: `1px solid ${th.border}66`, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "6px 8px", background: th.panelBg, borderBottom: `1px solid ${th.border}66`, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       <span>Drag header edges to resize columns.</span>
                       {Object.keys(columnWidths).length > 0 && (
                         <button

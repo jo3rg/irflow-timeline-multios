@@ -567,8 +567,8 @@ strong{color:${c.text}}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={th.danger} strokeWidth="1.8" strokeLinecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill={(th.danger) + "18"}/><rect x="10" y="9" width="4" height="5" rx="1"/><circle cx="12" cy="7.5" r="2.5" fill="none"/></svg>
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.01em" }}>Ransomware MFT Analysis</h3>
-              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>Identify encrypted files, ransom notes, and suspicious activity</p>
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.01em" }}>Ransomware MFT Analysis</h3>
+              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Identify encrypted files, ransom notes, and suspicious activity</p>
             </div>
           </div>
           <button onClick={() => setModal(null)} style={{ background: `${th.border}22`, border: `1px solid ${th.border}33`, color: th.textMuted, cursor: "pointer", fontSize: 14, padding: "4px 8px", borderRadius: 6, lineHeight: 1 }}>{"\u2715"}</button>
@@ -580,7 +580,7 @@ strong{color:${c.text}}
           {phase === "input" && (<>
             {/* MFT format warning */}
             {ct?.sourceFormat && ct.sourceFormat !== "raw-mft" && (
-              <div style={{ marginBottom: 10, padding: "8px 12px", background: `${th.warning}0a`, border: `1px solid ${th.warning}22`, borderRadius: 8, fontSize: 10, color: th.warning, fontFamily: "-apple-system, sans-serif" }}>
+              <div style={{ marginBottom: 10, padding: "8px 12px", background: `${th.warning}0a`, border: `1px solid ${th.warning}22`, borderRadius: 8, fontSize: 10, color: th.warning, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                 This tab was not imported as raw MFT data. Results may be unreliable — timestamps and columns may not match MFT semantics.
               </div>
             )}
@@ -588,8 +588,8 @@ strong{color:${c.text}}
             {!scanData && (
               <div style={{ marginBottom: 14, padding: "14px 16px", background: `linear-gradient(135deg, ${th.accent}08, ${th.panelBg}cc)`, border: `1px solid ${th.accent}22`, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Auto-detect ransomware indicators</div>
-                  <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginTop: 2 }}>Scan MFT for suspicious extensions and ransom note patterns</div>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Auto-detect ransomware indicators</div>
+                  <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 2 }}>Scan MFT for suspicious extensions and ransom note patterns</div>
                 </div>
                 <button onClick={handleScan} style={{ ...ms.bp, borderRadius: 8, fontSize: 11, padding: "6px 16px" }}>Scan MFT</button>
               </div>
@@ -606,8 +606,8 @@ strong{color:${c.text}}
               return (
               <div style={{ marginBottom: 14 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                  <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Detected Encrypted Extensions</span>
-                  {selExts.size > 1 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{selExts.size} selected</span>}
+                  <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Detected Encrypted Extensions</span>
+                  {selExts.size > 1 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{selExts.size} selected</span>}
                 </div>
                 <div style={{ maxHeight: 180, overflow: "auto", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, border: `1px solid ${th.border}33`, borderRadius: 10 }}>
                   {scanData.candidates.map((c, i) => {
@@ -621,8 +621,8 @@ strong{color:${c.text}}
                         </div>
                         <span style={{ padding: "2px 6px", borderRadius: 4, fontSize: 9, fontWeight: 700, background: `${scoreColor}22`, color: scoreColor, fontFamily: "'SF Mono',Menlo,monospace", minWidth: 28, textAlign: "center" }}>{Math.round(c.score * 100)}</span>
                         <span style={{ fontFamily: "'SF Mono',Menlo,monospace", fontWeight: 600, color: th.text, minWidth: 80 }}>{c.extension}</span>
-                        {c.family && <span title={`Matches the ${c.family} ransomware family signature`} style={{ padding: "1px 6px", borderRadius: 4, fontSize: 8.5, fontWeight: 700, background: th.danger + "1f", color: th.danger, border: `1px solid ${th.danger}44`, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", letterSpacing: "0.03em", flexShrink: 0 }}>{c.family}</span>}
-                        <span style={{ color: th.textDim, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>{c.fileCount.toLocaleString()} files</span>
+                        {c.family && <span title={`Matches the ${c.family} ransomware family signature`} style={{ padding: "1px 6px", borderRadius: 4, fontSize: 8.5, fontWeight: 700, background: th.danger + "1f", color: th.danger, border: `1px solid ${th.danger}44`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", letterSpacing: "0.03em", flexShrink: 0 }}>{c.family}</span>}
+                        <span style={{ color: th.textDim, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.fileCount.toLocaleString()} files</span>
                         {c.peakMinuteCount > 0 && <span style={{ color: th.textMuted, fontSize: 9, fontFamily: "'SF Mono',Menlo,monospace" }}>peak {c.peakMinuteCount.toLocaleString()}/min</span>}
                         {c.samplePaths?.[0] && <span style={{ color: th.textMuted, fontSize: 9, fontFamily: "'SF Mono',Menlo,monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0, textAlign: "right" }}>{c.samplePaths[0]}</span>}
                       </div>
@@ -636,7 +636,7 @@ strong{color:${c.text}}
             {/* Scan results — ransom note candidates */}
             {scanData?.noteCandidates?.length > 0 && (
               <div style={{ marginBottom: 14 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: th.warning, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif", marginBottom: 6 }}>Detected Ransom Note Patterns</div>
+                <div style={{ fontSize: 10, fontWeight: 700, color: th.warning, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 6 }}>Detected Ransom Note Patterns</div>
                 <div style={{ maxHeight: 130, overflow: "auto", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, border: `1px solid ${th.border}33`, borderRadius: 10 }}>
                   {scanData.noteCandidates.map((n, i) => {
                     const sel = ransomNotePattern === n.fileName;
@@ -644,7 +644,7 @@ strong{color:${c.text}}
                       <div key={i} onClick={() => setModal((p) => ({ ...p, ransomNotePattern: n.fileName }))}
                         style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 12px", fontSize: 11, borderBottom: `1px solid ${th.border}15`, cursor: "pointer", background: sel ? `${(th.warning)}12` : (i % 2 === 0 ? "transparent" : `${th.border}08`), borderLeft: sel ? `3px solid ${th.warning}` : "3px solid transparent" }}>
                         <span style={{ fontFamily: "'SF Mono',Menlo,monospace", fontWeight: 600, color: th.text, minWidth: 120 }}>{n.fileName}</span>
-                        <span style={{ color: th.textDim, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>{n.dirCount} dirs</span>
+                        <span style={{ color: th.textDim, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{n.dirCount} dirs</span>
                         {n.timeSpanMinutes != null && <span style={{ color: th.textMuted, fontSize: 9, fontFamily: "'SF Mono',Menlo,monospace" }}>{n.timeSpanMinutes < 60 ? `${n.timeSpanMinutes} min` : n.timeSpanMinutes < 1440 ? `${Math.round(n.timeSpanMinutes / 60)}h` : `${Math.round(n.timeSpanMinutes / 1440)}d`} span</span>}
                       </div>
                     );
@@ -655,12 +655,12 @@ strong{color:${c.text}}
 
             {/* No candidates found message */}
             {scanData && scanData.candidates?.length === 0 && (
-              <div style={{ marginBottom: 14, padding: "10px 14px", background: `${(th.success)}08`, border: `1px solid ${(th.success)}22`, borderRadius: 8, fontSize: 11, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>No suspicious extensions detected — enter extension manually below.</div>
+              <div style={{ marginBottom: 14, padding: "10px 14px", background: `${(th.success)}08`, border: `1px solid ${(th.success)}22`, borderRadius: 8, fontSize: 11, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>No suspicious extensions detected — enter extension manually below.</div>
             )}
 
             {/* Manual input — always shown, acts as override */}
             <div style={{ marginBottom: 10, padding: scanData ? "10px 0 0" : 0, borderTop: scanData ? `1px solid ${th.border}22` : "none" }}>
-              {scanData && <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif", marginBottom: 6 }}>Manual Override</div>}
+              {scanData && <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 6 }}>Manual Override</div>}
               <div style={ms.fg}>
                 <label style={ms.lb}>Encrypted File Extension</label>
                 <input value={encryptedExt} onChange={(e) => setModal((p) => ({ ...p, encryptedExt: e.target.value }))}
@@ -700,7 +700,7 @@ strong{color:${c.text}}
                   </select>
                 </div>
               ) : (
-                <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", fontStyle: "italic", marginTop: 2 }}>Load a USN Journal ($J) for more precise encryption timing</div>
+                <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontStyle: "italic", marginTop: 2 }}>Load a USN Journal ($J) for more precise encryption timing</div>
               ); })()}
             </div>
             {modal.error && <div style={{ color: th.danger, fontSize: 11, padding: "8px 10px", background: `${th.danger}15`, borderRadius: 6, marginBottom: 10 }}>Error: {modal.error}</div>}
@@ -714,8 +714,8 @@ strong{color:${c.text}}
                   <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
               </div>
-              <div style={{ color: th.text, fontSize: 13, fontWeight: 600, fontFamily: "-apple-system, sans-serif", marginBottom: 4 }}>Scanning MFT</div>
-              <div style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif", marginBottom: 16 }}>{modal.rwProgress?.detail || "Detecting ransomware indicators..."}</div>
+              <div style={{ color: th.text, fontSize: 13, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 4 }}>Scanning MFT</div>
+              <div style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 16 }}>{modal.rwProgress?.detail || "Detecting ransomware indicators..."}</div>
               <div style={{ width: 280, maxWidth: "100%" }}>
                 <div style={{ height: 6, background: th.border, borderRadius: 3, overflow: "hidden", marginBottom: 8 }}>
                   <div style={{ height: "100%", width: "100%", background: th.accent, borderRadius: 3, transformOrigin: "left", transform: `scaleX(${Math.min((modal.rwProgress?.pct || 0) / 100, 1)})`, transition: "transform var(--m-slow) ease" }} />
@@ -733,8 +733,8 @@ strong{color:${c.text}}
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill={(th.danger) + "18"} />
                 </svg>
               </div>
-              <div style={{ color: th.text, fontSize: 13, fontWeight: 600, fontFamily: "-apple-system, sans-serif", marginBottom: 4 }}>Analyzing MFT</div>
-              <div style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif", marginBottom: 16 }}>{modal.rwProgress?.detail || "Scanning for ransomware activity..."}</div>
+              <div style={{ color: th.text, fontSize: 13, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 4 }}>Analyzing MFT</div>
+              <div style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 16 }}>{modal.rwProgress?.detail || "Scanning for ransomware activity..."}</div>
               <div style={{ width: 280, maxWidth: "100%" }}>
                 <div style={{ height: 6, background: th.border, borderRadius: 3, overflow: "hidden", marginBottom: 8 }}>
                   <div style={{ height: "100%", width: "100%", background: th.danger, borderRadius: 3, transformOrigin: "left", transform: `scaleX(${Math.min((modal.rwProgress?.pct || 0) / 100, 1)})`, transition: "transform var(--m-slow) ease" }} />
@@ -751,8 +751,8 @@ strong{color:${c.text}}
                 <div style={{ width: 56, height: 56, borderRadius: 14, background: `linear-gradient(135deg, ${th.success}22, ${th.success}08)`, border: `1px solid ${th.success}22`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={th.success} strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
-                <div style={{ color: th.text, fontSize: 14, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>No encrypted files found</div>
-                <p style={{ color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif", marginTop: 4 }}>No files with extension <span style={{ fontFamily: "'SF Mono',Menlo,monospace", color: th.accent }}>{encryptedExt}</span> were detected in this MFT.</p>
+                <div style={{ color: th.text, fontSize: 14, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>No encrypted files found</div>
+                <p style={{ color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 4 }}>No files with extension <span style={{ fontFamily: "'SF Mono',Menlo,monospace", color: th.accent }}>{encryptedExt}</span> were detected in this MFT.</p>
               </div>
             ) : (<>
               {/* Section 0a: Incident Verdict — auto-computed severity + narrative */}
@@ -762,13 +762,13 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginBottom: 14, padding: "14px 16px", background: `linear-gradient(135deg, ${sevColor}1c, ${th.panelBg}ee)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: 12, border: `1px solid ${sevColor}44`, borderLeft: `4px solid ${sevColor}` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                      <span style={{ padding: "3px 11px", background: sevColor, color: "#fff", borderRadius: 6, fontSize: 11, fontWeight: 800, fontFamily: "-apple-system, sans-serif", letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.severity}</span>
-                      <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 700 }}>Incident Verdict</span>
+                      <span style={{ padding: "3px 11px", background: sevColor, color: "#fff", borderRadius: 6, fontSize: 11, fontWeight: 800, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "0.04em", textTransform: "uppercase" }}>{s.severity}</span>
+                      <span style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 700 }}>Incident Verdict</span>
                     </div>
-                    <div style={{ fontSize: 13, color: th.text, fontFamily: "-apple-system, sans-serif", lineHeight: 1.55 }}>{s.narrative}</div>
+                    <div style={{ fontSize: 13, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.55 }}>{s.narrative}</div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>
                       {(s.factors || []).map((f, i) => (
-                        <span key={i} style={{ display: "inline-flex", alignItems: "baseline", gap: 5, padding: "3px 9px", background: `${th.modalBg}aa`, border: `1px solid ${th.border}44`, borderRadius: 6, fontFamily: "-apple-system, sans-serif" }}>
+                        <span key={i} style={{ display: "inline-flex", alignItems: "baseline", gap: 5, padding: "3px 9px", background: `${th.modalBg}aa`, border: `1px solid ${th.border}44`, borderRadius: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           <span style={{ color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", fontSize: 8.5, fontWeight: 700 }}>{f.label}</span>
                           <span style={{ color: th.text, fontWeight: 600, fontSize: 10.5 }}>{f.value}</span>
                         </span>
@@ -787,22 +787,22 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginBottom: 14, padding: "12px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: 12, border: `1px solid ${th.border}33` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: data.mitreTechniques?.length ? 9 : 0, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Threat Attribution</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Threat Attribution</span>
                       {top ? (<>
-                        <span style={{ fontSize: 14, fontWeight: 800, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{top.name}</span>
-                        {top.aka && <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>({top.aka})</span>}
-                        <span style={{ padding: "1px 8px", background: confColor + "22", color: confColor, border: `1px solid ${confColor}44`, borderRadius: 5, fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", fontFamily: "-apple-system, sans-serif" }}>{top.confidence}</span>
-                        <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", fontStyle: "italic" }}>matched on {top.matchedOn.join(" + ")}{top.evidence?.length ? ` (${top.evidence.join(", ")})` : ""}</span>
-                        {fa.candidates?.length > 1 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>· other: {fa.candidates.slice(1).map((c) => c.name).join(", ")}</span>}
+                        <span style={{ fontSize: 14, fontWeight: 800, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{top.name}</span>
+                        {top.aka && <span style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>({top.aka})</span>}
+                        <span style={{ padding: "1px 8px", background: confColor + "22", color: confColor, border: `1px solid ${confColor}44`, borderRadius: 5, fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{top.confidence}</span>
+                        <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontStyle: "italic" }}>matched on {top.matchedOn.join(" + ")}{top.evidence?.length ? ` (${top.evidence.join(", ")})` : ""}</span>
+                        {fa.candidates?.length > 1 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>· other: {fa.candidates.slice(1).map((c) => c.name).join(", ")}</span>}
                       </>) : (
-                        <span style={{ fontSize: 11, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>{fa?.note || "No known-family signature matched — attribute manually."}</span>
+                        <span style={{ fontSize: 11, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{fa?.note || "No known-family signature matched — attribute manually."}</span>
                       )}
                     </div>
                     {data.mitreTechniques?.length > 0 && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                         {data.mitreTechniques.map((t) => (
                           <span key={t.id + t.name} onClick={() => openMitre(t.url)} title={`${t.name} — ${t.basis}\nOpen on attack.mitre.org`}
-                            style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 9px", background: `${th.accent}14`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 6, fontSize: 10, fontFamily: "-apple-system, sans-serif", cursor: "pointer", fontWeight: 600, transition: "background var(--m-base) var(--ease-out)" }}
+                            style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 9px", background: `${th.accent}14`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 6, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "pointer", fontWeight: 600, transition: "background var(--m-base) var(--ease-out)" }}
                             onMouseEnter={(e) => { e.currentTarget.style.background = `${th.accent}24`; }}
                             onMouseLeave={(e) => { e.currentTarget.style.background = `${th.accent}14`; }}>
                             <span style={{ fontFamily: "'SF Mono',Menlo,monospace", fontWeight: 700 }}>{t.id}</span>
@@ -823,11 +823,11 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginBottom: 16, padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: 12, border: `1px solid ${th.border}33` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Recovery Prospects</span>
-                      <span style={{ padding: "2px 9px", background: oc + "22", color: oc, border: `1px solid ${oc}44`, borderRadius: 6, fontSize: 10, fontWeight: 800, fontFamily: "-apple-system, sans-serif", letterSpacing: "0.04em" }}>{r.outlook}</span>
-                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", fontStyle: "italic" }}>method: {r.method}</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Recovery Prospects</span>
+                      <span style={{ padding: "2px 9px", background: oc + "22", color: oc, border: `1px solid ${oc}44`, borderRadius: 6, fontSize: 10, fontWeight: 800, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "0.04em" }}>{r.outlook}</span>
+                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontStyle: "italic" }}>method: {r.method}</span>
                     </div>
-                    <div style={{ fontSize: 11.5, color: th.textDim, fontFamily: "-apple-system, sans-serif", lineHeight: 1.5, marginBottom: 10 }}>{r.outlookReason}</div>
+                    <div style={{ fontSize: 11.5, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.5, marginBottom: 10 }}>{r.outlookReason}</div>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, marginBottom: 10 }}>
                       {[
                         { v: r.carvableCount, l: "carvable (deleted orig.)", c: th.success },
@@ -835,20 +835,20 @@ strong{color:${c.text}}
                         { v: r.overwrittenCount, l: "overwritten on-host", c: th.danger },
                       ].map((x, i) => (
                         <div key={i} style={{ textAlign: "center", padding: "8px 6px", background: `${th.modalBg}88`, borderRadius: 8, border: `1px solid ${x.c}22` }}>
-                          <div style={{ fontSize: 16, fontWeight: 700, color: x.c, fontFamily: "-apple-system, sans-serif", lineHeight: 1 }}>{(x.v || 0).toLocaleString()}</div>
-                          <div style={{ fontSize: 8, color: th.textMuted, marginTop: 4, textTransform: "uppercase", letterSpacing: "0.04em", fontFamily: "-apple-system, sans-serif", fontWeight: 600 }}>{x.l}</div>
+                          <div style={{ fontSize: 16, fontWeight: 700, color: x.c, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1 }}>{(x.v || 0).toLocaleString()}</div>
+                          <div style={{ fontSize: 8, color: th.textMuted, marginTop: 4, textTransform: "uppercase", letterSpacing: "0.04em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600 }}>{x.l}</div>
                         </div>
                       ))}
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
                       {(r.avenues || []).map((a, i) => (
-                        <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 10.5, fontFamily: "-apple-system, sans-serif" }}>
+                        <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 10.5, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           <span style={{ flexShrink: 0, marginTop: 1, padding: "1px 7px", borderRadius: 5, fontSize: 8.5, fontWeight: 700, background: viaColor(a.viability) + "1f", color: viaColor(a.viability), border: `1px solid ${viaColor(a.viability)}44`, minWidth: 96, textAlign: "center" }}>{a.viability}</span>
                           <span style={{ color: th.textDim, lineHeight: 1.45 }}><strong style={{ color: th.text }}>{a.name}.</strong> {a.detail}</span>
                         </div>
                       ))}
                     </div>
-                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", fontStyle: "italic", marginTop: 8 }}>{r.caveat}</div>
+                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontStyle: "italic", marginTop: 8 }}>{r.caveat}</div>
                   </div>
                 );
               })()}
@@ -872,13 +872,13 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginBottom: 16, padding: "12px 16px 10px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: 12, border: `1px solid ${th.border}33` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Incident Timeline</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Incident Timeline</span>
                       {[["Encryption", colEnc], ["Ransom notes", colNote], ["Payload drops", colPay], ["USN deletes", th.danger], ["USN overwrites", colOv]].map(([l, c]) => (
-                        <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 9, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}><span style={{ width: 8, height: 8, borderRadius: 2, background: c }} />{l}</span>
+                        <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 9, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}><span style={{ width: 8, height: 8, borderRadius: 2, background: c }} />{l}</span>
                       ))}
                     </div>
                     <div style={{ display: "flex", gap: 6 }}>
-                      <div style={{ width: 60, flexShrink: 0, position: "relative", height: H, fontSize: 8.5, color: th.textMuted, fontFamily: "-apple-system, sans-serif", textAlign: "right" }}>
+                      <div style={{ width: 60, flexShrink: 0, position: "relative", height: H, fontSize: 8.5, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textAlign: "right" }}>
                         <div style={{ position: "absolute", top: ENC_TOP + ENC_H / 2 - 8, right: 0, lineHeight: 1.15 }}>Encryption<br /><span style={{ color: th.textDim }}>{(tl.peakCount || 0).toLocaleString()}/min</span></div>
                         <div style={{ position: "absolute", top: EV_Y - 6, right: 0 }}>Events</div>
                         <div style={{ position: "absolute", top: USN_TOP + USN_H / 2 - 6, right: 0 }}>USN</div>
@@ -903,7 +903,7 @@ strong{color:${c.text}}
                         </div>
                       </div>
                     </div>
-                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginTop: 4 }}>
+                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 4 }}>
                       <span style={{ color: th.danger, fontWeight: 600 }}>Onset</span> {tl.onsetMs != null ? full(tl.onsetMs) : "—"}
                       {tl.peakMs != null && <> · <span style={{ color: th.warning, fontWeight: 600 }}>Peak</span> {clock(tl.peakMs)} ({(tl.peakCount || 0).toLocaleString()}/min)</>}
                       {tl.endEncMs != null && <> · <span style={{ fontWeight: 600 }}>End</span> {clock(tl.endEncMs)}</>}
@@ -922,8 +922,8 @@ strong{color:${c.text}}
                   { val: (data.filesPerMinute || 0).toFixed(1), label: "files/min", color: th.accent },
                 ].map((c, i) => (
                   <div key={i} style={{ textAlign: "center", padding: "12px 8px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: 10, border: `1px solid ${th.border}33` }}>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: c.color, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.5px", lineHeight: 1 }}>{c.val}</div>
-                    <div style={{ fontSize: 9, color: c.color + "bb", marginTop: 4, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>{c.label}</div>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: c.color, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.5px", lineHeight: 1 }}>{c.val}</div>
+                    <div style={{ fontSize: 9, color: c.color + "bb", marginTop: 4, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>{c.label}</div>
                   </div>
                 ))}
               </div>
@@ -937,9 +937,9 @@ strong{color:${c.text}}
                   ].map((card) => (
                     <div key={card.label} style={{ flex: 1, minWidth: 0, padding: "12px 14px", background: `linear-gradient(135deg, ${card.color}08, ${th.panelBg}ee)`, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", borderRadius: 10, border: `1px solid ${card.color}22`, borderLeft: `3px solid ${card.color}`, overflow: "hidden" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }}>
-                        <span style={{ padding: "2px 8px", background: `linear-gradient(135deg, ${card.color}33, ${card.color}15)`, color: card.color, borderRadius: 6, fontSize: 9, fontWeight: 700, fontFamily: "-apple-system, sans-serif", letterSpacing: "0.05em", textTransform: "uppercase" }}>{card.label}</span>
+                        <span style={{ padding: "2px 8px", background: `linear-gradient(135deg, ${card.color}33, ${card.color}15)`, color: card.color, borderRadius: 6, fontSize: 9, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "0.05em", textTransform: "uppercase" }}>{card.label}</span>
                       </div>
-                      <div style={{ fontSize: 13, color: th.text, fontWeight: 600, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{card.data.fileName}</div>
+                      <div style={{ fontSize: 13, color: th.text, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{card.data.fileName}</div>
                       <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace", marginTop: 3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{card.data.parentPath}</div>
                       <div style={{ fontSize: 10, color: th.textDim, fontFamily: "'SF Mono',Menlo,monospace", marginTop: 2 }}>{card.data.timestamp}</div>
                     </div>
@@ -952,13 +952,13 @@ strong{color:${c.text}}
                 const renderTimingCard = (title, snap, color) => (
                   <div style={{ minWidth: 0, padding: "10px 12px", background: `linear-gradient(135deg, ${color}08, ${th.panelBg}ee)`, borderRadius: 10, border: `1px solid ${color}22`, borderLeft: `3px solid ${color}` }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
-                      <span style={{ fontSize: 9, fontWeight: 700, color, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>{title}</span>
+                      <span style={{ fontSize: 9, fontWeight: 700, color, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{title}</span>
                       {snap?.skewMinutes > 0 && <span style={{ fontSize: 8, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>skew {snap.skewMinutes}m</span>}
                     </div>
                     <div style={{ display: "grid", gap: 4 }}>
                       {(snap?.sources || []).map((src) => (
                         <div key={`${title}-${src.column}-${src.label}`} style={{ display: "grid", gridTemplateColumns: "96px 1fr", gap: 8, fontSize: 10, alignItems: "baseline" }}>
-                          <span style={{ color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{src.label}</span>
+                          <span style={{ color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{src.label}</span>
                           <span style={{ color: th.text, fontFamily: "'SF Mono',Menlo,monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{src.timestamp}</span>
                         </div>
                       ))}
@@ -969,23 +969,23 @@ strong{color:${c.text}}
                   <div style={{ marginBottom: 16 }}>
                     <div style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr 1fr", gap: 8 }}>
                       <div style={{ minWidth: 0, padding: "10px 12px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, borderRadius: 10, border: `1px solid ${th.border}33` }}>
-                        <div style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif", marginBottom: 8 }}>Timestamp Evidence</div>
+                        <div style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 8 }}>Timestamp Evidence</div>
                         {te.timelineBasis && (
                           <div style={{ marginBottom: 8 }}>
-                            <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Timeline</div>
+                            <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Timeline</div>
                             <div style={{ fontSize: 11, color: th.text, fontFamily: "'SF Mono',Menlo,monospace" }}>{te.timelineBasis.label} ({te.timelineBasis.column})</div>
                           </div>
                         )}
                         {te.suspiciousWindowBasis?.timestamp && (
                           <div style={{ marginBottom: 8 }}>
-                            <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Payload Anchor</div>
+                            <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Payload Anchor</div>
                             <div style={{ fontSize: 11, color: th.text, fontFamily: "'SF Mono',Menlo,monospace" }}>{te.suspiciousWindowBasis.label} ({te.suspiciousWindowBasis.column})</div>
                             <div style={{ fontSize: 10, color: th.textDim, fontFamily: "'SF Mono',Menlo,monospace", marginTop: 2 }}>{te.suspiciousWindowBasis.timestamp}</div>
                           </div>
                         )}
                         {te.filterWindow?.from && te.filterWindow?.to && (
                           <div>
-                            <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Grid Filter Window</div>
+                            <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Grid Filter Window</div>
                             <div style={{ fontSize: 10, color: th.text, fontFamily: "'SF Mono',Menlo,monospace" }}>{te.filterWindow.column}</div>
                             <div style={{ fontSize: 10, color: th.textDim, fontFamily: "'SF Mono',Menlo,monospace", marginTop: 2 }}>{te.filterWindow.from} {"->"} {te.filterWindow.to}</div>
                           </div>
@@ -1013,11 +1013,11 @@ strong{color:${c.text}}
                       <div onClick={() => toggleAll("rwSelFirst", shown.length)} style={cbStyle(allF)}>
                         {allF && <svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                       </div>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Encryption Spread — First {shown.length} Files</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Encryption Spread — First {shown.length} Files</span>
                     </div>
                   </div>
                   <div style={{ maxHeight: 220, overflow: "auto", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
                       <div style={{ width: 14, flexShrink: 0 }} />
                       {rwHdrCol(firstW[0], "Entry#", "rwSortFirst", "entryNumber", "rwFirstColW", defFirstW, 0)}
                       {rwHdrCol(firstW[1], "FileName", "rwSortFirst", "fileName", "rwFirstColW", defFirstW, 1)}
@@ -1065,24 +1065,24 @@ strong{color:${c.text}}
                 return (
                 <div style={{ marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Original-to-Encrypted Pair Detection</span>
+                    <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Original-to-Encrypted Pair Detection</span>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, marginBottom: 8 }}>
                     <div style={{ textAlign: "center", padding: "8px 6px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, borderRadius: 8, border: `1px solid ${th.border}33` }}>
-                      <div style={{ fontSize: 18, fontWeight: 700, color: th.danger, fontFamily: "-apple-system, sans-serif", lineHeight: 1 }}>{op.sampled ? "~" : ""}{formatNumber(op.confirmedPairs)}</div>
-                      <div style={{ fontSize: 8, color: th.textMuted, marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>{op.sampled ? "estimated " : ""}confirmed pairs</div>
+                      <div style={{ fontSize: 18, fontWeight: 700, color: th.danger, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1 }}>{op.sampled ? "~" : ""}{formatNumber(op.confirmedPairs)}</div>
+                      <div style={{ fontSize: 8, color: th.textMuted, marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>{op.sampled ? "estimated " : ""}confirmed pairs</div>
                     </div>
                     <div style={{ textAlign: "center", padding: "8px 6px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, borderRadius: 8, border: `1px solid ${th.border}33` }}>
-                      <div style={{ fontSize: 18, fontWeight: 700, color: th.warning, fontFamily: "-apple-system, sans-serif", lineHeight: 1 }}>{op.sampled ? "~" : ""}{formatNumber(op.likelyPairs)}</div>
-                      <div style={{ fontSize: 8, color: th.textMuted, marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>{op.sampled ? "estimated " : ""}likely pairs</div>
+                      <div style={{ fontSize: 18, fontWeight: 700, color: th.warning, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1 }}>{op.sampled ? "~" : ""}{formatNumber(op.likelyPairs)}</div>
+                      <div style={{ fontSize: 8, color: th.textMuted, marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>{op.sampled ? "estimated " : ""}likely pairs</div>
                     </div>
                     <div style={{ textAlign: "center", padding: "8px 6px", background: `linear-gradient(160deg, ${rateColor}08, ${th.panelBg}cc)`, borderRadius: 8, border: `1px solid ${rateColor}33` }}>
-                      <div style={{ fontSize: 18, fontWeight: 700, color: rateColor, fontFamily: "-apple-system, sans-serif", lineHeight: 1 }}>{Math.round(op.pairRate * 100)}%</div>
-                      <div style={{ fontSize: 8, color: rateColor + "bb", marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>{op.sampled ? "sample " : ""}pair rate</div>
+                      <div style={{ fontSize: 18, fontWeight: 700, color: rateColor, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1 }}>{Math.round(op.pairRate * 100)}%</div>
+                      <div style={{ fontSize: 8, color: rateColor + "bb", marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>{op.sampled ? "sample " : ""}pair rate</div>
                     </div>
                   </div>
                   {op.sampled && (
-                    <div style={{ fontSize: 9, color: th.textMuted, fontStyle: "italic", marginBottom: 8, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4 }}>
+                    <div style={{ fontSize: 9, color: th.textMuted, fontStyle: "italic", marginBottom: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4 }}>
                       Estimated by extrapolation from a {formatNumber(op.sampleSize || 0)}-row sample of {formatNumber(op.samplePopulation || 0)} encrypted files
                       {(op.confirmedSampleCount != null) && ` (${op.confirmedSampleCount} confirmed + ${op.likelySampleCount} likely in sample)`}.
                       Counts are rounded to nearest 100; ±confidence depends on sample uniformity.
@@ -1090,7 +1090,7 @@ strong{color:${c.text}}
                   )}
                   {shownPairs.length > 0 && (
                   <div style={{ maxHeight: 160, overflow: "auto", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
                       <div style={{ width: 14, flexShrink: 0 }} />
                       <div style={{ width: 130, flexShrink: 0 }}>Original</div>
                       <div style={{ width: 150, flexShrink: 0 }}>Encrypted</div>
@@ -1128,8 +1128,8 @@ strong{color:${c.text}}
                   { val: (data.suspiciousFiles || []).length, label: "suspicious exes", color: (data.suspiciousFiles || []).length > 0 ? (th.danger) : th.textDim, active: (data.suspiciousFiles || []).length > 0 },
                 ].map((c, i) => (
                   <div key={i} style={{ textAlign: "center", padding: "10px 6px", background: c.active ? `linear-gradient(160deg, ${c.color}12, ${th.panelBg}cc)` : `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: 10, border: `1px solid ${c.active ? c.color + "33" : th.border + "33"}` }}>
-                    <div style={{ fontSize: 20, fontWeight: 700, color: c.color, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.5px", lineHeight: 1 }}>{c.val}</div>
-                    <div style={{ fontSize: 9, color: c.active ? c.color + "bb" : th.textMuted, marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>{c.label}</div>
+                    <div style={{ fontSize: 20, fontWeight: 700, color: c.color, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.5px", lineHeight: 1 }}>{c.val}</div>
+                    <div style={{ fontSize: 9, color: c.active ? c.color + "bb" : th.textMuted, marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>{c.label}</div>
                   </div>
                 ))}
               </div>
@@ -1137,8 +1137,8 @@ strong{color:${c.text}}
               {data.forensicIndicators?.length > 0 && (
                 <div style={{ marginBottom: 16, padding: "8px 12px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, border: `1px solid ${th.border}33`, borderRadius: 10 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                    <span style={{ fontSize: 9, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Evidence</span>
-                    <span style={{ fontSize: 8, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                    <span style={{ fontSize: 9, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Evidence</span>
+                    <span style={{ fontSize: 8, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       <span style={{ color: th.accent }}>{"\u25CF"}</span> Observed
                       <span style={{ margin: "0 4px" }}>|</span>
                       <span style={{ color: th.textMuted }}>{"\u25CB"}</span> Inferred
@@ -1150,7 +1150,7 @@ strong{color:${c.text}}
                       const color = pc[fi.type] || th.textMuted;
                       const isInferred = fi.basis === "inferred";
                       return (
-                        <span key={i} title={isInferred ? "Inferred from pattern analysis" : "Directly observed in data"} style={{ fontSize: 9, padding: "2px 7px", borderRadius: 4, background: `${color}${isInferred ? "0c" : "18"}`, color, fontWeight: 500, fontFamily: "-apple-system, sans-serif", border: `1px ${isInferred ? "dashed" : "solid"} ${color}33`, opacity: isInferred ? 0.85 : 1 }}>
+                        <span key={i} title={isInferred ? "Inferred from pattern analysis" : "Directly observed in data"} style={{ fontSize: 9, padding: "2px 7px", borderRadius: 4, background: `${color}${isInferred ? "0c" : "18"}`, color, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', border: `1px ${isInferred ? "dashed" : "solid"} ${color}33`, opacity: isInferred ? 0.85 : 1 }}>
                           {fi.text}
                         </span>
                       );
@@ -1170,7 +1170,7 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginBottom: 16 }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>File Type Impact</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>File Type Impact</span>
                       <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{types.length} types</span>
                     </div>
                     <div style={{ display: "flex", gap: 8, overflow: "hidden" }}>
@@ -1185,14 +1185,14 @@ strong{color:${c.text}}
                               <div style={{ flex: 1, minWidth: 0, height: 14, borderRadius: 4, background: `${th.border}15`, overflow: "hidden", position: "relative" }}>
                                 <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${pct}%`, borderRadius: 4, background: `linear-gradient(90deg, ${c}88, ${c}44)`, transition: "width var(--m-slow)" }} />
                               </div>
-                              <span style={{ width: 40, flexShrink: 0, textAlign: "right", fontSize: 10, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{t.count.toLocaleString()}</span>
+                              <span style={{ width: 40, flexShrink: 0, textAlign: "right", fontSize: 10, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{t.count.toLocaleString()}</span>
                             </div>
                           );
                         })}
                       </div>
                       {/* Top types summary */}
                       <div style={{ width: 150, flexShrink: 0, background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, padding: "10px 12px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 4, overflow: "hidden" }}>
-                        <div style={{ fontSize: 9, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif", marginBottom: 2 }}>Top Types</div>
+                        <div style={{ fontSize: 9, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 2 }}>Top Types</div>
                         {types.slice(0, 6).map((t, i) => {
                           const c = getColor(t.ext);
                           const pct = ((t.count / data.encryptedCount) * 100).toFixed(1);
@@ -1200,7 +1200,7 @@ strong{color:${c.text}}
                             <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
                               <div style={{ width: 8, height: 8, borderRadius: 2, background: c, flexShrink: 0 }} />
                               <span style={{ fontSize: 10, color: th.textDim, fontFamily: "'SF Mono',Menlo,monospace", flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.ext}</span>
-                              <span style={{ fontSize: 10, color: th.text, fontWeight: 600, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>{pct}%</span>
+                              <span style={{ fontSize: 10, color: th.text, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>{pct}%</span>
                             </div>
                           );
                         })}
@@ -1219,7 +1219,7 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginBottom: 16 }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Business Impact Assessment</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Business Impact Assessment</span>
                       <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{cats.length} categories</span>
                     </div>
                     <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, border: `1px solid ${th.border}33`, borderRadius: 10, padding: "8px 0", maxHeight: 200, overflow: "auto" }}>
@@ -1229,11 +1229,11 @@ strong{color:${c.text}}
                         return (
                           <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 12px", fontSize: 11 }}>
                             <div style={{ width: 8, height: 8, borderRadius: 2, background: color, flexShrink: 0 }} />
-                            <span style={{ width: 110, flexShrink: 0, fontFamily: "-apple-system, sans-serif", fontSize: 10, color: th.text, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.category}</span>
+                            <span style={{ width: 110, flexShrink: 0, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontSize: 10, color: th.text, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.category}</span>
                             <div style={{ flex: 1, minWidth: 0, height: 14, borderRadius: 4, background: `${th.border}15`, overflow: "hidden", position: "relative" }}>
                               <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${pct}%`, borderRadius: 4, background: `linear-gradient(90deg, ${color}88, ${color}44)`, transition: "width var(--m-slow)" }} />
                             </div>
-                            <span style={{ width: 50, flexShrink: 0, textAlign: "right", fontSize: 10, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{c.count.toLocaleString()}</span>
+                            <span style={{ width: 50, flexShrink: 0, textAlign: "right", fontSize: 10, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.count.toLocaleString()}</span>
                             <span style={{ width: 36, flexShrink: 0, textAlign: "right", fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{Math.round(c.percentage * 100)}%</span>
                           </div>
                         );
@@ -1252,20 +1252,20 @@ strong{color:${c.text}}
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={dc} strokeWidth="2" strokeLinecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        <span style={{ fontSize: 10, fontWeight: 700, color: dc, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Backup & Recovery Artifacts Affected</span>
+                        <span style={{ fontSize: 10, fontWeight: 700, color: dc, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Backup & Recovery Artifacts Affected</span>
                       </div>
                       <span style={{ fontSize: 10, color: dc, fontWeight: 600, fontFamily: "'SF Mono',Menlo,monospace" }}>{data.backupRecoveryTotal.toLocaleString()} files</span>
                     </div>
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                       {items.map((item, i) => (
                         <div key={i} style={{ display: "flex", alignItems: "center", gap: 4, padding: "3px 8px", background: `${dc}12`, borderRadius: 6, border: `1px solid ${dc}22` }}>
-                          <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{item.subtype}</span>
+                          <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{item.subtype}</span>
                           <span style={{ fontSize: 10, fontWeight: 600, color: th.text, fontFamily: "'SF Mono',Menlo,monospace" }}>{item.ext}</span>
-                          <span style={{ fontSize: 9, color: dc, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>{item.count.toLocaleString()}</span>
+                          <span style={{ fontSize: 9, color: dc, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{item.count.toLocaleString()}</span>
                         </div>
                       ))}
                     </div>
-                    <div style={{ marginTop: 6, fontSize: 10, color: dc + "cc", fontFamily: "-apple-system, sans-serif" }}>Recovery capability may be impacted — verify backup integrity</div>
+                    <div style={{ marginTop: 6, fontSize: 10, color: dc + "cc", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Recovery capability may be impacted — verify backup integrity</div>
                   </div>
                 );
               })()}
@@ -1289,7 +1289,7 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginBottom: 16 }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Encryption Timeline</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Encryption Timeline</span>
                       {peakBucket && <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>peak: <span style={{ color: dc, fontWeight: 600 }}>{peakBucket.count.toLocaleString()}</span> files at {peakBucket.bucket}</span>}
                     </div>
                     <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, overflow: "hidden", padding: "12px 8px 6px" }}>
@@ -1323,10 +1323,10 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginBottom: 16, padding: "12px 16px 10px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: 12, border: `1px solid ${th.border}33` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Blast Radius</span>
-                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>area = files encrypted · color = % of directory encrypted</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Blast Radius</span>
+                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>area = files encrypted · color = % of directory encrypted</span>
                       {[["≥80%", th.danger], ["≥50%", th.warning], ["≥20%", th.accent], ["<20%", th.success]].map(([l, c]) => (
-                        <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 9, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}><span style={{ width: 8, height: 8, borderRadius: 2, background: c }} />{l}</span>
+                        <span key={l} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 9, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}><span style={{ width: 8, height: 8, borderRadius: 2, background: c }} />{l}</span>
                       ))}
                     </div>
                     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ width: "100%", aspectRatio: `${W} / ${H}`, height: "auto", display: "block", borderRadius: 6, overflow: "hidden" }}>
@@ -1338,13 +1338,13 @@ strong{color:${c.text}}
                             <rect x={r.x + 1} y={r.y + 1} width={Math.max(0, r.w - 2)} height={Math.max(0, r.h - 2)} fill={c} fillOpacity="0.88" rx="2">
                               <title>{`${r.path}\n${(r.encryptedCount || 0).toLocaleString()} / ${(r.totalCount || 0).toLocaleString()} files (${r.ratio != null ? Math.round(r.ratio * 100) : "?"}% encrypted)`}</title>
                             </rect>
-                            {showLabel && <text x={r.x + 9} y={r.y + 19} fill="#ffffff" fontSize="13" fontFamily="-apple-system, sans-serif" fontWeight="600" style={{ pointerEvents: "none" }}>{shortPath(r.path)}</text>}
+                            {showLabel && <text x={r.x + 9} y={r.y + 19} fill="#ffffff" fontSize="13" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' fontWeight="600" style={{ pointerEvents: "none" }}>{shortPath(r.path)}</text>}
                             {showLabel && <text x={r.x + 9} y={r.y + 35} fill="#ffffffcc" fontSize="11" fontFamily="'SF Mono',Menlo,monospace" style={{ pointerEvents: "none" }}>{(r.encryptedCount || 0).toLocaleString()}{r.ratio != null ? ` · ${Math.round(r.ratio * 100)}%` : ""}</text>}
                           </g>
                         );
                       })}
                     </svg>
-                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginTop: 6 }}>Top {tm.shown} of {tm.totalDirs} affected subtrees · hover any tile for the full path & counts.</div>
+                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 6 }}>Top {tm.shown} of {tm.totalDirs} affected subtrees · hover any tile for the full path & counts.</div>
                   </div>
                 );
               })()}
@@ -1354,8 +1354,8 @@ strong{color:${c.text}}
                 const sc = data.scoping;
                 const renderCol = (items, maxC, color, label, emptyMsg) => (
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 700, fontFamily: "-apple-system, sans-serif", marginBottom: 6 }}>{label}</div>
-                    {items.length === 0 ? <div style={{ fontSize: 10, color: th.textMuted, fontStyle: "italic", fontFamily: "-apple-system, sans-serif" }}>{emptyMsg}</div> : items.map((it, i) => {
+                    <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 6 }}>{label}</div>
+                    {items.length === 0 ? <div style={{ fontSize: 10, color: th.textMuted, fontStyle: "italic", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{emptyMsg}</div> : items.map((it, i) => {
                       const w = maxC > 0 ? (it.count / maxC) * 100 : 0;
                       return (
                         <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
@@ -1372,14 +1372,14 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginBottom: 16, padding: "12px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: 12, border: `1px solid ${th.border}33` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Scope</span>
-                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{sc.areaCount} area{sc.areaCount !== 1 ? "s" : ""} · {sc.userCount} user profile{sc.userCount !== 1 ? "s" : ""}{sc.coverage < 0.999 ? ` · covers top ${Math.round(sc.coverage * 100)}% of encrypted files` : ""}</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Scope</span>
+                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{sc.areaCount} area{sc.areaCount !== 1 ? "s" : ""} · {sc.userCount} user profile{sc.userCount !== 1 ? "s" : ""}{sc.coverage < 0.999 ? ` · covers top ${Math.round(sc.coverage * 100)}% of encrypted files` : ""}</span>
                     </div>
                     <div style={{ display: "flex", gap: 18 }}>
                       {renderCol(sc.byArea, sc.byArea[0]?.count || 1, th.warning, "By area (top-level)", "—")}
                       {renderCol(sc.byUser, sc.byUser[0]?.count || 1, th.accent, "By user profile", "No user-profile paths encrypted")}
                     </div>
-                    {sc.note && <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", marginTop: 10, fontStyle: "italic" }}>{sc.note}</div>}
+                    {sc.note && <div style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 10, fontStyle: "italic" }}>{sc.note}</div>}
                   </div>
                 );
               })()}
@@ -1397,7 +1397,7 @@ strong{color:${c.text}}
                       <div onClick={() => toggleAll("rwSelDirs", shown.length)} style={cbStyle(allD)}>
                         {allD && <svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                       </div>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Affected Subtrees</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Affected Subtrees</span>
                     </div>
                     <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{data.topDirectories.length} subtrees</span>
                   </div>
@@ -1417,7 +1417,7 @@ strong{color:${c.text}}
                             {sel && <svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                           </div>
                           <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontFamily: "'SF Mono',Menlo,monospace", color: th.textDim, position: "relative", fontSize: 10 }}>{dir.path || "(root)"}</span>
-                          {dir.childDirCount > 1 && <span style={{ position: "relative", fontSize: 8, color: th.textMuted, padding: "1px 4px", background: `${th.border}22`, borderRadius: 3, fontFamily: "-apple-system, sans-serif" }}>{dir.childDirCount} dirs</span>}
+                          {dir.childDirCount > 1 && <span style={{ position: "relative", fontSize: 8, color: th.textMuted, padding: "1px 4px", background: `${th.border}22`, borderRadius: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{dir.childDirCount} dirs</span>}
                           <span style={{ fontWeight: 600, color: th.text, fontSize: 10, whiteSpace: "nowrap", position: "relative", fontFamily: "'SF Mono',Menlo,monospace", padding: "1px 6px", background: `${th.border}22`, borderRadius: 4 }}>{enc.toLocaleString()} / {total.toLocaleString()}</span>
                           <span style={{ position: "relative", fontSize: 9, fontWeight: 700, color: ratioColor, fontFamily: "'SF Mono',Menlo,monospace", minWidth: 32, textAlign: "right" }}>{ratioPct}%</span>
                         </div>
@@ -1440,13 +1440,13 @@ strong{color:${c.text}}
                       <div onClick={() => toggleAll("rwSelNotes", shownN.length)} style={cbStyle(allN)}>
                         {allN && <svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                       </div>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Ransom Note Locations</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Ransom Note Locations</span>
                     </div>
                     <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{data.ransomNoteCount} found</span>
                   </div>
                   <div style={{ maxHeight: 180, overflow: "auto", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10 }}>
                     {/* Column header */}
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
                       <div style={{ width: 14, flexShrink: 0 }} />
                       {rwHdrCol(notesW[0], "Entry#", "rwSortNotes", "entryNumber", "rwNotesColW", defNotesW, 0)}
                       {rwHdrCol(notesW[1], "FileName", "rwSortNotes", "fileName", "rwNotesColW", defNotesW, 1)}
@@ -1467,7 +1467,7 @@ strong{color:${c.text}}
                       </div>
                       );
                     })}
-                    {data.ransomNoteCount > 50 && <div style={{ padding: "6px 10px", fontSize: 10, color: th.textMuted, textAlign: "center", fontFamily: "-apple-system, sans-serif" }}>...and {(data.ransomNoteCount - 50).toLocaleString()} more</div>}
+                    {data.ransomNoteCount > 50 && <div style={{ padding: "6px 10px", fontSize: 10, color: th.textMuted, textAlign: "center", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>...and {(data.ransomNoteCount - 50).toLocaleString()} more</div>}
                   </div>
                 </div>
                 );
@@ -1487,13 +1487,13 @@ strong{color:${c.text}}
                       <div onClick={() => toggleAll("rwSelSusp", data.suspiciousFiles.length)} style={cbStyle(allS)}>
                         {allS && <svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}
                       </div>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Payload Candidates</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Payload Candidates</span>
                       {topConf && <span style={{ fontSize: 8, padding: "1px 6px", borderRadius: 3, background: `${confColor}22`, color: confColor, fontFamily: "'SF Mono',Menlo,monospace", fontWeight: 600, border: `1px solid ${confColor}44`, textTransform: "uppercase", letterSpacing: "0.05em" }}>{topConf}</span>}
                     </div>
                     <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{"\u00B1"}30 min window</span>
                   </div>
                   <div style={{ maxHeight: 280, overflow: "auto", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
                       <div style={{ width: 14, flexShrink: 0 }} />
                       <div style={{ width: 32, flexShrink: 0 }}>Score</div>
                       {rwHdrCol(suspW[0], "Ext", "rwSortSusp", "extension", "rwSuspColW", defSuspW, 0)}
@@ -1529,7 +1529,7 @@ strong{color:${c.text}}
                             {sf.signals.map((sig, si) => {
                               const pc = { execution: th.danger, correlation: th.accent, context: th.textMuted };
                               const c = pc[sig.type] || th.textMuted;
-                              return <span key={si} title={sig.basis === "inferred" ? "Inferred" : "Observed"} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${c}${sig.basis === "inferred" ? "0c" : "15"}`, color: c, fontFamily: "-apple-system, sans-serif", border: `1px ${sig.basis === "inferred" ? "dashed" : "solid"} ${c}22`, opacity: sig.basis === "inferred" ? 0.8 : 1 }}>{sig.text}</span>;
+                              return <span key={si} title={sig.basis === "inferred" ? "Inferred" : "Observed"} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${c}${sig.basis === "inferred" ? "0c" : "15"}`, color: c, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', border: `1px ${sig.basis === "inferred" ? "dashed" : "solid"} ${c}22`, opacity: sig.basis === "inferred" ? 0.8 : 1 }}>{sig.text}</span>;
                             })}
                           </div>
                         )}
@@ -1555,7 +1555,7 @@ strong{color:${c.text}}
                     })}
                   </div>
                   {/* Click any row entry# to expand timestamps */}
-                  <div style={{ fontSize: 8, color: th.textMuted, marginTop: 3, fontFamily: "-apple-system, sans-serif", fontStyle: "italic" }}>Click extension to expand timestamps</div>
+                  <div style={{ fontSize: 8, color: th.textMuted, marginTop: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontStyle: "italic" }}>Click extension to expand timestamps</div>
                 </div>
                 );
               })()}
@@ -1577,14 +1577,14 @@ strong{color:${c.text}}
                 <div style={{ marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={dc} strokeWidth="2" strokeLinecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: dc, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Anti-Forensics & Cleanup</span>
+                    <span style={{ fontSize: 10, fontWeight: 700, color: dc, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Anti-Forensics & Cleanup</span>
                   </div>
                   {/* Summary bar */}
                   <div style={{ display: "grid", gridTemplateColumns: `repeat(${cats.length}, 1fr)`, gap: 6, marginBottom: 8 }}>
                     {cats.map((c) => (
                       <div key={c.key} style={{ textAlign: "center", padding: "6px", background: `${c.color}08`, borderRadius: 8, border: `1px solid ${c.color}22` }}>
-                        <div style={{ fontSize: 16, fontWeight: 700, color: c.color, fontFamily: "-apple-system, sans-serif", lineHeight: 1 }}>{c.items.length}</div>
-                        <div style={{ fontSize: 8, color: c.color + "bb", marginTop: 2, textTransform: "uppercase", letterSpacing: "0.04em", fontFamily: "-apple-system, sans-serif" }}>{c.label}</div>
+                        <div style={{ fontSize: 16, fontWeight: 700, color: c.color, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1 }}>{c.items.length}</div>
+                        <div style={{ fontSize: 8, color: c.color + "bb", marginTop: 2, textTransform: "uppercase", letterSpacing: "0.04em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.label}</div>
                       </div>
                     ))}
                   </div>
@@ -1598,7 +1598,7 @@ strong{color:${c.text}}
                         return (
                           <div key={`${cat.key}-${ii}`} onClick={() => toggleSet("rwSelAF", gi)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 10px", fontSize: 10, borderBottom: `1px solid ${th.border}12`, cursor: "pointer", background: sel ? `${th.accent}0a` : (gi % 2 === 0 ? "transparent" : `${th.border}08`), borderLeft: `2px solid ${cat.color}44` }}>
                             <div style={cbStyle(sel)}>{sel && <svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>}</div>
-                            <span style={{ fontSize: 7, padding: "1px 4px", borderRadius: 3, background: `${cat.color}22`, color: cat.color, fontWeight: 600, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", flexShrink: 0 }}>{cat.label.split(" ")[0]}</span>
+                            <span style={{ fontSize: 7, padding: "1px 4px", borderRadius: 3, background: `${cat.color}22`, color: cat.color, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", flexShrink: 0 }}>{cat.label.split(" ")[0]}</span>
                             <span style={{ color: th.textDim, fontFamily: "'SF Mono',Menlo,monospace", fontSize: 9, flexShrink: 0 }}>#{item.entryNumber}</span>
                             <span style={{ color: th.text, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0, fontFamily: "'SF Mono',Menlo,monospace" }}>{item.fileName}</span>
                             <span style={{ flex: 1, color: th.textMuted, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0, fontFamily: "'SF Mono',Menlo,monospace" }}>{item.parentPath}</span>
@@ -1619,13 +1619,13 @@ strong{color:${c.text}}
                 return (
                 <div style={{ marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: ac, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>USN Journal Correlation</span>
+                    <span style={{ fontSize: 10, fontWeight: 700, color: ac, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>USN Journal Correlation</span>
                   </div>
                   {/* Precise start callout */}
                   {usn.preciseStartTime && data.firstEncrypted?.timestamp && usn.preciseStartTime !== data.firstEncrypted.timestamp && (
                     <div style={{ marginBottom: 8, padding: "8px 12px", background: `${ac}08`, border: `1px solid ${ac}22`, borderRadius: 8, borderLeft: `3px solid ${ac}` }}>
-                      <div style={{ fontSize: 10, color: ac, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>USN places encryption start at <span style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>{usn.preciseStartTime}</span></div>
-                      <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginTop: 2 }}>MFT LastModified shows <span style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>{data.firstEncrypted.timestamp}</span></div>
+                      <div style={{ fontSize: 10, color: ac, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>USN places encryption start at <span style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>{usn.preciseStartTime}</span></div>
+                      <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 2 }}>MFT LastModified shows <span style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>{data.firstEncrypted.timestamp}</span></div>
                     </div>
                   )}
                   {/* Summary stats */}
@@ -1636,8 +1636,8 @@ strong{color:${c.text}}
                       { val: usn.deleteTotal, label: "deletions", color: th.danger },
                     ].map((c, i) => (
                       <div key={i} style={{ textAlign: "center", padding: "8px 6px", background: `${c.color}08`, borderRadius: 8, border: `1px solid ${c.color}22` }}>
-                        <div style={{ fontSize: 18, fontWeight: 700, color: c.color, fontFamily: "-apple-system, sans-serif", lineHeight: 1 }}>{c.val.toLocaleString()}</div>
-                        <div style={{ fontSize: 8, color: c.color + "bb", marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>{c.label}</div>
+                        <div style={{ fontSize: 18, fontWeight: 700, color: c.color, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1 }}>{c.val.toLocaleString()}</div>
+                        <div style={{ fontSize: 8, color: c.color + "bb", marginTop: 3, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.label}</div>
                       </div>
                     ))}
                   </div>
@@ -1647,7 +1647,7 @@ strong{color:${c.text}}
                     const maxC = Math.max(...bkts.map(b => b.count), 1);
                     return (
                       <div style={{ marginBottom: 8, background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, border: `1px solid ${th.border}33`, borderRadius: 10, padding: "8px 8px 4px" }}>
-                        <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, marginBottom: 4, fontFamily: "-apple-system, sans-serif" }}>Data Overwrite Burst Pattern</div>
+                        <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, marginBottom: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Data Overwrite Burst Pattern</div>
                         <svg width="100%" height="50" viewBox={`0 0 ${bkts.length} 50`} preserveAspectRatio="none" style={{ display: "block" }}>
                           {bkts.map((b, i) => { const h = Math.max(0.5, (b.count / maxC) * 44); return <rect key={i} x={i} y={50 - h} width={0.85} height={h} fill={(th.warning) + "88"} rx={0.2} />; })}
                         </svg>
@@ -1660,7 +1660,7 @@ strong{color:${c.text}}
                   {/* Sample rename events */}
                   {usn.renameSamples?.length > 0 && (
                     <div style={{ maxHeight: 140, overflow: "auto", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1 }}>
                         <div style={{ width: 14, flexShrink: 0 }} />
                         <div style={{ width: 130, flexShrink: 0 }}>Timestamp</div>
                         <div style={{ flex: 1 }}>FileName</div>
@@ -1690,12 +1690,12 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginTop: 14, padding: "12px 14px", background: `linear-gradient(135deg, ${th.danger}0e, ${th.panelBg}ee)`, borderRadius: 10, border: `1px solid ${th.danger}33`, borderLeft: `3px solid ${th.danger}` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.danger, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Defense Evasion (EVTX)</span>
-                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{ev.total.toLocaleString()} correlated event{ev.total !== 1 ? "s" : ""} in window · corroborates T1490 (VSS / backup destruction)</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.danger, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Defense Evasion (EVTX)</span>
+                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{ev.total.toLocaleString()} correlated event{ev.total !== 1 ? "s" : ""} in window · corroborates T1490 (VSS / backup destruction)</span>
                     </div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
                       {Object.entries(ev.byCategory || {}).sort((a, b) => b[1] - a[1]).map(([cat, n], i) => (
-                        <span key={i} style={{ padding: "2px 8px", borderRadius: 5, fontSize: 9, fontWeight: 600, background: `${th.danger}14`, color: th.danger, border: `1px solid ${th.danger}33`, fontFamily: "-apple-system, sans-serif" }}>{cat} ×{n}</span>
+                        <span key={i} style={{ padding: "2px 8px", borderRadius: 5, fontSize: 9, fontWeight: 600, background: `${th.danger}14`, color: th.danger, border: `1px solid ${th.danger}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{cat} ×{n}</span>
                       ))}
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 2, maxHeight: 180, overflowY: "auto" }}>
@@ -1718,14 +1718,14 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginTop: 14, padding: "12px 14px", background: `linear-gradient(135deg, ${th.accent}0e, ${th.panelBg}ee)`, borderRadius: 10, border: `1px solid ${th.accent}33`, borderLeft: `3px solid ${th.accent}` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>Process Execution (EVTX)</span>
-                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: th.accent, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Process Execution (EVTX)</span>
+                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         {pc.total.toLocaleString()} process-creation event{pc.total !== 1 ? "s" : ""} (Sysmon 1 / Security 4688)
                         {pc.confirmedPayloads > 0 ? ` · ${pc.confirmedPayloads} payload${pc.confirmedPayloads !== 1 ? "s" : ""} execution-confirmed` : " · no payload candidate matched a launched process"}
                       </span>
                     </div>
                     {(pc.windowStart || pc.windowEnd) && (
-                      <div style={{ fontSize: 8.5, color: th.textDim, fontFamily: "-apple-system, sans-serif", marginBottom: 8 }}>
+                      <div style={{ fontSize: 8.5, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 8 }}>
                         Window {(pc.windowStart || "").slice(0, 16)} → {(pc.windowEnd || "").slice(0, 16)} (onset −60m … end +10m)
                         {pc.channelScoped ? " · scoped to Sysmon/Security channels" : " · EID-only (no Channel column to scope — verify source)"}
                       </div>
@@ -1765,7 +1765,7 @@ strong{color:${c.text}}
                         ))}
                       </div>
                     ) : (
-                      <div style={{ fontSize: 9.5, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                      <div style={{ fontSize: 9.5, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         {pc.total.toLocaleString()} process-creation event{pc.total !== 1 ? "s" : ""} present, but no image / command line could be parsed from this EVTX format.
                       </div>
                     )}
@@ -1781,11 +1781,11 @@ strong{color:${c.text}}
                 return (
                   <div style={{ marginTop: 14, padding: "12px 14px", background: `linear-gradient(135deg, ${cc}12, ${th.panelBg}ee)`, borderRadius: 10, border: `1px solid ${cc}44`, borderLeft: `3px solid ${cc}` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: cc, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: "-apple-system, sans-serif" }}>In-Place Encryption</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: cc, textTransform: "uppercase", letterSpacing: "0.05em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>In-Place Encryption</span>
                       <span style={{ padding: "1px 6px", borderRadius: 4, fontSize: 8.5, fontWeight: 800, color: "#fff", background: cc, textTransform: "uppercase" }}>{ip.confidence}</span>
                       {ip.isSuspicionOnly && <span style={{ padding: "1px 6px", borderRadius: 4, fontSize: 8.5, fontWeight: 700, color: th.textMuted, background: `${th.textMuted}1c`, border: `1px solid ${th.textMuted}33`, textTransform: "uppercase" }}>Suspicion</span>}
                     </div>
-                    <div style={{ fontSize: 11, color: th.text, fontFamily: "-apple-system, sans-serif", marginBottom: 6 }}>
+                    <div style={{ fontSize: 11, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 6 }}>
                       <strong style={{ color: cc }}>{ip.candidateFileCount.toLocaleString()}</strong> business-data files rewritten in place (same name; SI 0x10 Modified later than FN 0x30) over <strong>{ip.durationMinutes}m</strong>
                       {ip.peakFilesPerMinute ? <span style={{ color: th.textMuted }}> · peak {ip.peakFilesPerMinute.toLocaleString()}/min · {ip.directoryCount} dir{ip.directoryCount === 1 ? "" : "s"}</span> : null}
                       {(ip.windowStart || ip.windowEnd) && <div style={{ fontSize: 9, color: th.textDim, fontFamily: "'SF Mono',Menlo,monospace", marginTop: 1 }}>{(ip.windowStart || "")} → {(ip.windowEnd || "")} UTC</div>}
@@ -1802,7 +1802,7 @@ strong{color:${c.text}}
                     {/* Signal ladder */}
                     <div style={{ display: "flex", flexDirection: "column", gap: 1, marginBottom: 6 }}>
                       {(ip.signals || []).map((s, i) => (
-                        <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 6, fontSize: 9, fontFamily: "-apple-system, sans-serif" }}>
+                        <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 6, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           <span style={{ width: 12, flexShrink: 0, color: s.fired ? th.success : th.textDim, fontWeight: 700 }}>{s.fired ? "✓" : "·"}</span>
                           <span style={{ width: 22, flexShrink: 0, color: th.textMuted, fontWeight: 600 }}>{s.id}</span>
                           <span style={{ flex: 1, color: s.fired ? th.textDim : th.textMuted }}>{s.text}</span>
@@ -1812,7 +1812,7 @@ strong{color:${c.text}}
                     {/* Sample files */}
                     {ip.samples?.length > 0 && (
                       <details style={{ marginBottom: 6 }}>
-                        <summary style={{ fontSize: 9, color: th.textMuted, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Sample rewritten files ({ip.samples.length})</summary>
+                        <summary style={{ fontSize: 9, color: th.textMuted, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Sample rewritten files ({ip.samples.length})</summary>
                         <div style={{ marginTop: 3, display: "flex", flexDirection: "column", gap: 1, maxHeight: 150, overflowY: "auto" }}>
                           {ip.samples.map((s, i) => (
                             <div key={i} title={`${s.parentPath}\\${s.fileName}\nSI Modified: ${s.lastMod0x10}\nFN Modified: ${s.lastMod0x30}\nCreated: ${s.created0x10}`} style={{ display: "flex", alignItems: "baseline", gap: 8, fontSize: 9, fontFamily: "'SF Mono',Menlo,monospace", padding: "1px 0", borderBottom: `1px solid ${th.border}10` }}>
@@ -1823,7 +1823,7 @@ strong{color:${c.text}}
                         </div>
                       </details>
                     )}
-                    <div style={{ fontSize: 8.5, color: th.textMuted, fontStyle: "italic", fontFamily: "-apple-system, sans-serif", paddingTop: 5, borderTop: `1px solid ${th.border}1a` }}>{ip.disclaimer}</div>
+                    <div style={{ fontSize: 8.5, color: th.textMuted, fontStyle: "italic", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', paddingTop: 5, borderTop: `1px solid ${th.border}1a` }}>{ip.disclaimer}</div>
                   </div>
                 );
               })()}
@@ -1837,8 +1837,8 @@ strong{color:${c.text}}
             <button onClick={() => setModal(null)} style={ms.bs}>Cancel</button>
             <button onClick={handleAnalyze} disabled={!encryptedExt.trim() || loading} style={{ ...ms.bp, opacity: !encryptedExt.trim() ? 0.5 : 1 }}>Analyze</button>
           </>)}
-          {phase === "scanning" && <span style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>Scanning...</span>}
-          {phase === "loading" && <span style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>Analyzing...</span>}
+          {phase === "scanning" && <span style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Scanning...</span>}
+          {phase === "loading" && <span style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Analyzing...</span>}
           {phase === "results" && (<>
             <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
               <button onClick={() => setModal((p) => ({ ...p, phase: "input", data: null }))} style={ms.bs}>Back</button>
@@ -1861,7 +1861,7 @@ strong{color:${c.text}}
                           setModal((p) => ({ ...p, rwPivotMsg: `Tagged ${data.encryptedCount.toLocaleString()} files as "Encrypted"`, rwShowPivots: false }));
                           setTimeout(() => setModal((p) => p ? { ...p, rwPivotMsg: null } : p), 3000);
                         } catch {}
-                      }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                      }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         Tag Encrypted Files ({data.encryptedCount.toLocaleString()})
                       </button>
                       {/* Filter grid to encryption window */}
@@ -1874,7 +1874,7 @@ strong{color:${c.text}}
                           const to = data.timingEvidence?.filterWindow?.to || data.lastEncrypted.timestamp;
                           up("dateRangeFilters", { ...(ct.dateRangeFilters || {}), [filterCol]: { from, to } });
                           setModal(null);
-                        }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                        }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           Filter Grid to Encryption Window
                         </button>
                       )}
@@ -1888,7 +1888,7 @@ strong{color:${c.text}}
                             { column: "ParentPath", operator: "starts_with", value: `${topDir}\\`, logic: "OR" },
                           ]);
                           setModal(null);
-                        }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                        }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           Open Top Directory in Grid
                         </button>
                       )}
@@ -1906,7 +1906,7 @@ strong{color:${c.text}}
                             setModal((p) => ({ ...p, rwPivotMsg: `Tagged ${Object.keys(tagMap).length} files as "Ransom Note"`, rwShowPivots: false }));
                             setTimeout(() => setModal((p) => p ? { ...p, rwPivotMsg: null } : p), 3000);
                           } catch {}
-                        }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                        }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           Tag Ransom Note Files ({data.ransomNoteCount})
                         </button>
                       )}
@@ -1925,7 +1925,7 @@ strong{color:${c.text}}
                             setModal((p) => ({ ...p, rwPivotMsg: `Tagged ${Object.keys(tagMap).length} files as "Payload"`, rwShowPivots: false }));
                             setTimeout(() => setModal((p) => p ? { ...p, rwPivotMsg: null } : p), 3000);
                           } catch {}
-                        }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: "-apple-system, sans-serif" }}>
+                        }} style={{ display: "block", width: "100%", padding: "6px 12px", background: "none", border: "none", color: th.text, fontSize: 11, cursor: "pointer", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           Tag Payload Candidates ({data.suspiciousFiles.filter(s => s.score >= 0.35).length})
                         </button>
                       )}
@@ -1936,7 +1936,7 @@ strong{color:${c.text}}
             </div>
             {/* Pivot feedback toast */}
             {modal.rwPivotMsg && (
-              <span style={{ fontSize: 10, color: th.accent, fontWeight: 500, fontFamily: "-apple-system, sans-serif", animation: "tle-overlay-in var(--m-base) var(--ease-out-soft)" }}>{modal.rwPivotMsg}</span>
+              <span style={{ fontSize: 10, color: th.accent, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', animation: "tle-overlay-in var(--m-base) var(--ease-out-soft)" }}>{modal.rwPivotMsg}</span>
             )}
             <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
               {totalSelected > 0 && <button onClick={copySelected} style={{ ...ms.bs, display: "flex", alignItems: "center", gap: 4 }}>Copy Selected <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 8, background: th.accent, color: "#fff", fontWeight: 700, lineHeight: "14px" }}>{totalSelected}</span></button>}

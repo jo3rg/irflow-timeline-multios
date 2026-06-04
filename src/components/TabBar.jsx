@@ -52,7 +52,7 @@ export default function TabBar({
             requestAnimationFrame(() => { if (scrollRef.current) scrollRef.current.scrollTop = saved.scrollTop; });
           }
         }}
-          style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 14px", cursor: "pointer", color: t.id === activeTab ? th.text : th.textDim, fontSize: 11, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap", background: t.id === activeTab ? th.glassBg : "transparent", border: t.id === activeTab ? `1px solid ${th.glassBorder}` : "1px solid transparent", borderRadius: 8, boxShadow: t.id === activeTab ? `0 1px 3px rgba(0,0,0,0.15), inset 0 1px 0 ${th.glassBorder}` : "none" }}>
+          style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 14px", cursor: "pointer", color: t.id === activeTab ? th.text : th.textDim, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap", background: t.id === activeTab ? th.glassBg : "transparent", border: t.id === activeTab ? `1px solid ${th.glassBorder}` : "1px solid transparent", borderRadius: 8, boxShadow: t.id === activeTab ? `0 1px 3px rgba(0,0,0,0.15), inset 0 1px 0 ${th.glassBorder}` : "none" }}>
           {t.importing && <span style={{ color: th.warning }}>⏳</span>}
           {t.id === activeTab && <span style={{ width: 6, height: 6, borderRadius: 3, background: th.accent, flexShrink: 0 }} />}
           <span style={{ maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis" }}>{t.name}</span>
@@ -67,7 +67,7 @@ export default function TabBar({
         <div style={{ display: "flex", alignItems: "center", marginLeft: "auto", flexShrink: 0, padding: "0 4px" }}>
           <input value={tabFilter} onChange={(e) => setTabFilter(e.target.value)}
             placeholder="Filter tabs..."
-            style={{ width: 110, padding: "2px 6px", background: th.glassBg, border: `1px solid ${th.glassBorder}`, borderRadius: 6, color: th.text, fontSize: 10, outline: "none", fontFamily: "-apple-system, sans-serif" }} />
+            style={{ width: 110, padding: "2px 6px", background: th.glassBg, border: `1px solid ${th.glassBorder}`, borderRadius: 6, color: th.text, fontSize: 10, outline: "none", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }} />
           {tabFilter && <button onClick={() => setTabFilter("")} style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 10, padding: "0 3px", marginLeft: 2 }}>✕</button>}
         </div>
       )}

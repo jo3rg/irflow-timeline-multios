@@ -41,7 +41,7 @@ export default function SigmaValidateStep() {
       ? `${formatNumber(ct.totalRows || 0)} imported rows`
       : `${((Number(modal.kapeOutput?.totalBytes || 0)) / (1024 * 1024 * 1024)).toFixed(1)} GB of EvtxECmd output`;
     return (
-      <div style={{ ...ms.fg, padding: 10, borderRadius: 8, border: `1px solid ${th.sev.med}44`, background: th.sev.med + "10", color: th.sev.med, fontSize: 10, lineHeight: 1.4, fontFamily: "-apple-system,sans-serif" }}>
+      <div style={{ ...ms.fg, padding: 10, borderRadius: 8, border: `1px solid ${th.sev.med}44`, background: th.sev.med + "10", color: th.sev.med, fontSize: 10, lineHeight: 1.4, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>
         <strong>Large JS Sigma compatibility scan:</strong> {label}. Raw EVTX + Hayabusa is the preferred full-speed path when raw .evtx files are available.
         This compatibility scan caps each logsource group at {formatNumber(JS_SIGMA_MAX_ROWS_PER_QUERY)} candidate rows to avoid runaway memory/CPU use.
       </div>
@@ -53,7 +53,7 @@ export default function SigmaValidateStep() {
       <div style={{ display: "flex", alignItems: "flex-start", flexWrap: "wrap", gap: "8px 10px" }}>
         <span style={{ width: 10, height: 10, borderRadius: 999, background: color, flexShrink: 0 }} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 12, color: th.text, fontWeight: 800, fontFamily: "-apple-system,sans-serif", ...wrapTextStyle }}>{title}</div>
+          <div style={{ fontSize: 12, color: th.text, fontWeight: 800, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", ...wrapTextStyle }}>{title}</div>
           <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2, lineHeight: 1.35, ...wrapTextStyle }}>{subtitle}</div>
         </div>
         <button onClick={openSettings} style={{ ...ms.bsm, flexShrink: 0 }}>Detection Settings</button>
@@ -208,7 +208,7 @@ export default function SigmaValidateStep() {
       <div style={{ ...ms.fg }}>
         <button onClick={() => setModal((p) => ({ ...p, showSearch: !p.showSearch }))} style={{ display: "flex", alignItems: "center", gap: 6, background: "none", border: "none", cursor: "pointer", padding: "2px 0", width: "100%" }}>
           <span style={{ fontSize: 9, color: th.textMuted, transition: "transform var(--m-base)", transform: modal.showSearch ? "rotate(90deg)" : "rotate(0deg)" }}>{"\u25B6"}</span>
-          <span style={{ fontSize: 10, color: th.textDim, fontWeight: 600, fontFamily: "-apple-system,sans-serif", textTransform: "uppercase", letterSpacing: "0.06em" }}>EVTX Search Utility</span>
+          <span style={{ fontSize: 10, color: th.textDim, fontWeight: 600, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", textTransform: "uppercase", letterSpacing: "0.06em" }}>EVTX Search Utility</span>
           <span style={{ fontSize: 9, color: th.textMuted, marginLeft: "auto" }}>Keyword hunt before or after the detection scan</span>
         </button>
         {modal.showSearch && (
@@ -251,7 +251,7 @@ export default function SigmaValidateStep() {
             <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 4 }}>
               <div style={{ display: "inline-flex", background: th.panelBg, borderRadius: 4, padding: 1, border: `1px solid ${th.border}33`, gap: 1 }}>
                 {[{ id: "keywords", label: "Keywords" }, { id: "regex", label: "Regex" }].map((m) => (
-                  <button key={m.id} onClick={() => setModal((p) => ({ ...p, searchMode: m.id }))} style={{ padding: "2px 8px", borderRadius: 3, fontSize: 9, border: "none", cursor: "pointer", fontFamily: "-apple-system,sans-serif", background: (modal.searchMode || "keywords") === m.id ? th.accent : "transparent", color: (modal.searchMode || "keywords") === m.id ? "#fff" : th.textMuted, fontWeight: (modal.searchMode || "keywords") === m.id ? 600 : 400 }}>{m.label}</button>
+                  <button key={m.id} onClick={() => setModal((p) => ({ ...p, searchMode: m.id }))} style={{ padding: "2px 8px", borderRadius: 3, fontSize: 9, border: "none", cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", background: (modal.searchMode || "keywords") === m.id ? th.accent : "transparent", color: (modal.searchMode || "keywords") === m.id ? "#fff" : th.textMuted, fontWeight: (modal.searchMode || "keywords") === m.id ? 600 : 400 }}>{m.label}</button>
                 ))}
               </div>
               {(modal.searchMode || "keywords") === "keywords" && checkbox("AND logic (all keywords must match)", modal.searchAndLogic || false, () => setModal((p) => ({ ...p, searchAndLogic: !p.searchAndLogic })))}
@@ -286,8 +286,8 @@ export default function SigmaValidateStep() {
           style={{ display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", cursor: "pointer", padding: "4px 0", width: "100%", minWidth: 0 }}
         >
           <span style={{ fontSize: 9, color: th.textMuted, transition: "transform var(--m-base)", transform: setupOpen ? "rotate(90deg)" : "rotate(0deg)", flexShrink: 0 }}>{"▶"}</span>
-          <span style={{ fontSize: 10, color: th.textDim, fontWeight: 700, fontFamily: "-apple-system,sans-serif", textTransform: "uppercase", letterSpacing: "0.06em", flexShrink: 0 }}>Setup details</span>
-          <span style={{ marginLeft: "auto", fontSize: 9, color: th.textMuted, fontFamily: "-apple-system,sans-serif", flexShrink: 0 }}>{setupOpen ? "Hide" : "Engine, rules & EVTX search"}</span>
+          <span style={{ fontSize: 10, color: th.textDim, fontWeight: 700, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", textTransform: "uppercase", letterSpacing: "0.06em", flexShrink: 0 }}>Setup details</span>
+          <span style={{ marginLeft: "auto", fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", flexShrink: 0 }}>{setupOpen ? "Hide" : "Engine, rules & EVTX search"}</span>
         </button>
         {setupOpen && (
           <div style={{ marginTop: 6 }}>

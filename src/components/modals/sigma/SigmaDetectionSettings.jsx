@@ -59,7 +59,7 @@ export default function SigmaDetectionSettings() {
     <div style={{ ...ms.fg, padding: 12, border: `1px solid ${th.border}44`, borderRadius: 8, background: `${th.panelBg}55` }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10, marginBottom: 9 }}>
         <label style={{ ...ms.lb, margin: 0 }}>{title}</label>
-        {meta && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system,sans-serif" }}>{meta}</span>}
+        {meta && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>{meta}</span>}
       </div>
       {children}
     </div>
@@ -68,7 +68,7 @@ export default function SigmaDetectionSettings() {
   const smallStat = (label, value, color = th.text) => (
     <div style={{ minWidth: 130, padding: "7px 9px", borderRadius: 8, border: `1px solid ${th.border}33`, background: `${th.bgInput || th.bg}66` }}>
       <div style={{ fontSize: 8, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 2 }}>{label}</div>
-      <div style={{ fontSize: 11, color, fontWeight: 700, fontFamily: "-apple-system,sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{value}</div>
+      <div style={{ fontSize: 11, color, fontWeight: 700, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{value}</div>
     </div>
   );
 
@@ -166,10 +166,10 @@ export default function SigmaDetectionSettings() {
   const renderRepoSelector = () => (
     <Fragment>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 7 }}>
-        <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system,sans-serif" }}>
+        <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>
           Used only for Current Timeline Tab compatibility scans.
         </div>
-        <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system,sans-serif" }}>
+        <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>
           {status?.cachedRuleCount
             ? <span>{formatNumber(status.cachedRuleCount)} cached {status.lastUpdate ? <span style={{ color: th.textMuted }}>({new Date(status.lastUpdate).toLocaleDateString()})</span> : null}</span>
             : <span style={{ color: th.textMuted }}>No cached rules</span>}
@@ -182,7 +182,7 @@ export default function SigmaDetectionSettings() {
             <button onClick={() => setModal((p) => ({ ...p, selectedRepos: repos.map(r => r.id) }))} style={{ ...ms.bsm, fontSize: 9, padding: "1px 6px" }}>Select All</button>
             <button onClick={() => setModal((p) => ({ ...p, selectedRepos: repos.filter(r => r.default).map(r => r.id) }))} style={{ ...ms.bsm, fontSize: 9, padding: "1px 6px" }}>Defaults</button>
             <button onClick={() => setModal((p) => ({ ...p, selectedRepos: [] }))} style={{ ...ms.bsm, fontSize: 9, padding: "1px 6px" }}>Clear</button>
-            <span style={{ fontSize: 9, color: th.textMuted, marginLeft: "auto", fontFamily: "-apple-system,sans-serif" }}>{repoSelection.length}/{repos.length} selected</span>
+            <span style={{ fontSize: 9, color: th.textMuted, marginLeft: "auto", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>{repoSelection.length}/{repos.length} selected</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 2, maxHeight: 170, overflow: "auto", border: `1px solid ${th.border}22`, borderRadius: 6, padding: 4 }}>
             {repos.map((repo) => {
@@ -200,10 +200,10 @@ export default function SigmaDetectionSettings() {
                   <span style={{ color: sel ? th.accent : th.textMuted, fontSize: 12, width: 16, textAlign: "center", flexShrink: 0 }}>{sel ? "\u2713" : "\u25CB"}</span>
                   <div style={{ flex: 1, overflow: "hidden" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <span style={{ fontSize: 11, color: sel ? th.text : th.textDim, fontWeight: 500, fontFamily: "-apple-system,sans-serif" }}>{repo.name}</span>
+                      <span style={{ fontSize: 11, color: sel ? th.text : th.textDim, fontWeight: 500, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>{repo.name}</span>
                       {repo.default && <span style={{ fontSize: 8, padding: "0 4px", borderRadius: 3, background: `${th.accent}15`, color: th.accent, fontWeight: 600 }}>recommended</span>}
                     </div>
-                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system,sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{repo.desc}</div>
+                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{repo.desc}</div>
                   </div>
                   <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace", flexShrink: 0 }}>{repo.repo}</span>
                 </button>
@@ -328,7 +328,7 @@ export default function SigmaDetectionSettings() {
       <div style={{ padding: 10, border: `1px solid ${th.border}44`, borderRadius: 8, background: `${th.accent}08` }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
           <div>
-            <div style={{ fontSize: 13, color: th.text, fontWeight: 800, fontFamily: "-apple-system,sans-serif" }}>Detection Settings</div>
+            <div style={{ fontSize: 13, color: th.text, fontWeight: 800, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>Detection Settings</div>
             <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2 }}>Rule sources, Hayabusa maintenance, GeoIP, and advanced scan defaults live here. Changes auto-save as global defaults.</div>
             {modal.detectionSettingsNotice && (
               <div style={{ fontSize: 10, color: th.sev.clean, marginTop: 5 }}>{modal.detectionSettingsNotice}</div>
@@ -384,7 +384,7 @@ export default function SigmaDetectionSettings() {
                 const active = (modal.ruleSet || "all") === rs.id;
                 return (
                   <button key={rs.id} onClick={() => setModal((p) => ({ ...p, ruleSet: rs.id, scanPreflight: null }))} title={rs.desc}
-                    style={{ padding: "3px 10px", borderRadius: 4, fontSize: 9, cursor: "pointer", fontWeight: active ? 600 : 400, fontFamily: "-apple-system,sans-serif",
+                    style={{ padding: "3px 10px", borderRadius: 4, fontSize: 9, cursor: "pointer", fontWeight: active ? 600 : 400, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif",
                       background: active ? `${th.accent}18` : "transparent", color: active ? th.accent : th.textDim,
                       border: `1px solid ${active ? th.accent + "44" : th.border + "33"}` }}>
                     {rs.label}
@@ -418,7 +418,7 @@ export default function SigmaDetectionSettings() {
               </select>
               <div style={{ display: "inline-flex", background: th.panelBg, borderRadius: 4, padding: 1, border: `1px solid ${th.border}33`, gap: 1 }}>
                 {OUTPUT_MODES.map((m) => (
-                  <button key={m.id} onClick={() => setModal((p) => ({ ...p, outputMode: m.id, scanPreflight: null }))} style={{ padding: "2px 10px", borderRadius: 3, fontSize: 9, border: "none", cursor: "pointer", fontFamily: "-apple-system,sans-serif", background: (modal.outputMode || "csv") === m.id ? th.accent : "transparent", color: (modal.outputMode || "csv") === m.id ? "#fff" : th.textMuted, fontWeight: (modal.outputMode || "csv") === m.id ? 600 : 400 }}>{m.label}</button>
+                  <button key={m.id} onClick={() => setModal((p) => ({ ...p, outputMode: m.id, scanPreflight: null }))} style={{ padding: "2px 10px", borderRadius: 3, fontSize: 9, border: "none", cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", background: (modal.outputMode || "csv") === m.id ? th.accent : "transparent", color: (modal.outputMode || "csv") === m.id ? "#fff" : th.textMuted, fontWeight: (modal.outputMode || "csv") === m.id ? 600 : 400 }}>{m.label}</button>
                 ))}
               </div>
             </div>

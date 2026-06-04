@@ -85,7 +85,7 @@ export default function SigmaTriageDashboard() {
         {statCards.map((card) => (
           <div key={card.label} style={{ border: `1px solid ${th.border}55`, background: `${th.panelBg}55`, borderRadius: 8, padding: "8px 10px", minWidth: 0 }}>
             <div style={{ fontSize: 8, color: th.textMuted, textTransform: "uppercase", fontWeight: 800, letterSpacing: "0.05em", marginBottom: 3 }}>{card.label}</div>
-            <div title={card.value} style={{ fontSize: card.value.length > 18 ? 10 : 14, color: card.color, fontWeight: 900, fontFamily: card.label.includes("Seen") ? "'SF Mono',Menlo,monospace" : "-apple-system,sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{card.value}</div>
+            <div title={card.value} style={{ fontSize: card.value.length > 18 ? 10 : 14, color: card.color, fontWeight: 900, fontFamily: card.label.includes("Seen") ? "'SF Mono',Menlo,monospace" : "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{card.value}</div>
           </div>
         ))}
       </div>

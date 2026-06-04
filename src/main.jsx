@@ -19,7 +19,7 @@ class ErrorBoundary extends React.Component {
         <div style={{
           background: "#0f1114", color: "#e0ddd8", height: "100vh",
           display: "flex", flexDirection: "column", alignItems: "center",
-          justifyContent: "center", fontFamily: "-apple-system, sans-serif", padding: 40,
+          justifyContent: "center", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', padding: 40,
         }}>
           <h1 style={{ color: "#E85D2A", marginBottom: 16, fontSize: 22 }}>Something went wrong</h1>
           <p style={{ color: "#9a9590", marginBottom: 24, maxWidth: 600, textAlign: "center", lineHeight: 1.6 }}>

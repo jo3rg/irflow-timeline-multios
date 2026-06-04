@@ -467,7 +467,7 @@ export default function LateralMovementModal() {
       borderRadius: 4,
       fontSize: compact ? 8 : 9,
       cursor: "pointer",
-      fontFamily: "-apple-system, sans-serif",
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif',
       fontWeight: 600,
       whiteSpace: "nowrap",
     };
@@ -520,12 +520,12 @@ export default function LateralMovementModal() {
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: 2 }}>
-              <span style={{ padding: "1px 6px", background: `${sevColor}22`, color: sevColor, borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: "-apple-system, sans-serif" }}>{sev}</span>
-              {triage.falsePositive && <span style={{ padding: "1px 6px", background: `${th.sev.med}22`, color: th.sev.med, borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: "-apple-system, sans-serif" }}>false positive</span>}
-              {!triage.falsePositive && triage.reviewed && <span style={{ padding: "1px 6px", background: `${th.sev.clean}22`, color: th.sev.clean, borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: "-apple-system, sans-serif" }}>reviewed</span>}
-              <span style={{ fontSize: 12, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.1px" }}>{_evidenceLabel(item)}</span>
+              <span style={{ padding: "1px 6px", background: `${sevColor}22`, color: sevColor, borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{sev}</span>
+              {triage.falsePositive && <span style={{ padding: "1px 6px", background: `${th.sev.med}22`, color: th.sev.med, borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>false positive</span>}
+              {!triage.falsePositive && triage.reviewed && <span style={{ padding: "1px 6px", background: `${th.sev.clean}22`, color: th.sev.clean, borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>reviewed</span>}
+              <span style={{ fontSize: 12, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.1px" }}>{_evidenceLabel(item)}</span>
             </div>
-            <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4 }}>
+            <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4 }}>
               Exact evidence drill-down. Actions below operate on source timeline rows across all involved tabs.
             </div>
           </div>
@@ -548,8 +548,8 @@ export default function LateralMovementModal() {
 
             {entities.length > 0 && (
               <div style={{ marginBottom: 10 }}>
-                <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 700, marginBottom: 5, fontFamily: "-apple-system, sans-serif" }}>Entities</div>
-                <div style={{ display: "grid", gridTemplateColumns: "90px minmax(0, 1fr)", gap: "4px 8px", fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 700, marginBottom: 5, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Entities</div>
+                <div style={{ display: "grid", gridTemplateColumns: "90px minmax(0, 1fr)", gap: "4px 8px", fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   {entities.map(([label, value]) => (
                     <Fragment key={label}>
                       <div style={{ color: th.textMuted, fontWeight: 600 }}>{label}</div>
@@ -561,25 +561,25 @@ export default function LateralMovementModal() {
             )}
 
             <div>
-              <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 700, marginBottom: 5, fontFamily: "-apple-system, sans-serif" }}>Why It Ranked Here</div>
+              <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 700, marginBottom: 5, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Why It Ranked Here</div>
               {breakdown.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   {breakdown.slice(0, 14).map((r, idx) => (
-                    <div key={`${r.label}-${idx}`} style={{ display: "flex", gap: 6, alignItems: "flex-start", padding: "4px 6px", borderRadius: 5, background: `${r.color}0f`, border: `1px solid ${r.color}22`, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                    <div key={`${r.label}-${idx}`} style={{ display: "flex", gap: 6, alignItems: "flex-start", padding: "4px 6px", borderRadius: 5, background: `${r.color}0f`, border: `1px solid ${r.color}22`, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       <span style={{ color: r.color, fontSize: 8, textTransform: "uppercase", fontWeight: 800, minWidth: 58 }}>{r.label}</span>
                       <span style={{ color: th.textDim, lineHeight: 1.35, overflowWrap: "anywhere" }}>{r.text}</span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4 }}>No explicit scoring details were stored for this item. Use the exact evidence timeline to review the source rows.</div>
+                <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4 }}>No explicit scoring details were stored for this item. Use the exact evidence timeline to review the source rows.</div>
               )}
             </div>
           </div>
 
           <div style={{ minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 5 }}>
-              <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 700, fontFamily: "-apple-system, sans-serif" }}>Exact Evidence Timeline</div>
+              <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Exact Evidence Timeline</div>
               {refs.length > timeline.length && <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "monospace" }}>showing {timeline.length} of {refs.length}</div>}
             </div>
             {modal.lmEvidenceLoading ? (
@@ -591,7 +591,7 @@ export default function LateralMovementModal() {
             ) : (
               <div style={{ maxHeight: 290, overflow: "auto", border: `1px solid ${th.border}33`, borderRadius: 6, background: th.bg + "55" }}>
                 {timeline.map((row, idx) => (
-                  <div key={`${row.tabId}-${row.rowId}-${idx}`} style={{ padding: "7px 8px", borderBottom: idx < timeline.length - 1 ? `1px solid ${th.border}18` : "none", display: "grid", gridTemplateColumns: "120px minmax(0, 1fr)", gap: 8, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                  <div key={`${row.tabId}-${row.rowId}-${idx}`} style={{ padding: "7px 8px", borderBottom: idx < timeline.length - 1 ? `1px solid ${th.border}18` : "none", display: "grid", gridTemplateColumns: "120px minmax(0, 1fr)", gap: 8, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     <div style={{ color: th.textMuted, fontFamily: "monospace", lineHeight: 1.45 }}>
                       <div>{row.timestamp ? row.timestamp.slice(0, 19) : "(no time)"}</div>
                       <div style={{ fontSize: 8, overflowWrap: "anywhere" }}>{row.tabName} #{row.rowId}</div>
@@ -1038,11 +1038,11 @@ export default function LateralMovementModal() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={th.danger} strokeWidth="1.5" strokeLinecap="round"><circle cx="5" cy="12" r="2.5" fill={`${th.danger}33`}/><circle cx="19" cy="5" r="2.5" fill={`${th.danger}33`}/><circle cx="19" cy="19" r="2.5" fill={`${th.danger}33`}/><line x1="7.5" y1="11" x2="16.5" y2="6"/><line x1="7.5" y1="13" x2="16.5" y2="18"/></svg>
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.3px" }}>Lateral Movement Tracker</h3>
-              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>Network graph of host-to-host logon events</p>
+              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.3px" }}>Lateral Movement Tracker</h3>
+              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Network graph of host-to-host logon events</p>
             </div>
           </div>
-          <button onClick={() => setModal(null)} style={{ width: 24, height: 24, borderRadius: 12, background: th.textMuted + "15", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 13, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", justifyContent: "center", transition: "all var(--m-base)" }}
+          <button onClick={() => setModal(null)} style={{ width: 24, height: 24, borderRadius: 12, background: th.textMuted + "15", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", justifyContent: "center", transition: "all var(--m-base)" }}
             onMouseEnter={(ev) => { ev.currentTarget.style.background = th.danger + "33"; ev.currentTarget.style.color = th.danger; }}
             onMouseLeave={(ev) => { ev.currentTarget.style.background = th.textMuted + "15"; ev.currentTarget.style.color = th.textMuted; }}>{"\u2715"}</button>
         </div>
@@ -1064,10 +1064,10 @@ export default function LateralMovementModal() {
                     <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
                   </svg>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       Collection Host: <span style={{ color: th.accent }}>{modal.kapeHost.shortName || modal.kapeHost.collectionHost}</span>
                     </div>
-                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginTop: 1 }}>
+                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 1 }}>
                       {modal.kapeHost.format} · {modal.kapeHost.pct}% of events ({modal.kapeHost.eventCount?.toLocaleString()} / {modal.kapeHost.totalEvents?.toLocaleString()}) · {modal.kapeHost.confidence} confidence
                     </div>
                   </div>
@@ -1088,10 +1088,10 @@ export default function LateralMovementModal() {
                     {cov.level === "high" ? <><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></> : cov.level === "medium" ? <><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></> : <><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></>}
                   </svg>
                   <div>
-                    <div style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {cov.level === "high" ? "All columns mapped" : cov.level === "medium" ? "Core columns mapped" : "Missing required columns"}
                     </div>
-                    <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginTop: 1 }}>
+                    <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 1 }}>
                       {cov.reqOk}/4 required{cov.recOk > 0 ? ` \u00B7 ${cov.recOk}/2 recommended` : ""}{cols.domain ? " \u00B7 domain" : ""}
                     </div>
                   </div>
@@ -1118,7 +1118,7 @@ export default function LateralMovementModal() {
                       ["domain", "Domain", false],
                     ].map(([key, label, req]) => (
                       <div key={key}>
-                        <label style={{ fontSize: 9, color: cols[key] ? th.textDim : req ? th.sev.critical : th.textMuted, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", letterSpacing: "0.04em", display: "flex", alignItems: "center", gap: 3, marginBottom: 2 }}>
+                        <label style={{ fontSize: 9, color: cols[key] ? th.textDim : req ? th.sev.critical : th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", letterSpacing: "0.04em", display: "flex", alignItems: "center", gap: 3, marginBottom: 2 }}>
                           {cols[key] ? <span style={{ color: th.sev.clean }}>{"\u2713"}</span> : req ? <span style={{ color: th.sev.critical }}>{"\u2717"}</span> : <span style={{ color: th.textMuted }}>{"\u25CB"}</span>}
                           {label}
                         </label>
@@ -1142,8 +1142,8 @@ export default function LateralMovementModal() {
                         <line x1="9" y1="6" x2="15" y2="6"/><line x1="6" y1="9" x2="6" y2="15"/><line x1="18" y1="9" x2="18" y2="15"/><line x1="9" y1="18" x2="15" y2="18"/>
                       </svg>
                       <div>
-                        <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Multi-source Correlation</div>
-                        <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginTop: 1 }}>Merge logon events from multiple KAPE triage tabs to reveal cross-machine attack paths</div>
+                        <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Multi-source Correlation</div>
+                        <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 1 }}>Merge logon events from multiple KAPE triage tabs to reveal cross-machine attack paths</div>
                       </div>
                     </div>
                     <button onClick={() => setModal((p) => ({ ...p, lmMultiSource: !p.lmMultiSource, lmSelectedTabIds: p.lmSelectedTabIds || [] }))}
@@ -1153,16 +1153,16 @@ export default function LateralMovementModal() {
                   </div>
                   {modal.lmMultiSource && (
                     <div style={{ borderTop: `1px solid ${th.border}22`, paddingTop: 8 }}>
-                      <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>
+                      <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         Select tabs to include ({(modal.lmSelectedTabIds || []).length + 1} of {otherTabs.length + 1} tabs)
                       </div>
                       <div style={{ display: "flex", flexDirection: "column", gap: 3, maxHeight: 120, overflow: "auto" }}>
                         {/* Current tab — always included, shown but not toggleable */}
                         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 8px", background: `${th.accent}12`, borderRadius: 6, border: `1px solid ${th.accent}22` }}>
                           <span style={{ color: th.accent, fontSize: 12 }}>{"\u2713"}</span>
-                          <span style={{ fontSize: 11, color: th.text, fontFamily: "-apple-system, sans-serif", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ct.name}</span>
+                          <span style={{ fontSize: 11, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ct.name}</span>
                           <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{(ct.totalRows || 0).toLocaleString()} rows</span>
-                          <span style={{ fontSize: 8, color: th.accent, fontFamily: "-apple-system, sans-serif", padding: "1px 5px", background: `${th.accent}15`, borderRadius: 4 }}>current</span>
+                          <span style={{ fontSize: 8, color: th.accent, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', padding: "1px 5px", background: `${th.accent}15`, borderRadius: 4 }}>current</span>
                         </div>
                         {/* Other tabs — toggleable */}
                         {otherTabs.map(t => {
@@ -1176,14 +1176,14 @@ export default function LateralMovementModal() {
                             })}
                               style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 8px", background: sel ? `${th.accent}08` : "transparent", borderRadius: 6, border: `1px solid ${sel ? th.accent + "22" : th.border + "11"}`, cursor: "pointer", textAlign: "left", transition: "all var(--m-base)" }}>
                               <span style={{ color: sel ? th.accent : th.textMuted, fontSize: 12, width: 14, textAlign: "center" }}>{sel ? "\u2713" : "\u25CB"}</span>
-                              <span style={{ fontSize: 11, color: sel ? th.text : th.textDim, fontFamily: "-apple-system, sans-serif", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.name}</span>
+                              <span style={{ fontSize: 11, color: sel ? th.text : th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.name}</span>
                               <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{(t.totalRows || 0).toLocaleString()} rows</span>
                             </button>
                           );
                         })}
                       </div>
                       {(modal.lmSelectedTabIds || []).length === 0 && (
-                        <div style={{ fontSize: 10, color: th.warning, marginTop: 6, fontFamily: "-apple-system, sans-serif" }}>Select at least one additional tab for multi-source correlation</div>
+                        <div style={{ fontSize: 10, color: th.warning, marginTop: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Select at least one additional tab for multi-source correlation</div>
                       )}
                     </div>
                   )}
@@ -1197,14 +1197,14 @@ export default function LateralMovementModal() {
                     const active = modal.lmIntent === intent.id;
                     return (
                       <button key={intent.id} onClick={() => applyLmIntent(intent)} title={intent.desc}
-                        style={{ padding: "4px 10px", fontSize: 10, fontWeight: active ? 600 : 400, fontFamily: "-apple-system, sans-serif", background: active ? `${th.accent}18` : "transparent", color: active ? th.accent : th.textDim, border: `1px solid ${active ? th.accent + "44" : th.border + "22"}`, borderRadius: 6, cursor: "pointer", transition: "all var(--m-base)" }}>
+                        style={{ padding: "4px 10px", fontSize: 10, fontWeight: active ? 600 : 400, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', background: active ? `${th.accent}18` : "transparent", color: active ? th.accent : th.textDim, border: `1px solid ${active ? th.accent + "44" : th.border + "22"}`, borderRadius: 6, cursor: "pointer", transition: "all var(--m-base)" }}>
                         {intent.label}
                       </button>
                     );
                   })}
                 </div>
                 <button onClick={resetLmRules} title="Reset all rules to recommended defaults"
-                  style={{ padding: "3px 8px", fontSize: 9, fontFamily: "-apple-system, sans-serif", background: "transparent", color: th.textMuted, border: `1px solid ${th.border}22`, borderRadius: 4, cursor: "pointer", display: "flex", alignItems: "center", gap: 3, transition: "all var(--m-base)" }}
+                  style={{ padding: "3px 8px", fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', background: "transparent", color: th.textMuted, border: `1px solid ${th.border}22`, borderRadius: 4, cursor: "pointer", display: "flex", alignItems: "center", gap: 3, transition: "all var(--m-base)" }}
                   onMouseEnter={(e) => { e.currentTarget.style.color = th.accent; e.currentTarget.style.borderColor = th.accent + "44"; }}
                   onMouseLeave={(e) => { e.currentTarget.style.color = th.textMuted; e.currentTarget.style.borderColor = th.border + "22"; }}>
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
@@ -1214,7 +1214,7 @@ export default function LateralMovementModal() {
 
               {/* Technique Presets */}
               <div style={{ marginBottom: 12 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, fontFamily: "-apple-system, sans-serif" }}>Detection Techniques</div>
+                <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Detection Techniques</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   {LM_PRESETS.map((preset) => {
                     const state = lmPresetState(preset.rules, lmDisabledSet);
@@ -1229,8 +1229,8 @@ export default function LateralMovementModal() {
                               {preset.icon}
                             </div>
                             <div>
-                              <div style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{preset.name}</div>
-                              <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginTop: 1, maxWidth: 320 }}>{preset.desc}</div>
+                              <div style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{preset.name}</div>
+                              <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 1, maxWidth: 320 }}>{preset.desc}</div>
                             </div>
                           </div>
                           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -1245,7 +1245,7 @@ export default function LateralMovementModal() {
                             {preset.rules.map(i => {
                               const r = LM_RULES[i]; const off = lmDisabledSet.has(`lm-${i}`);
                               return <span key={i} onClick={(e) => { e.stopPropagation(); toggleLmRule(`lm-${i}`); }}
-                                style={{ fontSize: 9, padding: "1px 6px", borderRadius: 3, background: off ? `${th.textMuted}11` : `${LM_SEV_COLORS[r.sev]}15`, color: off ? th.textMuted : LM_SEV_COLORS[r.sev], border: `1px solid ${off ? th.border + "22" : LM_SEV_COLORS[r.sev] + "33"}`, fontFamily: "-apple-system, sans-serif", cursor: "pointer", textDecoration: off ? "line-through" : "none", opacity: off ? 0.5 : 1, transition: "all var(--m-base)" }}>{r.name}</span>;
+                                style={{ fontSize: 9, padding: "1px 6px", borderRadius: 3, background: off ? `${th.textMuted}11` : `${LM_SEV_COLORS[r.sev]}15`, color: off ? th.textMuted : LM_SEV_COLORS[r.sev], border: `1px solid ${off ? th.border + "22" : LM_SEV_COLORS[r.sev] + "33"}`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "pointer", textDecoration: off ? "line-through" : "none", opacity: off ? 0.5 : 1, transition: "all var(--m-base)" }}>{r.name}</span>;
                             })}
                           </div>
                         )}
@@ -1258,17 +1258,17 @@ export default function LateralMovementModal() {
               {/* Exclusion toggles + rule count */}
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
                 <div style={{ display: "flex", gap: 14 }}>
-                  <label style={{ fontSize: 11, color: th.textDim, cursor: "pointer", display: "flex", alignItems: "center", gap: 4, fontFamily: "-apple-system, sans-serif" }}>
+                  <label style={{ fontSize: 11, color: th.textDim, cursor: "pointer", display: "flex", alignItems: "center", gap: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     <input type="checkbox" checked={excludeLocal} onChange={() => { setModal((p) => ({ ...p, excludeLocal: !p.excludeLocal })); setTimeout(() => refreshLmPreview(), 0); }} style={{ accentColor: th.accent }} /> Exclude local logons
                   </label>
-                  <label style={{ fontSize: 11, color: th.textDim, cursor: "pointer", display: "flex", alignItems: "center", gap: 4, fontFamily: "-apple-system, sans-serif" }}>
+                  <label style={{ fontSize: 11, color: th.textDim, cursor: "pointer", display: "flex", alignItems: "center", gap: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     <input type="checkbox" checked={excludeService} onChange={() => { setModal((p) => ({ ...p, excludeService: !p.excludeService })); setTimeout(() => refreshLmPreview(), 0); }} style={{ accentColor: th.accent }} /> Exclude service accounts
                   </label>
                 </div>
-                <span style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>{lmActiveCount}/{LM_RULES.length} rules{lmCustomCount > 0 ? ` + ${lmCustomCount} custom` : ""}</span>
+                <span style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{lmActiveCount}/{LM_RULES.length} rules{lmCustomCount > 0 ? ` + ${lmCustomCount} custom` : ""}</span>
               </div>
               {modal.chainsawSyntheticTarget && (
-                <div style={{ marginBottom: 12, padding: "8px 10px", background: `${th.warning}12`, border: `1px solid ${(th.warning)}30`, borderRadius: 8, color: th.warning, fontSize: 10, fontFamily: "-apple-system, sans-serif", lineHeight: 1.5 }}>
+                <div style={{ marginBottom: 12, padding: "8px 10px", background: `${th.warning}12`, border: `1px solid ${(th.warning)}30`, borderRadius: 8, color: th.warning, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.5 }}>
                   Chainsaw logon export has no destination host column. Tracker will treat these events as inbound activity to <span style={{ fontFamily: "SF Mono, monospace" }}>{modal.chainsawSyntheticTarget}</span>.
                 </div>
               )}
@@ -1288,13 +1288,13 @@ export default function LateralMovementModal() {
                 return (
                 <div style={{ padding: "10px 14px", background: `${th.panelBg}44`, border: `1px solid ${th.border}22`, borderRadius: 10, marginBottom: 12 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                    <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" }}>Event Availability</div>
+                    <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Event Availability</div>
                     {prev && <span style={{ fontSize: 9, color: th.textDim, fontFamily: "SF Mono, monospace" }}>{(prev.trackedEvents || 0).toLocaleString()} tracked events</span>}
                   </div>
                   {modal.lmPreviewLoading ? (
-                    <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", padding: "6px 0" }}>Scanning dataset...</div>
+                    <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', padding: "6px 0" }}>Scanning dataset...</div>
                   ) : !prev ? (
-                    <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", padding: "6px 0" }}>Preview unavailable</div>
+                    <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', padding: "6px 0" }}>Preview unavailable</div>
                   ) : (
                     <>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: hasAnyEvents ? 8 : 0 }}>
@@ -1305,7 +1305,7 @@ export default function LateralMovementModal() {
                             <div key={g.label} title={`${g.detector}\nEIDs: ${g.eids.join(", ")}\n${present ? total.toLocaleString() + " events" : "Not found"}`}
                               style={{ display: "flex", alignItems: "center", gap: 4, padding: "3px 8px", borderRadius: 6, background: present ? th.sev.clean + "10" : `${th.textMuted}08`, border: `1px solid ${present ? th.sev.clean + "22" : th.border + "15"}`, transition: "all var(--m-base)" }}>
                               <span style={{ width: 5, height: 5, borderRadius: 3, background: present ? th.sev.clean : g.required ? th.sev.critical : th.textMuted + "44" }} />
-                              <span style={{ fontSize: 9, color: present ? th.text : th.textMuted, fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>{g.label}</span>
+                              <span style={{ fontSize: 9, color: present ? th.text : th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>{g.label}</span>
                               {present && <span style={{ fontSize: 8, color: th.textDim, fontFamily: "SF Mono, monospace" }}>{total >= 1000 ? (total / 1000).toFixed(1) + "k" : total}</span>}
                             </div>
                           );
@@ -1319,7 +1319,7 @@ export default function LateralMovementModal() {
                               <span style={{ fontSize: 10, flexShrink: 0, marginTop: 1, color: w.level === "error" ? th.sev.critical : w.level === "warn" ? th.sev.med : th.textMuted }}>
                                 {w.level === "error" ? "\u2717" : w.level === "warn" ? "\u26A0" : "\u25CB"}
                               </span>
-                              <span style={{ fontSize: 10, color: w.level === "error" ? th.sev.critical : w.level === "warn" ? th.sev.med : th.textMuted, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4 }}>{w.text}</span>
+                              <span style={{ fontSize: 10, color: w.level === "error" ? th.sev.critical : w.level === "warn" ? th.sev.med : th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4 }}>{w.text}</span>
                             </div>
                           ))}
                         </div>
@@ -1330,7 +1330,7 @@ export default function LateralMovementModal() {
                           {sanityWarns.map((w, i) => (
                             <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 6, padding: "2px 0" }}>
                               <span style={{ fontSize: 10, flexShrink: 0, marginTop: 1, color: th.sev.med }}>{"\u26A0"}</span>
-                              <span style={{ fontSize: 10, color: th.sev.med, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4 }}>{w}</span>
+                              <span style={{ fontSize: 10, color: th.sev.med, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4 }}>{w}</span>
                             </div>
                           ))}
                         </div>
@@ -1345,7 +1345,7 @@ export default function LateralMovementModal() {
               <div>
                 <button onClick={() => setModal((p) => ({ ...p, showLmRules: !p.showLmRules }))}
                   style={{ width: "100%", padding: "8px 14px", background: "transparent", border: `1px solid ${th.border}22`, borderRadius: modal.showLmRules ? "10px 10px 0 0" : 10, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", transition: "all var(--m-base)" }}>
-                  <span style={{ fontSize: 11, fontWeight: 600, color: th.textDim, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 6 }}>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={th.textMuted} strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     Advanced
                   </span>
@@ -1354,7 +1354,7 @@ export default function LateralMovementModal() {
 
                 {modal.showLmRules && (
                   <div style={{ padding: "10px 14px", borderLeft: `1px solid ${th.border}22`, borderRight: `1px solid ${th.border}22`, borderBottom: `1px solid ${th.border}22`, borderRadius: "0 0 10px 10px", background: `${th.panelBg}33` }}>
-                    <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       Individual Rules ({lmActiveCount}/{LM_RULES.length})
                     </div>
                     {[...LM_RULES.map((r, i) => ({ ...r, _i: i }))].sort((a, b) => {
@@ -1371,13 +1371,13 @@ export default function LateralMovementModal() {
                         <div key={key} style={{ padding: "3px 0", opacity: off ? 0.4 : 1, transition: "opacity var(--m-base)" }}>
                           <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
                             <input type="checkbox" checked={!off} onChange={() => toggleLmRule(key)} style={{ accentColor: th.accent, margin: 0, flexShrink: 0 }} />
-                            <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: LM_SEV_COLORS[r.sev] + "22", color: LM_SEV_COLORS[r.sev], fontWeight: 600, fontFamily: "-apple-system, sans-serif", minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{r.sev}</span>
-                            <span style={{ fontSize: 10, color: th.text, fontFamily: "-apple-system, sans-serif", flex: 1 }}>{r.name}</span>
+                            <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: LM_SEV_COLORS[r.sev] + "22", color: LM_SEV_COLORS[r.sev], fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{r.sev}</span>
+                            <span style={{ fontSize: 10, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1 }}>{r.name}</span>
                             <span style={{ fontSize: 9, color: th.textDim, fontFamily: "SF Mono, monospace" }}>EID {r.eids.join(",")}</span>
                             {ruleEvCount > 0 && <span style={{ fontSize: 8, padding: "0 4px", borderRadius: 3, background: th.sev.clean + "15", color: th.sev.clean, fontFamily: "SF Mono, monospace", fontWeight: 600 }}>{ruleEvCount >= 1000 ? (ruleEvCount / 1000).toFixed(1) + "k" : ruleEvCount}</span>}
                             {ruleEvCount === 0 && modal.lmPreview && <span style={{ fontSize: 8, padding: "0 4px", borderRadius: 3, background: `${th.textMuted}11`, color: th.textMuted, fontFamily: "SF Mono, monospace" }}>0</span>}
                           </label>
-                          {blurb && <div style={{ marginLeft: 22, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", fontStyle: "italic", lineHeight: 1.3, marginTop: 1 }}>{blurb}</div>}
+                          {blurb && <div style={{ marginLeft: 22, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontStyle: "italic", lineHeight: 1.3, marginTop: 1 }}>{blurb}</div>}
                         </div>
                       );
                     })}
@@ -1385,11 +1385,11 @@ export default function LateralMovementModal() {
                     {/* Custom rules */}
                     {(modal.lmCustomRules || []).length > 0 && (
                       <div style={{ marginTop: 8 }}>
-                        <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4, fontFamily: "-apple-system, sans-serif" }}>Custom Rules</div>
+                        <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Custom Rules</div>
                         {(modal.lmCustomRules || []).map((cr, i) => (
                           <div key={`custom-${i}`} style={{ display: "flex", alignItems: "center", gap: 6, padding: "2px 0" }}>
-                            <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: LM_SEV_COLORS[cr.severity || "medium"] + "22", color: LM_SEV_COLORS[cr.severity || "medium"], fontWeight: 600, fontFamily: "-apple-system, sans-serif", minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{cr.severity || "med"}</span>
-                            <span style={{ fontSize: 10, color: th.text, fontFamily: "-apple-system, sans-serif", flex: 1 }}>{cr.category || "Custom"} {"\u2014"} {cr.name || "Custom Rule"}</span>
+                            <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: LM_SEV_COLORS[cr.severity || "medium"] + "22", color: LM_SEV_COLORS[cr.severity || "medium"], fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{cr.severity || "med"}</span>
+                            <span style={{ fontSize: 10, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1 }}>{cr.category || "Custom"} {"\u2014"} {cr.name || "Custom Rule"}</span>
                             <span style={{ fontSize: 9, color: th.textDim, fontFamily: "SF Mono, monospace" }}>EID {cr.eventIds || ""}</span>
                             <button onClick={() => deleteLmCustomRule(i)} style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 13, padding: "0 4px", lineHeight: 1 }} onMouseEnter={(e) => e.currentTarget.style.color = th.danger} onMouseLeave={(e) => e.currentTarget.style.color = th.textMuted}>{"\u00D7"}</button>
                           </div>
@@ -1448,12 +1448,12 @@ export default function LateralMovementModal() {
                     <line x1="7.5" y1="13" x2="16.5" y2="18" stroke={th.accent} strokeDasharray="3 3" />
                   </svg>
                 </div>
-                <div style={{ color: th.text, fontSize: 13, fontWeight: 500, marginBottom: 6, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.2px" }}>{plabels[pi]}</div>
-                <div style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif", marginBottom: 24 }}>This may take a moment for large datasets</div>
+                <div style={{ color: th.text, fontSize: 13, fontWeight: 500, marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.2px" }}>{plabels[pi]}</div>
+                <div style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 24 }}>This may take a moment for large datasets</div>
                 <div style={{ position: "relative", height: 4, background: th.border + "22", borderRadius: 2, overflow: "hidden", maxWidth: 360, margin: "0 auto 12px" }}>
                   <div style={{ position: "absolute", left: 0, top: 0, height: "100%", width: `${prog}%`, background: `linear-gradient(90deg, ${th.accent}, ${th.danger})`, borderRadius: 2, transition: "width var(--m-slow) ease-out", boxShadow: `0 0 12px ${th.accent}44` }} />
                 </div>
-                <div style={{ color: th.textDim, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>{Math.round(prog)}%</div>
+                <div style={{ color: th.textDim, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{Math.round(prog)}%</div>
               </div>
             );
           })()}
@@ -1463,7 +1463,7 @@ export default function LateralMovementModal() {
             <div>
               {/* Multi-source banner */}
               {data.multiSource && data.tabSummaries && (
-                <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 12px", background: `${th.accent}10`, border: `1px solid ${th.accent}22`, borderRadius: 8, marginBottom: 10, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 12px", background: `${th.accent}10`, border: `1px solid ${th.accent}22`, borderRadius: 8, marginBottom: 10, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="2" strokeLinecap="round">
                     <circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/>
                     <line x1="9" y1="6" x2="15" y2="6"/><line x1="6" y1="9" x2="6" y2="15"/><line x1="18" y1="9" x2="18" y2="15"/><line x1="9" y1="18" x2="15" y2="18"/>
@@ -1523,13 +1523,13 @@ export default function LateralMovementModal() {
                     onMouseLeave={isClickable ? (e) => { e.currentTarget.style.borderColor = accentColor + "25"; e.currentTarget.style.background = `linear-gradient(160deg, ${accentColor}10, ${accentColor}04)`; } : undefined}>
                     <div style={{ position: "absolute", top: -8, right: -8, width: 40, height: 40, borderRadius: 14, background: `radial-gradient(circle, ${accentColor}18, transparent)` }} />
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={accentColor} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.6, marginBottom: 2 }}><path d={c.icon}/></svg>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: accentColor, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.5px", lineHeight: 1 }}>{c.val}</div>
-                    <div style={{ fontSize: 9, color: th.textMuted, marginTop: 3, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 500 }}>{c.label}{isClickable && " \u25b8"}</div>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: accentColor, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.5px", lineHeight: 1 }}>{c.val}</div>
+                    <div style={{ fontSize: 9, color: th.textMuted, marginTop: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 500 }}>{c.label}{isClickable && " \u25b8"}</div>
                     {/* Optional sub-chip — currently used by the Users card to surface
                         suspiciousAccounts. Renders inline below the label as a small
                         accent pill so the card stays compact. */}
                     {c.subVal != null && c.subVal > 0 && (
-                      <div style={{ marginTop: 4, display: "inline-block", fontSize: 8, padding: "1px 6px", borderRadius: 3, background: `${accentColor}22`, color: accentColor, fontFamily: "-apple-system, sans-serif", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                      <div style={{ marginTop: 4, display: "inline-block", fontSize: 8, padding: "1px 6px", borderRadius: 3, background: `${accentColor}22`, color: accentColor, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
                         {c.subVal} {c.subLabel || "flagged"}
                       </div>
                     )}
@@ -1538,17 +1538,17 @@ export default function LateralMovementModal() {
                 })}
               </div>
 
-              {modal.truncatedGraph && <div style={{ padding: "6px 10px", background: th.warning + "15", border: `1px solid ${th.warning}33`, borderRadius: 6, color: th.warning, fontSize: 10, marginBottom: 10, fontFamily: "-apple-system, sans-serif" }}>Graph showing top 500 hosts by activity. {data.nodes.length} total hosts detected.</div>}
+              {modal.truncatedGraph && <div style={{ padding: "6px 10px", background: th.warning + "15", border: `1px solid ${th.warning}33`, borderRadius: 6, color: th.warning, fontSize: 10, marginBottom: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Graph showing top 500 hosts by activity. {data.nodes.length} total hosts detected.</div>}
 
               {(() => {
                 const criticalWarnings = (data.warnings || []).filter(w => !w.includes("skipped"));
                 const skippedTabs = (data.warnings || []).filter(w => w.includes("skipped"));
                 if (criticalWarnings.length === 0 && skippedTabs.length === 0) return null;
                 return (<>
-                  {criticalWarnings.length > 0 && <div style={{ padding: "6px 10px", background: th.warning + "12", border: `1px solid ${th.warning}30`, borderRadius: 6, color: th.warning, fontSize: 10, marginBottom: 10, fontFamily: "-apple-system, sans-serif", lineHeight: 1.5 }}>
+                  {criticalWarnings.length > 0 && <div style={{ padding: "6px 10px", background: th.warning + "12", border: `1px solid ${th.warning}30`, borderRadius: 6, color: th.warning, fontSize: 10, marginBottom: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.5 }}>
                     <span style={{ fontWeight: 600 }}>Partial analysis:</span> {criticalWarnings.map((w, i) => <span key={i}>{i > 0 && " | "}{w}</span>)}
                   </div>}
-                  {skippedTabs.length > 0 && <div style={{ padding: "4px 10px", background: th.textMuted + "08", border: `1px solid ${th.border}22`, borderRadius: 6, color: th.textMuted, fontSize: 9, marginBottom: 10, fontFamily: "-apple-system, sans-serif", cursor: "pointer" }}
+                  {skippedTabs.length > 0 && <div style={{ padding: "4px 10px", background: th.textMuted + "08", border: `1px solid ${th.border}22`, borderRadius: 6, color: th.textMuted, fontSize: 9, marginBottom: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "pointer" }}
                     onClick={(e) => { const el = e.currentTarget.querySelector("[data-skip-detail]"); if (el) el.style.display = el.style.display === "none" ? "block" : "none"; }}>
                     <span>{skippedTabs.length} tab{skippedTabs.length > 1 ? "s" : ""} skipped (no logon data) — click to expand</span>
                     <div data-skip-detail="" style={{ display: "none", marginTop: 4, lineHeight: 1.5 }}>{skippedTabs.map((w, i) => <div key={i}>{w}</div>)}</div>
@@ -1569,7 +1569,7 @@ export default function LateralMovementModal() {
                 const infoCount = wList.filter(w => w.level === "info").length;
                 const expanded = !!modal._coverageExpanded;
                 return (
-                  <div style={{ marginBottom: 10, border: `1px solid ${lvlColor}25`, borderRadius: 6, background: `${lvlColor}06`, fontFamily: "-apple-system, sans-serif" }}>
+                  <div style={{ marginBottom: 10, border: `1px solid ${lvlColor}25`, borderRadius: 6, background: `${lvlColor}06`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     <div onClick={() => setModal((p) => ({ ...p, _coverageExpanded: !p._coverageExpanded }))}
                       style={{ padding: "6px 10px", display: "flex", alignItems: "center", gap: 8, cursor: "pointer", userSelect: "none" }}>
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={lvlColor} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: expanded ? "rotate(90deg)" : "rotate(0deg)", transition: "transform var(--m-base)" }}><polyline points="9 18 15 12 9 6"/></svg>
@@ -1643,7 +1643,7 @@ export default function LateralMovementModal() {
                   ...((data.findings || []).length > 0 ? [{ id: "findings", label: `Findings (${data.findings.length})${(data.incidents || []).length > 0 ? ` / ${data.incidents.length} incidents` : ""}`, icon: "M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01" }] : []),
                 ].map((tab) => (
                   <button key={tab.id} onClick={() => setModal((p) => ({ ...p, viewTab: tab.id, selectedNode: null, selectedEdge: null }))}
-                    style={{ padding: "5px 12px", background: viewTab === tab.id ? `linear-gradient(180deg, ${th.accent}ee, ${th.accent})` : "transparent", color: viewTab === tab.id ? "#fff" : th.textDim, border: "none", borderRadius: 6, fontSize: 11, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: viewTab === tab.id ? 600 : 400, transition: "all var(--m-base)", display: "flex", alignItems: "center", gap: 5, boxShadow: viewTab === tab.id ? `0 1px 4px ${th.accent}44` : "none" }}
+                    style={{ padding: "5px 12px", background: viewTab === tab.id ? `linear-gradient(180deg, ${th.accent}ee, ${th.accent})` : "transparent", color: viewTab === tab.id ? "#fff" : th.textDim, border: "none", borderRadius: 6, fontSize: 11, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: viewTab === tab.id ? 600 : 400, transition: "all var(--m-base)", display: "flex", alignItems: "center", gap: 5, boxShadow: viewTab === tab.id ? `0 1px 4px ${th.accent}44` : "none" }}
                     onMouseEnter={(ev) => { if (viewTab !== tab.id) ev.currentTarget.style.background = th.textMuted + "11"; }}
                     onMouseLeave={(ev) => { if (viewTab !== tab.id) ev.currentTarget.style.background = "transparent"; }}>
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={tab.icon}/></svg>
@@ -1700,8 +1700,8 @@ export default function LateralMovementModal() {
                         { val: [...new Set(eSessions.map(s => s.technique))].length, label: "techniques", color: th.textDim },
                       ].map((c, i) => (
                         <div key={i} style={{ flex: 1, textAlign: "center", padding: "10px 8px", background: `${c.color}08`, border: `1px solid ${c.color}22`, borderRadius: 8 }}>
-                          <div style={{ fontSize: 18, fontWeight: 700, color: c.color, fontFamily: "-apple-system, sans-serif" }}>{c.val}</div>
-                          <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" }}>{c.label}</div>
+                          <div style={{ fontSize: 18, fontWeight: 700, color: c.color, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.val}</div>
+                          <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.label}</div>
                         </div>
                       ))}
                     </div>
@@ -1724,15 +1724,15 @@ export default function LateralMovementModal() {
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                           <div style={{ display: "inline-flex", background: th.panelBg, borderRadius: 6, padding: 2, border: `1px solid ${th.border}44`, gap: 1 }}>
                             {[{ id: "table", label: "Table" }, { id: "timeline", label: "Timeline" }].map((m) => (
-                              <button key={m.id} onClick={() => setModal((p) => ({ ...p, esViewMode: m.id }))} style={{ padding: "2px 10px", background: esViewMode === m.id ? th.accent : "transparent", color: esViewMode === m.id ? "#fff" : th.textDim, border: "none", borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: esViewMode === m.id ? 600 : 400, transition: "all var(--m-base)" }}>{m.label}</button>
+                              <button key={m.id} onClick={() => setModal((p) => ({ ...p, esViewMode: m.id }))} style={{ padding: "2px 10px", background: esViewMode === m.id ? th.accent : "transparent", color: esViewMode === m.id ? "#fff" : th.textDim, border: "none", borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: esViewMode === m.id ? 600 : 400, transition: "all var(--m-base)" }}>{m.label}</button>
                             ))}
                           </div>
                           <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                            <button onClick={copyEs} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}
+                            <button onClick={copyEs} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}
                               onMouseEnter={(ev) => { ev.currentTarget.style.background = th.accent + "22"; }} onMouseLeave={(ev) => { ev.currentTarget.style.background = th.btnBg; }}>
                               Copy All ({sorted.length})
                             </button>
-                            <button onClick={exportEsCsv} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 4 }}
+                            <button onClick={exportEsCsv} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 4 }}
                               onMouseEnter={(ev) => { ev.currentTarget.style.background = th.accent + "22"; }} onMouseLeave={(ev) => { ev.currentTarget.style.background = th.btnBg; }}>
                               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                               Export CSV
@@ -1764,7 +1764,7 @@ export default function LateralMovementModal() {
                       return (
                         <div style={{ border: `1px solid ${th.border}44`, borderRadius: 6, overflow: "hidden", background: th.panelBg }}>
                           {/* Time axis header */}
-                          <div style={{ display: "flex", padding: "4px 10px 4px " + PAD_L + "px", borderBottom: `1px solid ${th.border}33`, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", justifyContent: "space-between" }}>
+                          <div style={{ display: "flex", padding: "4px 10px 4px " + PAD_L + "px", borderBottom: `1px solid ${th.border}33`, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', justifyContent: "space-between" }}>
                             <span>{fmtLabel(tMin)}</span>
                             <span>{fmtLabel(tMin + span * 0.25)}</span>
                             <span>{fmtLabel(tMin + span * 0.5)}</span>
@@ -1781,7 +1781,7 @@ export default function LateralMovementModal() {
                               const barColor = techColors[s.technique] || th.accent;
                               return (
                                 <div key={s.id} onClick={() => setModal((p) => ({ ...p, esExpanded: p.esExpanded === s.id ? null : s.id, esViewMode: "table" }))}
-                                  style={{ display: "flex", alignItems: "center", height: ROW_H, borderBottom: `1px solid ${th.border}15`, cursor: "pointer", fontSize: 10, fontFamily: "-apple-system, sans-serif" }}
+                                  style={{ display: "flex", alignItems: "center", height: ROW_H, borderBottom: `1px solid ${th.border}15`, cursor: "pointer", fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}
                                   onMouseEnter={(e) => { e.currentTarget.style.background = th.btnBg + "88"; }}
                                   onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}>
                                   {/* Label */}
@@ -1802,7 +1802,7 @@ export default function LateralMovementModal() {
                             })}
                           </div>
                           {/* Legend */}
-                          <div style={{ padding: "6px 10px", borderTop: `1px solid ${th.border}22`, display: "flex", gap: 8, flexWrap: "wrap", fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                          <div style={{ padding: "6px 10px", borderTop: `1px solid ${th.border}22`, display: "flex", gap: 8, flexWrap: "wrap", fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                             {Object.entries(techColors).map(([tech, color]) => (
                               <span key={tech} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
                                 <span style={{ width: 8, height: 8, borderRadius: 2, background: color, flexShrink: 0 }} />
@@ -1819,7 +1819,7 @@ export default function LateralMovementModal() {
                     {(modal.esViewMode || "table") === "table" && (
                     <div style={{ border: `1px solid ${th.border}44`, borderRadius: 6, overflow: "hidden", background: th.panelBg }}>
                       {/* Header */}
-                      <div style={{ display: "flex", background: `${th.headerBg}88`, borderBottom: `1px solid ${th.border}44`, fontSize: 10, fontWeight: 600, color: th.accent, fontFamily: "-apple-system, sans-serif" }}>
+                      <div style={{ display: "flex", background: `${th.headerBg}88`, borderBottom: `1px solid ${th.border}44`, fontSize: 10, fontWeight: 600, color: th.accent, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         {esHeaders.map((h) => (
                           <div key={h} onClick={() => toggleSort(h)}
                             style={{ width: esColW[h] || 80, padding: "8px 10px", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, userSelect: "none", flexShrink: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -1838,7 +1838,7 @@ export default function LateralMovementModal() {
                           return (
                             <Fragment key={s.id}>
                               <div onClick={() => setModal((p) => ({ ...p, esExpanded: expanded ? null : s.id }))}
-                                style={{ display: "flex", borderBottom: `1px solid ${th.border}22`, fontSize: 11, color: th.text, fontFamily: "-apple-system, sans-serif", alignItems: "center", minHeight: 34, cursor: "pointer", background: expanded ? `${_sevColor(s.severity)}08` : idx % 2 === 0 ? "transparent" : `${th.border}08` }}>
+                                style={{ display: "flex", borderBottom: `1px solid ${th.border}22`, fontSize: 11, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', alignItems: "center", minHeight: 34, cursor: "pointer", background: expanded ? `${_sevColor(s.severity)}08` : idx % 2 === 0 ? "transparent" : `${th.border}08` }}>
                                 {/* Score */}
                                 <div style={{ width: esColW.Score, padding: "4px 10px", flexShrink: 0 }}>
                                   <span style={{ fontFamily: "monospace", fontSize: 11, color: sc >= 30 ? th.sev.critical : sc >= 15 ? th.sev.high : th.textMuted, fontWeight: 700 }}>{sc}</span>
@@ -1872,12 +1872,12 @@ export default function LateralMovementModal() {
                                 {/* Actions */}
                                 <div style={{ display: "flex", gap: 3, padding: "4px 8px", flexShrink: 0, alignItems: "center" }}>
                                   <button onClick={(ev) => { ev.stopPropagation(); _filterEvents({ category: s.categories?.[0], filterEids: s.filterEids, filterHosts: s.filterHosts, timeRange: { from: s.startTime, to: s.endTime } }, ev); }}
-                                    style={{ padding: "2px 6px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 600, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 3 }}>
+                                    style={{ padding: "2px 6px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 3 }}>
                                     <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="2.5" strokeLinecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                                     Timeline
                                   </button>
                                   <button onClick={(ev) => { ev.stopPropagation(); _viewInGraph({ source: s.source, target: s.target }, ev); }}
-                                    style={{ padding: "2px 6px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500, whiteSpace: "nowrap" }}>
+                                    style={{ padding: "2px 6px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500, whiteSpace: "nowrap" }}>
                                     Graph
                                   </button>
                                   <EvidenceActions item={s} compact />
@@ -1890,13 +1890,13 @@ export default function LateralMovementModal() {
                                   {(s.evidencePills || []).length > 0 && (
                                     <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 10 }}>
                                       {s.evidencePills.map((p, pi) => (
-                                        <span key={pi} style={{ padding: "2px 7px", borderRadius: 3, fontSize: 8, fontWeight: 600, background: (_pillColor[p.type] || th.sev.low) + "18", color: _pillColor[p.type] || th.sev.low, fontFamily: "-apple-system, sans-serif" }}>{p.text}</span>
+                                        <span key={pi} style={{ padding: "2px 7px", borderRadius: 3, fontSize: 8, fontWeight: 600, background: (_pillColor[p.type] || th.sev.low) + "18", color: _pillColor[p.type] || th.sev.low, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{p.text}</span>
                                       ))}
                                     </div>
                                   )}
                                   {/* Session details */}
                                   <div style={{ display: "flex", gap: 24 }}>
-                                    <div style={{ fontSize: 10, fontFamily: "-apple-system, sans-serif", color: th.textDim, lineHeight: 1.8 }}>
+                                    <div style={{ fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.textDim, lineHeight: 1.8 }}>
                                       <div><span style={{ color: th.textMuted, width: 80, display: "inline-block" }}>Technique</span> <span style={{ color: th.accent, fontWeight: 600 }}>{s.technique}</span></div>
                                       <div><span style={{ color: th.textMuted, width: 80, display: "inline-block" }}>Categories</span> {(s.categories || []).join(", ")}</div>
                                       <div><span style={{ color: th.textMuted, width: 80, display: "inline-block" }}>Source</span> {s.source || "(unknown)"}</div>
@@ -1908,14 +1908,14 @@ export default function LateralMovementModal() {
                                     </div>
                                     {/* Related findings */}
                                     <div style={{ flex: 1, minWidth: 0 }}>
-                                      <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Related Findings ({s.findingCount})</div>
+                                      <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Related Findings ({s.findingCount})</div>
                                       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
                                         {(s.findingIds || []).map(fid => {
                                           const f = (data.findings || []).find(ff => ff.id === fid);
                                           if (!f) return null;
                                           return (
                                             <div key={fid} onClick={(ev) => { ev.stopPropagation(); setModal((p) => ({ ...p, viewTab: "findings", findingsView: "alerts", expandedFinding: fid })); }}
-                                              style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 8px", borderRadius: 4, cursor: "pointer", background: `${_sevColor(f.severity)}08`, border: `1px solid ${_sevColor(f.severity)}22`, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                                              style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 8px", borderRadius: 4, cursor: "pointer", background: `${_sevColor(f.severity)}08`, border: `1px solid ${_sevColor(f.severity)}22`, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                                               <span style={{ padding: "1px 5px", background: `${_sevColor(f.severity)}22`, color: _sevColor(f.severity), borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", flexShrink: 0 }}>{f.severity}</span>
                                               <span style={{ fontFamily: "monospace", fontSize: 9, color: th.accent, flexShrink: 0 }}>{f.triageScore}</span>
                                               <span style={{ color: th.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>{f.category}: {f.title}</span>
@@ -1998,7 +1998,7 @@ export default function LateralMovementModal() {
 
                 // _filterEvents and _viewInGraph hoisted to component scope above
 
-                const _btnS = { padding: "2px 8px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 };
+                const _btnS = { padding: "2px 8px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 };
                 const _btnActive = (active) => active ? { ..._btnS, background: th.accent, color: "#fff" } : _btnS;
 
                 const _renderCard = (f) => {
@@ -2012,21 +2012,21 @@ export default function LateralMovementModal() {
                       onMouseEnter={(e) => { if (!isExpanded) e.currentTarget.style.borderColor = LM_SEV_COLORS[f.severity] + "44"; }}
                       onMouseLeave={(e) => { if (!isExpanded) e.currentTarget.style.borderColor = LM_SEV_COLORS[f.severity] + "22"; }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", minHeight: 28 }}>
-                        <span style={{ padding: "1px 6px", background: LM_SEV_COLORS[f.severity] + "22", color: LM_SEV_COLORS[f.severity], borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: "-apple-system, sans-serif", letterSpacing: "0.03em", flexShrink: 0 }}>{f.severity}</span>
+                        <span style={{ padding: "1px 6px", background: LM_SEV_COLORS[f.severity] + "22", color: LM_SEV_COLORS[f.severity], borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "0.03em", flexShrink: 0 }}>{f.severity}</span>
                         <span style={{ fontFamily: "monospace", fontSize: 9, color: th.accent, background: `${th.accent}15`, padding: "1px 4px", borderRadius: 3, fontWeight: 600, flexShrink: 0, minWidth: 20, textAlign: "center" }}>{f.triageScore || 0}</span>
                         <MitreBadge id={f.mitre} />
-                        {triage.falsePositive && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.sev.med}22`, color: th.sev.med, fontWeight: 700, fontFamily: "-apple-system, sans-serif", flexShrink: 0, textTransform: "uppercase" }}>FP</span>}
-                        {!triage.falsePositive && triage.reviewed && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.sev.clean}22`, color: th.sev.clean, fontWeight: 700, fontFamily: "-apple-system, sans-serif", flexShrink: 0, textTransform: "uppercase" }}>reviewed</span>}
-                        <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.title}</span>
-                        {rec && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, fontWeight: 600, fontFamily: "-apple-system, sans-serif", flexShrink: 0, background: rec.active ? th.sev.clean + "22" : `${th.textMuted}15`, color: rec.active ? th.sev.clean : th.textMuted }}>{rec.active ? "ACTIVE " : ""}{rec.label}</span>}
+                        {triage.falsePositive && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.sev.med}22`, color: th.sev.med, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0, textTransform: "uppercase" }}>FP</span>}
+                        {!triage.falsePositive && triage.reviewed && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.sev.clean}22`, color: th.sev.clean, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0, textTransform: "uppercase" }}>reviewed</span>}
+                        <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.title}</span>
+                        {rec && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0, background: rec.active ? th.sev.clean + "22" : `${th.textMuted}15`, color: rec.active ? th.sev.clean : th.textMuted }}>{rec.active ? "ACTIVE " : ""}{rec.label}</span>}
                         {pills.slice(0, 3).map((p, i) => (
-                          <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: (_pillColors[p.type] || th.sev.low) + "18", color: _pillColors[p.type] || th.sev.low, fontWeight: 500, fontFamily: "-apple-system, sans-serif", flexShrink: 0, whiteSpace: "nowrap" }}>{p.text}</span>
+                          <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: (_pillColors[p.type] || th.sev.low) + "18", color: _pillColors[p.type] || th.sev.low, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0, whiteSpace: "nowrap" }}>{p.text}</span>
                         ))}
-                        {(f.relatedFindingIds || []).length > 0 && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.accent}15`, color: th.accent, fontWeight: 500, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>+{f.relatedFindingIds.length} related</span>}
+                        {(f.relatedFindingIds || []).length > 0 && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.accent}15`, color: th.accent, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>+{f.relatedFindingIds.length} related</span>}
                       </div>
                       {isExpanded && (
                         <div style={{ padding: "8px 10px 10px", borderTop: `1px solid ${LM_SEV_COLORS[f.severity]}22` }} onClick={(e) => e.stopPropagation()}>
-                          <div style={{ fontSize: 11, color: th.textDim, fontFamily: "-apple-system, sans-serif", marginBottom: 8, lineHeight: 1.5 }}>{f.description}</div>
+                          <div style={{ fontSize: 11, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 8, lineHeight: 1.5 }}>{f.description}</div>
                           <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "monospace", marginBottom: 6 }}>
                             {f.source}{f.target && f.target !== f.source ? ` \u2192 ${f.target}` : ""}
                             {f.timeRange?.from && <span style={{ marginLeft: 12 }}>{(f.timeRange.from || "").slice(0, 19)}{f.timeRange.to && f.timeRange.to !== f.timeRange.from ? ` \u2014 ${f.timeRange.to.slice(0, 19)}` : ""}</span>}
@@ -2035,19 +2035,19 @@ export default function LateralMovementModal() {
                           {pills.length > 0 && (
                             <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 8 }}>
                               {pills.map((p, i) => (
-                                <span key={i} style={{ fontSize: 9, padding: "2px 7px", borderRadius: 4, background: (_pillColors[p.type] || th.sev.low) + "18", color: _pillColors[p.type] || th.sev.low, fontWeight: 500, fontFamily: "-apple-system, sans-serif" }}>{p.text}</span>
+                                <span key={i} style={{ fontSize: 9, padding: "2px 7px", borderRadius: 4, background: (_pillColors[p.type] || th.sev.low) + "18", color: _pillColors[p.type] || th.sev.low, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{p.text}</span>
                               ))}
                             </div>
                           )}
                           {(f.relatedFindingIds || []).length > 0 && (
                             <div style={{ marginBottom: 8 }}>
-                              <div style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, marginBottom: 4, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", letterSpacing: "0.04em" }}>Related Findings</div>
+                              <div style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, marginBottom: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", letterSpacing: "0.04em" }}>Related Findings</div>
                               <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
                                 {f.relatedFindingIds.slice(0, 4).map(rid => {
                                   const rf = findings.find(x => x.id === rid);
                                   if (!rf) return null;
                                   return (
-                                    <span key={rid} style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 7px", background: `${LM_SEV_COLORS[rf.severity]}10`, border: `1px solid ${LM_SEV_COLORS[rf.severity]}22`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}
+                                    <span key={rid} style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 7px", background: `${LM_SEV_COLORS[rf.severity]}10`, border: `1px solid ${LM_SEV_COLORS[rf.severity]}22`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}
                                       onClick={(e) => { e.stopPropagation(); setModal((p) => ({ ...p, expandedFinding: rid, findingsView: "alerts" })); }}>
                                       <span style={{ color: LM_SEV_COLORS[rf.severity], fontWeight: 600, textTransform: "uppercase", fontSize: 8 }}>{rf.severity}</span>
                                       <span style={{ color: th.text, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{rf.title}</span>
@@ -2090,24 +2090,24 @@ export default function LateralMovementModal() {
                       {allIncidents.length > 0 && <button onClick={() => setModal((p) => ({ ...p, findingsView: "incidents" }))} style={_btnActive(findingsView === "incidents")}>Incidents ({allIncidents.length})</button>}
                       {(data.campaigns || []).length > 0 && <button onClick={() => setModal((p) => ({ ...p, findingsView: "campaigns" }))} style={_btnActive(findingsView === "campaigns")}>Campaigns ({data.campaigns.length})</button>}
                       <span style={{ width: 1, height: 16, background: th.border, margin: "0 4px" }} />
-                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Sort:</span>
-                      <select value={sortBy} onChange={(e) => setModal((p) => ({ ...p, findingsSortBy: e.target.value }))} style={{ fontSize: 9, padding: "2px 4px", background: th.bg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 3, fontFamily: "-apple-system, sans-serif" }}>
+                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Sort:</span>
+                      <select value={sortBy} onChange={(e) => setModal((p) => ({ ...p, findingsSortBy: e.target.value }))} style={{ fontSize: 9, padding: "2px 4px", background: th.bg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         <option value="triage">Priority</option><option value="severity">Severity</option><option value="recency">Recency</option><option value="events">Events</option>
                       </select>
                       {findingsView === "alerts" && <>
-                        <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Group:</span>
-                        <select value={groupBy} onChange={(e) => setModal((p) => ({ ...p, findingsGroupBy: e.target.value }))} style={{ fontSize: 9, padding: "2px 4px", background: th.bg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 3, fontFamily: "-apple-system, sans-serif" }}>
+                        <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Group:</span>
+                        <select value={groupBy} onChange={(e) => setModal((p) => ({ ...p, findingsGroupBy: e.target.value }))} style={{ fontSize: 9, padding: "2px 4px", background: th.bg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           <option value="default">None</option><option value="target">Target</option><option value="source">Source</option><option value="user">User</option><option value="technique">Technique</option>
                         </select>
                       </>}
                       <span style={{ width: 1, height: 16, background: th.border, margin: "0 4px" }} />
                       {Object.entries(sevCounts).filter(([, v]) => v > 0).map(([sev, cnt]) => (
-                        <span key={sev} style={{ display: "inline-flex", alignItems: "center", gap: 3, padding: "2px 7px", background: LM_SEV_COLORS[sev] + "15", color: LM_SEV_COLORS[sev], borderRadius: 4, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase" }}>
+                        <span key={sev} style={{ display: "inline-flex", alignItems: "center", gap: 3, padding: "2px 7px", background: LM_SEV_COLORS[sev] + "15", color: LM_SEV_COLORS[sev], borderRadius: 4, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase" }}>
                           {cnt} {sev}
                         </span>
                       ))}
                       <span style={{ width: 1, height: 16, background: th.border, margin: "0 4px" }} />
-                      <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: th.textMuted, fontSize: 9, fontFamily: "-apple-system, sans-serif", cursor: "pointer" }}>
+                      <label style={{ display: "inline-flex", alignItems: "center", gap: 4, color: th.textMuted, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "pointer" }}>
                         <input type="checkbox" checked={!!modal.lmHideFalsePositives} onChange={() => setModal((p) => ({ ...p, lmHideFalsePositives: !p.lmHideFalsePositives }))} style={{ margin: 0, accentColor: th.accent }} />
                         Hide FP
                       </label>
@@ -2123,7 +2123,7 @@ export default function LateralMovementModal() {
                       <div style={{ maxHeight: lmH - 250, overflowY: "auto", display: "flex", flexDirection: "column", gap: 4 }}>
                         {groupedEntries ? groupedEntries.map(([gKey, gFindings]) => (
                           <div key={gKey}>
-                            <div style={{ fontSize: 10, fontWeight: 600, color: th.textDim, padding: "6px 0 4px", fontFamily: "-apple-system, sans-serif", borderBottom: `1px solid ${th.border}`, marginBottom: 4 }}>
+                            <div style={{ fontSize: 10, fontWeight: 600, color: th.textDim, padding: "6px 0 4px", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', borderBottom: `1px solid ${th.border}`, marginBottom: 4 }}>
                               {gKey} <span style={{ fontWeight: 400, color: th.textMuted }}>({gFindings.length} findings) | Top score: {Math.max(...gFindings.map(f => f.triageScore || 0))}</span>
                             </div>
                             {gFindings.map(f => _renderCard(f))}
@@ -2144,12 +2144,12 @@ export default function LateralMovementModal() {
                           return (
                             <div key={inc.id} style={{ padding: "10px 12px", background: `${LM_SEV_COLORS[inc.severity]}08`, border: `1px solid ${LM_SEV_COLORS[inc.severity]}30`, borderRadius: 8 }}>
                               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6, flexWrap: "wrap" }}>
-                                <span style={{ padding: "1px 6px", background: LM_SEV_COLORS[inc.severity] + "22", color: LM_SEV_COLORS[inc.severity], borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: "-apple-system, sans-serif" }}>{inc.severity}</span>
+                                <span style={{ padding: "1px 6px", background: LM_SEV_COLORS[inc.severity] + "22", color: LM_SEV_COLORS[inc.severity], borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{inc.severity}</span>
                                 <span style={{ fontFamily: "monospace", fontSize: 9, color: th.accent, background: `${th.accent}15`, padding: "1px 4px", borderRadius: 3, fontWeight: 600 }}>{inc.triageScore}</span>
-                                {techPills.map((tp, i) => <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: tp.color + "18", color: tp.color, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>{tp.text}</span>)}
-                                {rec && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, fontWeight: 600, fontFamily: "-apple-system, sans-serif", marginLeft: "auto", background: rec.active ? th.sev.clean + "22" : `${th.textMuted}15`, color: rec.active ? th.sev.clean : th.textMuted }}>{rec.active ? "ACTIVE " : ""}{rec.label}</span>}
+                                {techPills.map((tp, i) => <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: tp.color + "18", color: tp.color, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{tp.text}</span>)}
+                                {rec && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginLeft: "auto", background: rec.active ? th.sev.clean + "22" : `${th.textMuted}15`, color: rec.active ? th.sev.clean : th.textMuted }}>{rec.active ? "ACTIVE " : ""}{rec.label}</span>}
                               </div>
-                              <div style={{ fontSize: 11, color: th.text, fontFamily: "-apple-system, sans-serif", marginBottom: 6, lineHeight: 1.5 }}>{inc.narrative}</div>
+                              <div style={{ fontSize: 11, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 6, lineHeight: 1.5 }}>{inc.narrative}</div>
                               <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "monospace", marginBottom: 6 }}>
                                 {inc.source} {"\u2192"} {inc.target}
                                 {inc.users.length > 0 && <span style={{ marginLeft: 10 }}>users: {inc.users.slice(0, 3).join(", ")}{inc.users.length > 3 ? ` +${inc.users.length - 3}` : ""}</span>}
@@ -2157,7 +2157,7 @@ export default function LateralMovementModal() {
                               </div>
                               <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 8 }}>
                                 {memberFindings.map(mf => (
-                                  <span key={mf.id} style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 7px", background: `${LM_SEV_COLORS[mf.severity]}10`, border: `1px solid ${LM_SEV_COLORS[mf.severity]}22`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}
+                                  <span key={mf.id} style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 7px", background: `${LM_SEV_COLORS[mf.severity]}10`, border: `1px solid ${LM_SEV_COLORS[mf.severity]}22`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}
                                     onClick={() => setModal((p) => ({ ...p, findingsView: "alerts", expandedFinding: mf.id }))}>
                                     <span style={{ color: LM_SEV_COLORS[mf.severity], fontWeight: 600, textTransform: "uppercase", fontSize: 8 }}>{mf.severity}</span>
                                     <span style={{ color: th.text, maxWidth: 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{mf.category}</span>
@@ -2202,7 +2202,7 @@ export default function LateralMovementModal() {
                             </div>
                           );
                         })}
-                        {allIncidents.length === 0 && <div style={{ fontSize: 11, color: th.textMuted, fontFamily: "-apple-system, sans-serif", padding: 20, textAlign: "center" }}>No incidents — findings are not clustered into multi-detection groups.</div>}
+                        {allIncidents.length === 0 && <div style={{ fontSize: 11, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', padding: 20, textAlign: "center" }}>No incidents — findings are not clustered into multi-detection groups.</div>}
                       </div>
                     )}
 
@@ -2224,21 +2224,21 @@ export default function LateralMovementModal() {
                                   style={{ padding: "10px 14px", cursor: "pointer", display: "flex", alignItems: "flex-start", gap: 8 }}>
                                   <div style={{ display: "flex", flexDirection: "column", gap: 4, flex: 1, minWidth: 0 }}>
                                     <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                                      <span style={{ padding: "2px 8px", background: campSevColor + "22", color: campSevColor, borderRadius: 4, fontSize: 9, fontWeight: 700, textTransform: "uppercase", fontFamily: "-apple-system, sans-serif" }}>{camp.severity}</span>
+                                      <span style={{ padding: "2px 8px", background: campSevColor + "22", color: campSevColor, borderRadius: 4, fontSize: 9, fontWeight: 700, textTransform: "uppercase", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{camp.severity}</span>
                                       <span style={{ fontFamily: "monospace", fontSize: 10, color: th.accent, background: `${th.accent}15`, padding: "2px 6px", borderRadius: 4, fontWeight: 700 }}>{camp.triageScore}</span>
-                                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{camp.incidentCount} incidents | {camp.findingCount} findings | {camp.eventCount} events</span>
+                                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{camp.incidentCount} incidents | {camp.findingCount} findings | {camp.eventCount} events</span>
                                     </div>
-                                    <div style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4 }}>
+                                    <div style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4 }}>
                                       {camp.hopPairs.join(" \u2192 ")}
                                     </div>
-                                    <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", lineHeight: 1.5 }}>{camp.narrative}</div>
+                                    <div style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.5 }}>{camp.narrative}</div>
                                     <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 2 }}>
                                       {(camp.users || []).slice(0, 5).map((u, i) => (
-                                        <span key={i} style={{ padding: "1px 5px", background: `${th.accent}12`, color: th.accent, borderRadius: 3, fontSize: 8, fontWeight: 500, fontFamily: "-apple-system, sans-serif" }}>{u}</span>
+                                        <span key={i} style={{ padding: "1px 5px", background: `${th.accent}12`, color: th.accent, borderRadius: 3, fontSize: 8, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{u}</span>
                                       ))}
                                       {(camp.users || []).length > 5 && <span style={{ fontSize: 8, color: th.textMuted }}>+{camp.users.length - 5}</span>}
                                       {(camp.techniques || []).slice(0, 6).map((t, i) => (
-                                        <span key={`t${i}`} style={{ padding: "1px 5px", background: `${th.textMuted}12`, color: th.textDim, borderRadius: 3, fontSize: 8, fontFamily: "-apple-system, sans-serif" }}>{t}</span>
+                                        <span key={`t${i}`} style={{ padding: "1px 5px", background: `${th.textMuted}12`, color: th.textDim, borderRadius: 3, fontSize: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{t}</span>
                                       ))}
                                     </div>
                                   </div>
@@ -2257,13 +2257,13 @@ export default function LateralMovementModal() {
                                       ))}
                                     </div>
                                     {/* Member incidents */}
-                                    <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Member Incidents ({memberIncs.length})</div>
+                                    <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Member Incidents ({memberIncs.length})</div>
                                     <div style={{ display: "flex", flexDirection: "column", gap: 4, marginBottom: 10 }}>
                                       {memberIncs.map((inc) => {
                                         const incSevColor = inc.severity === "critical" ? th.sev.critical : inc.severity === "high" ? th.sev.high : inc.severity === "medium" ? th.sev.med : th.textMuted;
                                         return (
                                           <div key={inc.id} onClick={() => setModal((p) => ({ ...p, findingsView: "incidents", expandedCampaign: null }))}
-                                            style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", borderRadius: 4, cursor: "pointer", background: `${incSevColor}08`, border: `1px solid ${incSevColor}22`, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>
+                                            style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", borderRadius: 4, cursor: "pointer", background: `${incSevColor}08`, border: `1px solid ${incSevColor}22`, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                                             <span style={{ padding: "1px 5px", background: `${incSevColor}22`, color: incSevColor, borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", flexShrink: 0 }}>{inc.severity}</span>
                                             <span style={{ fontFamily: "monospace", fontSize: 9, color: th.accent, flexShrink: 0 }}>{inc.triageScore}</span>
                                             <span style={{ color: th.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>{inc.source} {"\u2192"} {inc.target}: {inc.category}</span>
@@ -2326,7 +2326,7 @@ export default function LateralMovementModal() {
                 const isIP = (s) => /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(s);
                 const isDC = (s) => /DC\d*$/i.test(s) || /domain.controller/i.test(s);
                 const logonLabel = (types) => { const t = types.map(String); if (t.includes("10")) return "RDP"; if (t.includes("12")) return "Cached RDP"; if (t.includes("8")) return "Cleartext"; if (t.includes("3")) return "Net"; if (t.includes("4")) return "Batch"; if (t.includes("5")) return "Service"; if (t.includes("2")) return "Local"; if (t.includes("7")) return "Unlock"; if (t.includes("9")) return "RunAs"; if (t.includes("11")) return "Cached"; if (t.includes("13")) return "Cached Unlock"; return t.join(","); };
-                const tbtn = { padding: "4px 10px", background: `${th.panelBg}cc`, color: th.textDim, border: `1px solid ${th.border}44`, borderRadius: 6, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 4, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", transition: "all var(--m-base)", fontWeight: 500 };
+                const tbtn = { padding: "4px 10px", background: `${th.panelBg}cc`, color: th.textDim, border: `1px solid ${th.border}44`, borderRadius: 6, fontSize: 10, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 4, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", transition: "all var(--m-base)", fontWeight: 500 };
 
                 const svgToWorld = (clientX, clientY, svgEl) => {
                   if (!svgEl) return { x: 0, y: 0 };
@@ -2502,7 +2502,7 @@ export default function LateralMovementModal() {
                         );
                       })()}
                       <div style={{ flex: 1 }} />
-                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{selectedNode || selectedEdge ? "Zoom locked \u00B7 Click background to deselect & unlock" : "Scroll to zoom \u00B7 Drag background to pan \u00B7 Drag nodes to reposition"}</span>
+                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{selectedNode || selectedEdge ? "Zoom locked \u00B7 Click background to deselect & unlock" : "Scroll to zoom \u00B7 Drag background to pan \u00B7 Drag nodes to reposition"}</span>
                     </div>
 
                     <svg data-lm-graph="1" width="100%" height={480} viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
@@ -2553,7 +2553,7 @@ export default function LateralMovementModal() {
                             <polygon points="-5,-4 5,0 -5,4" transform={`translate(${x2},${y2}) rotate(${ang})`} fill={col} />
                             <g transform={`translate(${mx + perpX}, ${my + perpY})`}>
                               <rect x={-14} y={-7} width={28} height={14} rx={7} fill={th.panelBg} fillOpacity={0.9} stroke={col} strokeWidth={0.4} strokeOpacity={0.3} />
-                              <text textAnchor="middle" dy="3.5" fill={col} fontSize={7.5} fontWeight={600} fontFamily="-apple-system,sans-serif" fillOpacity={0.9}>
+                              <text textAnchor="middle" dy="3.5" fill={col} fontSize={7.5} fontWeight={600} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" fillOpacity={0.9}>
                                 {e.count > 999 ? Math.round(e.count / 1000) + "k" : e.count}
                               </text>
                             </g>
@@ -2604,13 +2604,13 @@ export default function LateralMovementModal() {
                             {n.isOutlier && <circle cx={p.x} cy={p.y} r={r + 4} fill="none" stroke={dangerCol} strokeWidth={1.2} strokeOpacity={0.6} strokeDasharray="3,2" style={{ animation: "tle-pulse 2s ease-in-out infinite" }}><title>{n.outlierReason}</title></circle>}
                             {isSusHost(n.id) && <g transform={`translate(${p.x + r - 2}, ${p.y - r - 2})`}><polygon points="0,-6 5.2,3 -5.2,3" fill={th.sev.high} stroke={th.modalBg} strokeWidth={1} /><text x={0} y={1.5} textAnchor="middle" fill={th.modalBg} fontSize={6} fontWeight={700}>!</text><title>Suspicious hostname pattern — possible threat actor workstation</title></g>}
                             {ip ? (
-                              <text x={p.x} y={p.y + 1} textAnchor="middle" dominantBaseline="middle" fill={col} fontSize={r * 0.6} fontWeight={600} fontFamily="-apple-system,sans-serif" fillOpacity={0.7}>IP</text>
+                              <text x={p.x} y={p.y + 1} textAnchor="middle" dominantBaseline="middle" fill={col} fontSize={r * 0.6} fontWeight={600} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" fillOpacity={0.7}>IP</text>
                             ) : dc ? (
-                              <text x={p.x} y={p.y + r * 0.7} textAnchor="middle" fill={col} fontSize={r * 0.5} fontWeight={600} fontFamily="-apple-system,sans-serif" fillOpacity={0.7}>DC</text>
+                              <text x={p.x} y={p.y + r * 0.7} textAnchor="middle" fill={col} fontSize={r * 0.5} fontWeight={600} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" fillOpacity={0.7}>DC</text>
                             ) : null}
                             <g transform={`translate(${p.x}, ${p.y + r + 14})`}>
                               <rect x={-labelW / 2} y={-8} width={labelW} height={15} rx={7} fill={th.panelBg} fillOpacity={0.85} stroke={col} strokeWidth={0.4} strokeOpacity={0.3} />
-                              <text textAnchor="middle" dy="3" fill={th.text} fontSize={8.5} fontWeight={500} fontFamily="-apple-system,sans-serif">{labelText}</text>
+                              <text textAnchor="middle" dy="3" fill={th.text} fontSize={8.5} fontWeight={500} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">{labelText}</text>
                             </g>
                           </g>
                         );
@@ -2634,7 +2634,7 @@ export default function LateralMovementModal() {
                           document.addEventListener("mousemove", onMove); document.addEventListener("mouseup", onUp);
                         }}>
                         <rect x={-6} y={-6} width={155} height={180} rx={8} fill={th.panelBg} fillOpacity={0.88} stroke={th.border} strokeWidth={0.5} strokeOpacity={0.3} />
-                        <text x={0} y={6} fill={th.textMuted} fontSize={7.5} fontWeight={600} fontFamily="-apple-system,sans-serif" letterSpacing="0.08em" textTransform="uppercase">CONNECTIONS</text>
+                        <text x={0} y={6} fill={th.textMuted} fontSize={7.5} fontWeight={600} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" letterSpacing="0.08em" textTransform="uppercase">CONNECTIONS</text>
                         {[
                           { color: th.sev.info, label: "RDP (type 10/12)" },
                           { color: th.sev.clean, label: "Network (type 3)" },
@@ -2647,30 +2647,30 @@ export default function LateralMovementModal() {
                           <g key={i} transform={`translate(4, ${i * 14 + 18})`}>
                             <line x1={0} y1={0} x2={14} y2={0} stroke={item.color} strokeWidth={2} strokeLinecap="round" strokeDasharray={item.dashed ? "3,2" : "none"} />
                             <circle cx={14} cy={0} r={1.5} fill={item.color} />
-                            <text x={20} y={3} fill={th.textMuted} fontSize={7} fontFamily="-apple-system,sans-serif">{item.label}</text>
+                            <text x={20} y={3} fill={th.textMuted} fontSize={7} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">{item.label}</text>
                           </g>
                         ))}
                         <line x1={0} y1={118} x2={140} y2={118} stroke={th.border} strokeWidth={0.3} strokeOpacity={0.5} />
-                        <text x={0} y={130} fill={th.textMuted} fontSize={7.5} fontWeight={600} fontFamily="-apple-system,sans-serif" letterSpacing="0.08em">NODES</text>
+                        <text x={0} y={130} fill={th.textMuted} fontSize={7.5} fontWeight={600} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" letterSpacing="0.08em">NODES</text>
                         <g transform="translate(4, 140)">
                           <circle cx={4} cy={0} r={3.5} fill="url(#lm-grad-green)" stroke={th.sev.clean} strokeWidth={0.8} strokeDasharray="2.5,1.5" />
-                          <text x={14} y={3} fill={th.textMuted} fontSize={7.5} fontFamily="-apple-system,sans-serif">IP</text>
+                          <text x={14} y={3} fill={th.textMuted} fontSize={7.5} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">IP</text>
                         </g>
                         <g transform="translate(38, 140)">
                           <rect x={0} y={-4} width={8} height={8} rx={2} fill="url(#lm-grad-blue)" stroke={th.sev.info} strokeWidth={0.8} />
-                          <text x={14} y={3} fill={th.textMuted} fontSize={7.5} fontFamily="-apple-system,sans-serif">DC</text>
+                          <text x={14} y={3} fill={th.textMuted} fontSize={7.5} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">DC</text>
                         </g>
                         <g transform="translate(68, 140)">
                           <rect x={0} y={-3} width={9} height={6} rx={2} fill="url(#lm-grad-purple)" stroke={th.sev.custom} strokeWidth={0.8} />
-                          <text x={15} y={3} fill={th.textMuted} fontSize={7.5} fontFamily="-apple-system,sans-serif">Host</text>
+                          <text x={15} y={3} fill={th.textMuted} fontSize={7.5} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">Host</text>
                         </g>
                         <g transform="translate(4, 155)">
                           <rect x={0} y={-3} width={9} height={6} rx={2} fill="url(#lm-grad-red)" stroke={th.danger} strokeWidth={0.8} strokeDasharray="2,1.5" />
-                          <text x={15} y={3} fill={th.danger} fontSize={7.5} fontWeight={600} fontFamily="-apple-system,sans-serif">Outlier</text>
+                          <text x={15} y={3} fill={th.danger} fontSize={7.5} fontWeight={600} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">Outlier</text>
                         </g>
                         <g transform="translate(68, 155)">
                           <polygon points="4,-5 8.2,2 -0.2,2" fill={th.sev.high} />
-                          <text x={14} y={3} fill={th.sev.high} fontSize={7.5} fontWeight={500} fontFamily="-apple-system,sans-serif">Sus Host</text>
+                          <text x={14} y={3} fill={th.sev.high} fontSize={7.5} fontWeight={500} fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif">Sus Host</text>
                         </g>
                       </g>
                     </svg>
@@ -2737,9 +2737,9 @@ export default function LateralMovementModal() {
                       return (
                         <div style={{ marginTop: 10, padding: 14, background: `linear-gradient(135deg, ${nc}08, ${th.panelBg}ee)`, borderRadius: 10, border: `1px solid ${nc}22`, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-                            <span style={{ padding: "3px 10px", background: `linear-gradient(135deg, ${nc}33, ${nc}15)`, color: nc, borderRadius: 6, fontSize: 10, fontWeight: 600, fontFamily: "-apple-system, sans-serif", letterSpacing: "0.03em" }}>{role}</span>
-                            <span style={{ fontWeight: 600, fontSize: 13, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.2px" }}>{selectedNode}</span>
-                            {node?.isOutlier && <span style={{ padding: "2px 6px", background: th.sev.critical + "18", color: th.sev.critical, borderRadius: 4, fontSize: 8, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>OUTLIER: {node.outlierReason}</span>}
+                            <span style={{ padding: "3px 10px", background: `linear-gradient(135deg, ${nc}33, ${nc}15)`, color: nc, borderRadius: 6, fontSize: 10, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "0.03em" }}>{role}</span>
+                            <span style={{ fontWeight: 600, fontSize: 13, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.2px" }}>{selectedNode}</span>
+                            {node?.isOutlier && <span style={{ padding: "2px 6px", background: th.sev.critical + "18", color: th.sev.critical, borderRadius: 4, fontSize: 8, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>OUTLIER: {node.outlierReason}</span>}
                             <button onClick={() => {
                               const modalCols = modal.columns || {};
                               const srcCol = modalCols.source || modalCols.workstation;
@@ -2751,14 +2751,14 @@ export default function LateralMovementModal() {
                                 up("columnFilters", cf);
                               }
                               setModal(null);
-                            }} style={{ marginLeft: "auto", padding: "4px 12px", fontSize: 10, background: `linear-gradient(135deg, ${th.accent}33, ${th.accent}18)`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 6, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 600, transition: "all var(--m-base)" }}
+                            }} style={{ marginLeft: "auto", padding: "4px 12px", fontSize: 10, background: `linear-gradient(135deg, ${th.accent}33, ${th.accent}18)`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 6, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600, transition: "all var(--m-base)" }}
                               onMouseEnter={(ev) => { ev.currentTarget.style.background = th.accent + "44"; ev.currentTarget.style.boxShadow = `0 2px 8px ${th.accent}22`; }}
                               onMouseLeave={(ev) => { ev.currentTarget.style.background = `linear-gradient(135deg, ${th.accent}33, ${th.accent}18)`; ev.currentTarget.style.boxShadow = "none"; }}>
                               Filter Grid
                             </button>
                           </div>
                           <div style={{ display: "flex", gap: 18 }}>
-                            <div style={{ width: 240, flexShrink: 0, fontSize: 9, fontFamily: "-apple-system, sans-serif", color: th.textDim }}>
+                            <div style={{ width: 240, flexShrink: 0, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.textDim }}>
                               <div style={{ fontSize: 8, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, marginBottom: 5 }}>Host Summary</div>
                               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3px 12px", marginBottom: 8 }}>
                                 <div style={{ display: "flex", alignItems: "center", gap: 4 }}><span style={{ width: 5, height: 5, borderRadius: 3, background: th.sev.clean, display: "inline-block" }} /><span>{outbound.length} outbound</span></div>
@@ -2826,7 +2826,7 @@ export default function LateralMovementModal() {
                                 </div>
                               )}
                             </div>
-                            <div style={{ flex: 1, minWidth: 0, fontSize: 9, fontFamily: "-apple-system, sans-serif" }}>
+                            <div style={{ flex: 1, minWidth: 0, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                               {outHigh.length > 0 && (
                                 <div style={{ marginBottom: 6 }}>
                                   <div style={{ fontSize: 8, color: th.sev.clean, textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600, marginBottom: 3 }}>Most Suspicious Outbound ({outHigh.length})</div>
@@ -2847,7 +2847,7 @@ export default function LateralMovementModal() {
                               )}
                               {lowConf.length > 0 && (
                                 <details style={{ marginTop: 2 }}>
-                                  <summary style={{ fontSize: 8, color: th.textMuted, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>Low-confidence / unresolved peers ({lowConf.length})</summary>
+                                  <summary style={{ fontSize: 8, color: th.textMuted, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>Low-confidence / unresolved peers ({lowConf.length})</summary>
                                   <div style={{ maxHeight: 60, overflowY: "auto", marginTop: 3 }}>
                                     {lowConf.map((e, i) => (
                                       <div key={i} style={{ fontSize: 9, padding: "2px 0", color: th.textMuted, fontFamily: "monospace", display: "flex", gap: 5, alignItems: "center" }}>
@@ -2884,19 +2884,19 @@ export default function LateralMovementModal() {
                       return (
                         <div style={{ marginTop: 10, padding: 14, background: `linear-gradient(135deg, ${ec}06, ${th.panelBg}ee)`, borderRadius: 10, border: `1px solid ${ec}22`, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
-                            <span style={{ fontWeight: 600, fontSize: 12, color: th.text, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 6 }}>
+                            <span style={{ fontWeight: 600, fontSize: 12, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 6 }}>
                               <span style={{ padding: "2px 8px", background: isSusHost(selectedEdge.source) ? th.sev.high + "18" : th.sev.clean + "18", color: isSusHost(selectedEdge.source) ? th.sev.high : th.sev.clean, borderRadius: 6, fontSize: 10 }}>{selectedEdge.source}{isSusHost(selectedEdge.source) && " \u26a0"}</span>
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={ec} strokeWidth="2" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                               <span style={{ padding: "2px 8px", background: isSusHost(selectedEdge.target) ? th.sev.high + "18" : th.sev.info + "18", color: isSusHost(selectedEdge.target) ? th.sev.high : th.sev.info, borderRadius: 6, fontSize: 10 }}>{selectedEdge.target}{isSusHost(selectedEdge.target) && " \u26a0"}</span>
                             </span>
-                            {selectedEdge.hasFailures && <span style={{ padding: "2px 8px", background: (th.danger) + "18", color: th.danger, borderRadius: 6, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>FAILED</span>}
-                            {selectedEdge.technique && <span style={{ padding: "2px 8px", background: _techColor(selectedEdge.technique) + "18", color: _techColor(selectedEdge.technique), borderRadius: 6, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>{selectedEdge.technique}</span>}
-                            {(selectedEdge.otherTechniques || []).length > 0 && <span style={{ padding: "2px 6px", background: `${th.textMuted}12`, color: th.textMuted, borderRadius: 6, fontSize: 8, fontFamily: "-apple-system, sans-serif" }}>+{selectedEdge.otherTechniques.join(", ")}</span>}
+                            {selectedEdge.hasFailures && <span style={{ padding: "2px 8px", background: (th.danger) + "18", color: th.danger, borderRadius: 6, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>FAILED</span>}
+                            {selectedEdge.technique && <span style={{ padding: "2px 8px", background: _techColor(selectedEdge.technique) + "18", color: _techColor(selectedEdge.technique), borderRadius: 6, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{selectedEdge.technique}</span>}
+                            {(selectedEdge.otherTechniques || []).length > 0 && <span style={{ padding: "2px 6px", background: `${th.textMuted}12`, color: th.textMuted, borderRadius: 6, fontSize: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>+{selectedEdge.otherTechniques.join(", ")}</span>}
                             {(selectedEdge.riskScore || 0) > 0 && <span style={{ padding: "2px 8px", background: (selectedEdge.riskScore >= 30 ? th.sev.critical : selectedEdge.riskScore >= 15 ? th.sev.high : th.textMuted) + "18", color: selectedEdge.riskScore >= 30 ? th.sev.critical : selectedEdge.riskScore >= 15 ? th.sev.high : th.textMuted, borderRadius: 6, fontSize: 9, fontWeight: 700, fontFamily: "monospace" }}>Score {selectedEdge.riskScore}</span>}
-                            {selectedEdge.isFirstSeen && <span style={{ padding: "2px 6px", background: th.sev.custom + "18", color: th.sev.custom, borderRadius: 6, fontSize: 8, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>FIRST SEEN</span>}
+                            {selectedEdge.isFirstSeen && <span style={{ padding: "2px 6px", background: th.sev.custom + "18", color: th.sev.custom, borderRadius: 6, fontSize: 8, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>FIRST SEEN</span>}
                           </div>
                           <div style={{ display: "flex", gap: 18 }}>
-                            <div style={{ width: 260, flexShrink: 0, fontSize: 9, fontFamily: "-apple-system, sans-serif", color: th.textDim, overflow: "hidden" }}>
+                            <div style={{ width: 260, flexShrink: 0, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.textDim, overflow: "hidden" }}>
                               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 10px", marginBottom: 8 }}>
                                 <div><span style={_lbl}>Events</span><div style={{ fontWeight: 700, color: th.text, fontSize: 14, marginTop: 1 }}>{selectedEdge.count}{selectedEdge.shareAccessCount > 0 ? <span style={{ fontSize: 9, fontWeight: 400, color: th.textMuted }}> +{selectedEdge.shareAccessCount} share</span> : ""}</div></div>
                                 <div><span style={_lbl}>Users ({selectedEdge.users.length})</span><div style={{ marginTop: 2, color: th.text, maxHeight: 54, overflow: "auto", wordBreak: "break-word", lineHeight: 1.5 }}>{selectedEdge.users.slice(0, 8).join(", ")}{selectedEdge.users.length > 8 ? `, +${selectedEdge.users.length - 8} more` : ""}</div></div>
@@ -2999,7 +2999,7 @@ export default function LateralMovementModal() {
               {/* Chains tab */}
               {viewTab === "chains" && (() => {
                 const chs = data.chains || [];
-                if (chs.length === 0) return <div style={{ textAlign: "center", padding: 30, color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>No multi-hop lateral movement chains detected</div>;
+                if (chs.length === 0) return <div style={{ textAlign: "center", padding: 30, color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>No multi-hop lateral movement chains detected</div>;
                 const pivotMap = new Map();
                 for (const ch of chs) {
                   for (let pi = 1; pi < ch.path.length - 1; pi++) {
@@ -3021,7 +3021,7 @@ export default function LateralMovementModal() {
                     {pivots.length > 0 && (
                       <div style={{ display: "flex", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
                         {pivots.map(([host, info]) => (
-                          <div key={host} style={{ padding: "6px 10px", background: `${th.accent}08`, border: `1px solid ${th.border}`, borderRadius: 6, fontSize: 9, fontFamily: "-apple-system, sans-serif" }}>
+                          <div key={host} style={{ padding: "6px 10px", background: `${th.accent}08`, border: `1px solid ${th.border}`, borderRadius: 6, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                             <div style={{ fontWeight: 700, color: th.text, fontSize: 10, marginBottom: 2 }}>{host}</div>
                             <div style={{ color: th.textDim }}>Pivot in {info.count} chains</div>
                             <div style={{ color: th.textMuted, fontSize: 8 }}>Origins: {[...info.origins].slice(0, 3).join(", ")}{info.origins.size > 3 ? ` +${info.origins.size - 3}` : ""}</div>
@@ -3038,13 +3038,13 @@ export default function LateralMovementModal() {
                           <div key={ci} style={{ padding: "10px 12px", marginBottom: 8, background: th.panelBg, borderRadius: 6, border: `1px solid ${isExpanded ? cc + "44" : th.border}`, cursor: "pointer" }} onClick={() => setModal((p) => ({ ...p, expandedChain: isExpanded ? null : ci }))}>
                             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6, flexWrap: "wrap" }}>
                               <span style={{ padding: "2px 6px", background: confBg(chain.confidence), color: cc, borderRadius: 3, fontSize: 9, fontWeight: 700, fontFamily: "monospace", minWidth: 24, textAlign: "center" }}>{chain.confidenceScore || 0}</span>
-                              <span style={{ padding: "2px 6px", background: confBg(chain.confidence), color: cc, borderRadius: 3, fontSize: 8, fontWeight: 600, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase" }}>{chain.confidence || "low"}</span>
-                              <span style={{ padding: "2px 6px", background: (th.danger) + "18", color: th.danger, borderRadius: 3, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>{chain.hops} hop{chain.hops !== 1 ? "s" : ""}</span>
-                              <span style={{ fontSize: 10, color: th.text, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>{chain.users.join(", ") || "(unknown)"}</span>
+                              <span style={{ padding: "2px 6px", background: confBg(chain.confidence), color: cc, borderRadius: 3, fontSize: 8, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase" }}>{chain.confidence || "low"}</span>
+                              <span style={{ padding: "2px 6px", background: (th.danger) + "18", color: th.danger, borderRadius: 3, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{chain.hops} hop{chain.hops !== 1 ? "s" : ""}</span>
+                              <span style={{ fontSize: 10, color: th.text, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{chain.users.join(", ") || "(unknown)"}</span>
                               {(chain.techniques || []).map((t, ti) => (
-                                <span key={ti} style={{ padding: "1px 5px", background: t.includes("RDP") ? th.sev.info + "15" : t.includes("Service") || t.includes("PsExec") || t.includes("Impacket") ? th.sev.critical + "15" : t.includes("Admin Share") || t.includes("Scheduled Task") || t.includes("WMI") || t.includes("WinRM") ? th.sev.high + "18" : `${th.textMuted}12`, color: t.includes("RDP") ? th.sev.info : t.includes("Service") || t.includes("PsExec") || t.includes("Impacket") ? th.sev.critical : t.includes("Admin Share") || t.includes("Scheduled Task") || t.includes("WMI") || t.includes("WinRM") ? th.sev.high : th.textDim, borderRadius: 3, fontSize: 7, fontFamily: "-apple-system, sans-serif" }}>{t}</span>
+                                <span key={ti} style={{ padding: "1px 5px", background: t.includes("RDP") ? th.sev.info + "15" : t.includes("Service") || t.includes("PsExec") || t.includes("Impacket") ? th.sev.critical + "15" : t.includes("Admin Share") || t.includes("Scheduled Task") || t.includes("WMI") || t.includes("WinRM") ? th.sev.high + "18" : `${th.textMuted}12`, color: t.includes("RDP") ? th.sev.info : t.includes("Service") || t.includes("PsExec") || t.includes("Impacket") ? th.sev.critical : t.includes("Admin Share") || t.includes("Scheduled Task") || t.includes("WMI") || t.includes("WinRM") ? th.sev.high : th.textDim, borderRadius: 3, fontSize: 7, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{t}</span>
                               ))}
-                              {(chain.occurrences || 1) > 1 && <span style={{ fontSize: 8, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{"\u00D7"}{chain.occurrences}</span>}
+                              {(chain.occurrences || 1) > 1 && <span style={{ fontSize: 8, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{"\u00D7"}{chain.occurrences}</span>}
                             </div>
                             <div style={{ display: "flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
                               {chain.path.map((host, hi) => (
@@ -3058,7 +3058,7 @@ export default function LateralMovementModal() {
                               <div style={{ marginTop: 10, paddingTop: 8, borderTop: `1px solid ${th.border}22` }}>
                                 <div style={{ display: "flex", gap: 20 }}>
                                   <div style={{ flex: 1, minWidth: 0 }}>
-                                    <div style={{ fontWeight: 600, fontSize: 9, color: th.text, fontFamily: "-apple-system, sans-serif", marginBottom: 6 }}>Hop Detail</div>
+                                    <div style={{ fontWeight: 600, fontSize: 9, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 6 }}>Hop Detail</div>
                                     {(chain.hopDetails || []).map((hop, hi) => (
                                       <div key={hi} style={{ padding: "5px 0", fontSize: 9, fontFamily: "monospace", color: th.textDim, borderBottom: hi < chain.hopDetails.length - 1 ? `1px solid ${th.border}15` : "none" }}>
                                         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -3076,7 +3076,7 @@ export default function LateralMovementModal() {
                                       </div>
                                     ))}
                                   </div>
-                                  <div style={{ width: 200, flexShrink: 0, fontSize: 9, fontFamily: "-apple-system, sans-serif", color: th.textDim }}>
+                                  <div style={{ width: 200, flexShrink: 0, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.textDim }}>
                                     <div style={{ fontWeight: 600, fontSize: 9, color: th.text, marginBottom: 6 }}>Why This Chain</div>
                                     {(chain.confidenceFlags || []).map((f, fi) => (
                                       <div key={fi} style={{ padding: "2px 0", display: "flex", alignItems: "center", gap: 4 }}>
@@ -3114,7 +3114,7 @@ export default function LateralMovementModal() {
               {viewTab === "rdp" && (() => {
                 const sessions = data.rdpSessions || [];
                 if (sessions.length === 0) {
-                  return <div style={{ textAlign: "center", padding: 30, color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>No RDP sessions detected. Ensure TerminalServices event logs (LocalSessionManager, RemoteConnectionManager) are included in your data.</div>;
+                  return <div style={{ textAlign: "center", padding: 30, color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>No RDP sessions detected. Ensure TerminalServices event logs (LocalSessionManager, RemoteConnectionManager) are included in your data.</div>;
                 }
                 const rdpHeaders = ["Score", "Status", "Technique", "Source", "Target", "User", "Confidence", "Attempts", "Start Time", "End Time", "Duration", "Why Flagged"];
                 const rdpDefWidths = { Score: 48, Status: 90, Technique: 115, Source: 130, Target: 130, User: 120, Confidence: 72, Attempts: 55, "Start Time": 140, "End Time": 140, Duration: 70, "Why Flagged": 200 };
@@ -3308,7 +3308,7 @@ export default function LateralMovementModal() {
                   <div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, marginBottom: 6 }}>
                       {rdpActiveFilterCount > 0 && (
-                        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 8px", background: `${th.accent}11`, borderRadius: 6, fontSize: 10, color: th.accent, fontFamily: "-apple-system, sans-serif" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 8px", background: `${th.accent}11`, borderRadius: 6, fontSize: 10, color: th.accent, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           <span style={{ fontWeight: 600 }}>Filter active ({rdpActiveFilterCount} column{rdpActiveFilterCount > 1 ? "s" : ""})</span>
                           <span style={{ fontSize: 10, color: th.textMuted }}>{"\u2014"} {filteredSessions.length} of {sessions.length} sessions</span>
                           <button onClick={() => setModal((p) => ({ ...p, rdpColFilters: {} }))} style={{ padding: "1px 8px", fontSize: 9, background: th.accent, color: "#fff", border: "none", borderRadius: 4, cursor: "pointer", fontWeight: 600 }}>Clear All</button>
@@ -3319,15 +3319,15 @@ export default function LateralMovementModal() {
                         {gSessions.length > 0 && (
                           <div style={{ display: "inline-flex", background: th.panelBg, borderRadius: 6, padding: 2, border: `1px solid ${th.border}44`, gap: 1 }}>
                             {[{ id: "grouped", label: "Grouped" }, { id: "individual", label: "Individual" }, { id: "timeline", label: "Timeline" }].map((m) => (
-                              <button key={m.id} onClick={() => setModal((p) => ({ ...p, rdpViewMode: m.id }))} style={{ padding: "2px 10px", background: rdpViewMode === m.id ? `${th.accent}` : "transparent", color: rdpViewMode === m.id ? "#fff" : th.textDim, border: "none", borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: rdpViewMode === m.id ? 600 : 400, transition: "all var(--m-base)" }}>{m.label}</button>
+                              <button key={m.id} onClick={() => setModal((p) => ({ ...p, rdpViewMode: m.id }))} style={{ padding: "2px 10px", background: rdpViewMode === m.id ? `${th.accent}` : "transparent", color: rdpViewMode === m.id ? "#fff" : th.textDim, border: "none", borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: rdpViewMode === m.id ? 600 : 400, transition: "all var(--m-base)" }}>{m.label}</button>
                             ))}
                           </div>
                         )}
-                        <button onClick={copyRdp} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}
+                        <button onClick={copyRdp} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}
                           onMouseEnter={(ev) => { ev.currentTarget.style.background = th.accent + "22"; }} onMouseLeave={(ev) => { ev.currentTarget.style.background = th.btnBg; }}>
                           {rdpCheckedCount > 0 ? `Copy Selected (${rdpCheckedCount})` : `Copy All (${sortedSessions.length})`}
                         </button>
-                        <button onClick={exportRdpCsv} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 4 }}
+                        <button onClick={exportRdpCsv} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 4 }}
                           onMouseEnter={(ev) => { ev.currentTarget.style.background = th.accent + "22"; }} onMouseLeave={(ev) => { ev.currentTarget.style.background = th.btnBg; }}>
                           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                           Export CSV
@@ -3391,7 +3391,7 @@ export default function LateralMovementModal() {
                         <div style={{ border: `1px solid ${th.border}`, borderRadius: 6, overflow: "auto", maxHeight: 420 }}>
                           {/* Time axis */}
                           <div style={{ display: "flex", position: "sticky", top: 0, zIndex: 2, background: th.headerBg || th.panelBg, borderBottom: `1px solid ${th.border}` }}>
-                            <div style={{ width: LABEL_W, flexShrink: 0, padding: "4px 8px", fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", fontWeight: 600, borderRight: `1px solid ${th.border}33` }}>
+                            <div style={{ width: LABEL_W, flexShrink: 0, padding: "4px 8px", fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600, borderRight: `1px solid ${th.border}33` }}>
                               SESSION
                             </div>
                             <div style={{ position: "relative", width: W, height: 22 }}>
@@ -3445,7 +3445,7 @@ export default function LateralMovementModal() {
                                         onMouseEnter={(e) => { e.currentTarget.style.boxShadow = `0 0 6px ${color}66`; e.currentTarget.style.zIndex = "1"; }}
                                         onMouseLeave={(e) => { e.currentTarget.style.boxShadow = isSuspicious ? `0 0 4px ${color}44` : "none"; e.currentTarget.style.zIndex = ""; }}>
                                         {barW > 40 && (
-                                          <span style={{ position: "absolute", left: 4, top: 0, bottom: 0, display: "flex", alignItems: "center", fontSize: 7, color, fontWeight: 600, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap", overflow: "hidden" }}>
+                                          <span style={{ position: "absolute", left: 4, top: 0, bottom: 0, display: "flex", alignItems: "center", fontSize: 7, color, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap", overflow: "hidden" }}>
                                             {s.status === "failed" ? `${s.attemptCount || 1}x` : s.technique || "RDP"}
                                           </span>
                                         )}
@@ -3476,7 +3476,7 @@ export default function LateralMovementModal() {
                               { status: "ended", label: "Ended" },
                               { status: "failed", label: "Failed" },
                             ].map((item) => (
-                              <div key={item.status} style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 8, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                              <div key={item.status} style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 8, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                                 <div style={{ width: 14, height: 8, borderRadius: 2, background: (phaseColor[item.status] || th.textMuted) + "55", border: `1px solid ${phaseColor[item.status] || th.textMuted}44` }} />
                                 {item.label}
                               </div>
@@ -3504,13 +3504,13 @@ export default function LateralMovementModal() {
                                 onMouseLeave={(e) => { if (!isExpanded) e.currentTarget.style.background = "transparent"; }}>
                                 <span style={{ fontSize: 8, color: th.textMuted, width: 12, flexShrink: 0 }}>{isExpanded ? "\u25BC" : "\u25B6"}</span>
                                 {gMaxScore > 0 && <span style={{ fontSize: 10, fontWeight: 700, color: gMaxScore >= 30 ? th.sev.critical : gMaxScore >= 15 ? th.sev.high : th.textMuted, minWidth: 20, textAlign: "center", flexShrink: 0 }}>{gMaxScore}</span>}
-                                <span style={{ padding: "1px 6px", background: ss.bg, color: ss.color, borderRadius: 3, fontSize: 8, fontWeight: 700, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>{ss.label}</span>
-                                <span style={{ padding: "1px 5px", background: gts.bg, color: gts.color, borderRadius: 3, fontSize: 8, fontWeight: 600, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>{gTech}</span>
+                                <span style={{ padding: "1px 6px", background: ss.bg, color: ss.color, borderRadius: 3, fontSize: 8, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>{ss.label}</span>
+                                <span style={{ padding: "1px 5px", background: gts.bg, color: gts.color, borderRadius: 3, fontSize: 8, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>{gTech}</span>
                                 <span style={{ fontSize: 10, fontFamily: "monospace", color: th.text }}>{g.source || "\u2014"}</span>
                                 <span style={{ fontSize: 10, color: th.textMuted }}>{"\u2192"}</span>
                                 <span style={{ fontSize: 10, fontFamily: "monospace", color: th.text }}>{g.target || "\u2014"}</span>
-                                <span style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>{g.user || "(unknown)"}</span>
-                                <span style={{ padding: "1px 6px", background: g.count > 5 ? th.sev.high + "22" : `${th.accent}11`, color: g.count > 5 ? th.sev.high : th.accent, borderRadius: 4, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>{isFailed ? `${gTotalAttempts} attempt${gTotalAttempts !== 1 ? "s" : ""}` : `${g.count} session${g.count !== 1 ? "s" : ""}`}</span>
+                                <span style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{g.user || "(unknown)"}</span>
+                                <span style={{ padding: "1px 6px", background: g.count > 5 ? th.sev.high + "22" : `${th.accent}11`, color: g.count > 5 ? th.sev.high : th.accent, borderRadius: 4, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>{isFailed ? `${gTotalAttempts} attempt${gTotalAttempts !== 1 ? "s" : ""}` : `${g.count} session${g.count !== 1 ? "s" : ""}`}</span>
                                 <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "monospace", marginLeft: "auto" }}>{(g.timeRange.from || "").slice(0, 19)}{g.timeRange.to && g.timeRange.to !== g.timeRange.from ? ` \u2014 ${(g.timeRange.to || "").slice(0, 19)}` : ""}</span>
                               </div>
                               {isExpanded && (
@@ -3553,7 +3553,7 @@ export default function LateralMovementModal() {
                               <input type="checkbox" checked={rdpAllChecked} onChange={toggleAllRdp} style={{ width: 13, height: 13, cursor: "pointer", accentColor: th.accent }} />
                             </th>
                             {rdpHeaders.map((h) => (
-                              <th key={h} style={{ position: "sticky", top: 0, width: rdpColWidths[h] || rdpDefWidths[h], minWidth: 40, background: th.headerBg || th.panelBg, color: rdpSortCol === h ? th.text : th.accent, padding: "6px 8px", textAlign: "left", fontSize: 9, borderBottom: `1px solid ${th.border}`, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap", overflow: "hidden", boxSizing: "border-box", userSelect: "none", zIndex: 2 }}>
+                              <th key={h} style={{ position: "sticky", top: 0, width: rdpColWidths[h] || rdpDefWidths[h], minWidth: 40, background: th.headerBg || th.panelBg, color: rdpSortCol === h ? th.text : th.accent, padding: "6px 8px", textAlign: "left", fontSize: 9, borderBottom: `1px solid ${th.border}`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap", overflow: "hidden", boxSizing: "border-box", userSelect: "none", zIndex: 2 }}>
                                 <div style={{ display: "flex", alignItems: "center", gap: 3, position: "relative" }}>
                                   <span onClick={() => toggleRdpSort(h)} style={{ cursor: "pointer", overflow: "hidden", textOverflow: "ellipsis" }}>{h}</span>
                                   {rdpSortCol === h && <span style={{ fontSize: 7, color: th.accent }}>{rdpSortDir === "asc" ? "\u25B2" : "\u25BC"}</span>}
@@ -3586,19 +3586,19 @@ export default function LateralMovementModal() {
                                   <td style={{ padding: "4px 8px", textAlign: "center", fontWeight: 700, fontSize: 11, color: sc >= 30 ? th.sev.critical : sc >= 15 ? th.sev.high : th.textMuted }}>{sc}</td>
                                   {/* Status */}
                                   <td style={{ padding: "4px 8px" }}>
-                                    <span style={{ padding: "2px 7px", background: st.bg, color: st.color, borderRadius: 4, fontSize: 8, fontWeight: 700, fontFamily: "-apple-system, sans-serif" }}>{st.label}</span>
+                                    <span style={{ padding: "2px 7px", background: st.bg, color: st.color, borderRadius: 4, fontSize: 8, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{st.label}</span>
                                   </td>
                                   {/* Technique */}
                                   <td style={{ padding: "4px 8px" }}>
-                                    <span style={{ padding: "2px 6px", background: ts0.bg, color: ts0.color, borderRadius: 4, fontSize: 8, fontWeight: 600, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap" }}>{s.technique || "RDP"}</span>
-                                    {s.isConcurrent && <span style={{ padding: "1px 4px", background: th.sev.high + "22", color: th.sev.high, borderRadius: 3, fontSize: 7, fontWeight: 700, fontFamily: "-apple-system, sans-serif", marginLeft: 3 }} title={`Concurrent with session on ${(s._concurrentTargets || []).join(", ")}`}>CONCURRENT</span>}
+                                    <span style={{ padding: "2px 6px", background: ts0.bg, color: ts0.color, borderRadius: 4, fontSize: 8, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap" }}>{s.technique || "RDP"}</span>
+                                    {s.isConcurrent && <span style={{ padding: "1px 4px", background: th.sev.high + "22", color: th.sev.high, borderRadius: 3, fontSize: 7, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginLeft: 3 }} title={`Concurrent with session on ${(s._concurrentTargets || []).join(", ")}`}>CONCURRENT</span>}
                                   </td>
                                   <td style={{ padding: "4px 8px", color: th.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.source || "\u2014"}</td>
                                   <td style={{ padding: "4px 8px", color: th.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.target || "\u2014"}</td>
                                   <td style={{ padding: "4px 8px", color: th.textDim, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.user || "(unknown)"}</td>
                                   {/* Confidence */}
                                   <td style={{ padding: "4px 8px", textAlign: "center" }}>
-                                    <span style={{ fontSize: 8, fontWeight: 600, fontFamily: "-apple-system, sans-serif", color: confStyle(s.confidence) }}>{(s.confidence || "low").toUpperCase()}</span>
+                                    <span style={{ fontSize: 8, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: confStyle(s.confidence) }}>{(s.confidence || "low").toUpperCase()}</span>
                                   </td>
                                   {/* Attempts */}
                                   <td style={{ padding: "4px 8px", textAlign: "center", fontWeight: att > 1 ? 600 : 400, color: att > 5 ? th.sev.critical : att > 1 ? th.sev.high : th.textDim }}>{att}</td>
@@ -3609,7 +3609,7 @@ export default function LateralMovementModal() {
                                   <td style={{ padding: "4px 6px" }}>
                                     <div style={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
                                       {(s.flags || []).slice(0, 4).map((f, fi) => (
-                                        <span key={fi} style={{ padding: "1px 5px", background: f.startsWith("Finding:") ? th.sev.critical + "12" : `${th.accent}11`, color: f.startsWith("Finding:") ? th.sev.critical : th.textDim, borderRadius: 3, fontSize: 7, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap" }}>{f}</span>
+                                        <span key={fi} style={{ padding: "1px 5px", background: f.startsWith("Finding:") ? th.sev.critical + "12" : `${th.accent}11`, color: f.startsWith("Finding:") ? th.sev.critical : th.textDim, borderRadius: 3, fontSize: 7, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap" }}>{f}</span>
                                       ))}
                                       {(s.flags || []).length > 4 && <span style={{ fontSize: 7, color: th.textMuted }}>+{s.flags.length - 4}</span>}
                                     </div>
@@ -3628,14 +3628,14 @@ export default function LateralMovementModal() {
                                               <div key={ei} style={{ position: "relative", paddingLeft: 18, paddingBottom: 6, fontSize: 10, display: "flex", alignItems: "center", gap: 8 }}>
                                                 <div style={{ position: "absolute", left: 0, top: 4, width: 9, height: 9, borderRadius: "50%", background: dotColor, border: `2px solid ${th.panelBg}`, boxShadow: `0 0 0 1px ${dotColor}44` }} />
                                                 <span style={{ padding: "1px 5px", background: th.panelBg, border: `1px solid ${th.border}44`, borderRadius: 3, fontSize: 9, fontFamily: "monospace", color: th.accent, minWidth: 32, textAlign: "center", fontWeight: 600 }}>{evt.eventId}</span>
-                                                <span style={{ color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>{evt.description}</span>
+                                                <span style={{ color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{evt.description}</span>
                                                 <span style={{ marginLeft: "auto", color: th.textMuted, fontFamily: "monospace", fontSize: 9 }}>{evt.ts?.slice(11, 23) || ""}</span>
                                               </div>
                                             );
                                           })}
                                         </div>
                                         {/* Right: Session details */}
-                                        <div style={{ width: 220, flexShrink: 0, fontSize: 9, fontFamily: "-apple-system, sans-serif", color: th.textDim }}>
+                                        <div style={{ width: 220, flexShrink: 0, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.textDim }}>
                                           <div style={{ marginBottom: 8 }}>
                                             <div style={{ fontWeight: 600, color: th.text, marginBottom: 4, fontSize: 10 }}>Session Details</div>
                                             <div style={{ display: "flex", gap: 4, marginBottom: 2 }}><span style={{ color: th.textMuted, width: 80 }}>Session ID</span><span>{s.sessionId || "\u2014"}</span></div>
@@ -3685,11 +3685,11 @@ export default function LateralMovementModal() {
                                               filterEids: [...new Set((s.events || []).map(e => e.eventId))],
                                               filterHosts: [s.source, s.target].filter(Boolean),
                                               timeRange: s.startTime ? { from: s.startTime, to: _rdpEnd(s) || s.startTime } : null,
-                                            }, ev)} style={{ padding: "2px 8px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>
+                                            }, ev)} style={{ padding: "2px 8px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>
                                               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="2.5" strokeLinecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                                               Show in Timeline
                                             </button>
-                                            <button onClick={(ev) => _viewInGraph({ source: s.source, target: s.target }, ev)} style={{ padding: "2px 8px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>
+                                            <button onClick={(ev) => _viewInGraph({ source: s.source, target: s.target }, ev)} style={{ padding: "2px 8px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>
                                               View in Graph
                                             </button>
                                             <EvidenceActions item={s} />
@@ -3880,7 +3880,7 @@ export default function LateralMovementModal() {
 
                 if (accounts.length === 0) {
                   return (
-                    <div style={{ padding: "40px 20px", textAlign: "center", color: th.textMuted, fontFamily: "-apple-system, sans-serif", fontSize: 12 }}>
+                    <div style={{ padding: "40px 20px", textAlign: "center", color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontSize: 12 }}>
                       No accounts extracted from this dataset. Check the Telemetry Coverage panel above for which event categories are present.
                     </div>
                   );
@@ -3889,16 +3889,16 @@ export default function LateralMovementModal() {
                 return (
                   <div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                      <span style={{ fontSize: 11, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>
+                      <span style={{ fontSize: 11, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         {sortedAccts.length} account{sortedAccts.length !== 1 ? "s" : ""}
                       </span>
-                      <button onClick={copyAccts} style={{ padding: "4px 10px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>
+                      <button onClick={copyAccts} style={{ padding: "4px 10px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>
                         Copy All ({sortedAccts.length})
                       </button>
                     </div>
                     <div style={{ border: `1px solid ${th.border}44`, borderRadius: 6, overflow: "hidden", background: th.panelBg }}>
                       {/* Header row */}
-                      <div style={{ display: "flex", background: `${th.headerBg}88`, borderBottom: `1px solid ${th.border}44`, fontSize: 10, fontWeight: 600, color: th.accent, fontFamily: "-apple-system, sans-serif" }}>
+                      <div style={{ display: "flex", background: `${th.headerBg}88`, borderBottom: `1px solid ${th.border}44`, fontSize: 10, fontWeight: 600, color: th.accent, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         {acctHeaders.map((h) => (
                           <div key={h} onClick={() => toggleAcctSort(h)}
                             style={{ width: acctColWidths[h] || 80, padding: "8px 10px", cursor: "pointer", display: "flex", alignItems: "center", gap: 4, userSelect: "none", flexShrink: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
@@ -3915,7 +3915,7 @@ export default function LateralMovementModal() {
                           const cls = _classify(a);
                           return (
                             <div key={a.user + "_" + idx}
-                              style={{ display: "flex", borderBottom: idx < sortedAccts.length - 1 ? `1px solid ${th.border}22` : "none", fontSize: 11, color: th.text, fontFamily: "-apple-system, sans-serif", alignItems: "center", minHeight: 32 }}>
+                              style={{ display: "flex", borderBottom: idx < sortedAccts.length - 1 ? `1px solid ${th.border}22` : "none", fontSize: 11, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', alignItems: "center", minHeight: 32 }}>
                               {acctHeaders.map((h) => {
                                 const val = acctCellVal(a, h);
                                 let cell;
@@ -3931,7 +3931,7 @@ export default function LateralMovementModal() {
                                   cell = (
                                     <div style={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
                                       {flags.slice(0, 4).map((f, i) => (
-                                        <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.textMuted}15`, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>{f}</span>
+                                        <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.textMuted}15`, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{f}</span>
                                       ))}
                                       {flags.length > 4 && <span style={{ fontSize: 8, color: th.textMuted }}>+{flags.length - 4}</span>}
                                     </div>
@@ -3972,7 +3972,7 @@ export default function LateralMovementModal() {
                               <div style={{ display: "flex", gap: 3, padding: "4px 8px", flexShrink: 0, alignItems: "center" }}>
                                 {(a.findingIds || []).length > 0 && (
                                   <button onClick={(ev) => { ev.stopPropagation(); setModal((p) => ({ ...p, viewTab: "findings", findingsView: "alerts" })); }}
-                                    style={{ padding: "2px 6px", background: th.sev.critical + "15", color: th.sev.critical, border: `1px solid ${th.sev.critical}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 600, whiteSpace: "nowrap" }}
+                                    style={{ padding: "2px 6px", background: th.sev.critical + "15", color: th.sev.critical, border: `1px solid ${th.sev.critical}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600, whiteSpace: "nowrap" }}
                                     title={`${a.findingIds.length} finding(s) involving ${a.user}`}>
                                     Findings ({a.findingIds.length})
                                   </button>
@@ -3988,7 +3988,7 @@ export default function LateralMovementModal() {
                                   }
                                   up("searchTerm", ""); up("columnFilters", {});
                                   setModal(null);
-                                }} style={{ padding: "2px 6px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 600, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 3 }}
+                                }} style={{ padding: "2px 6px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 3 }}
                                   title="Close modal and filter main timeline to logon events for this user">
                                   <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="2.5" strokeLinecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                                   Timeline
@@ -3999,7 +3999,7 @@ export default function LateralMovementModal() {
                                   const userEdge = data?.edges?.find(e => (e.users || []).some(u => u.toUpperCase() === (a.user || "").toUpperCase()));
                                   if (userEdge) _viewInGraph({ source: userEdge.source, target: userEdge.target }, ev);
                                   else setModal((p) => ({ ...p, viewTab: "graph" }));
-                                }} style={{ padding: "2px 6px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500, whiteSpace: "nowrap" }}
+                                }} style={{ padding: "2px 6px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, fontSize: 8, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500, whiteSpace: "nowrap" }}
                                   title="Switch to Graph view and highlight edges involving this user">
                                   Graph
                                 </button>
@@ -4173,14 +4173,14 @@ export default function LateralMovementModal() {
                   <div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, marginBottom: 6 }}>
                       {activeFilterCount > 0 && (
-                        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 8px", background: `${th.accent}11`, borderRadius: 6, fontSize: 10, color: th.accent, fontFamily: "-apple-system, sans-serif" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 8px", background: `${th.accent}11`, borderRadius: 6, fontSize: 10, color: th.accent, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           <span style={{ fontWeight: 600 }}>Filter active ({activeFilterCount} column{activeFilterCount > 1 ? "s" : ""})</span>
                           <span style={{ fontSize: 10, color: th.textMuted }}>{"\u2014"} {filteredEdges.length} of {data.edges.length} connections</span>
                           <button onClick={() => setModal((p) => ({ ...p, lmColFilters: {} }))} style={{ padding: "1px 8px", fontSize: 9, background: th.accent, color: "#fff", border: "none", borderRadius: 4, cursor: "pointer", fontWeight: 600 }}>Clear All</button>
                         </div>
                       )}
                       <div style={{ display: "flex", gap: 6, marginLeft: "auto" }}>
-                        <button onClick={copyAll} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}
+                        <button onClick={copyAll} style={{ padding: "3px 10px", fontSize: 10, background: th.btnBg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 4, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}
                           onMouseEnter={(ev) => { ev.currentTarget.style.background = th.accent + "22"; }} onMouseLeave={(ev) => { ev.currentTarget.style.background = th.btnBg; }}>
                           {checkedCount > 0 ? `Copy Selected (${checkedCount})` : `Copy All (${sortedEdges.length})`}
                         </button>
@@ -4194,7 +4194,7 @@ export default function LateralMovementModal() {
                               <input type="checkbox" checked={allChecked} onChange={toggleAllLm} style={{ width: 13, height: 13, cursor: "pointer", accentColor: th.accent }} />
                             </th>
                             {lmHeaders.map((h) => (
-                              <th key={h} style={{ position: "sticky", top: 0, width: lmColWidths[h] || lmDefWidths[h], minWidth: 40, background: th.headerBg || th.panelBg, color: lmSortCol === h ? th.text : th.accent, padding: "6px 8px", textAlign: "left", fontSize: 9, borderBottom: `1px solid ${th.border}`, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap", overflow: "hidden", boxSizing: "border-box", userSelect: "none", zIndex: 2 }}>
+                              <th key={h} style={{ position: "sticky", top: 0, width: lmColWidths[h] || lmDefWidths[h], minWidth: 40, background: th.headerBg || th.panelBg, color: lmSortCol === h ? th.text : th.accent, padding: "6px 8px", textAlign: "left", fontSize: 9, borderBottom: `1px solid ${th.border}`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap", overflow: "hidden", boxSizing: "border-box", userSelect: "none", zIndex: 2 }}>
                                 <div style={{ display: "flex", alignItems: "center", gap: 3, position: "relative" }}>
                                   <span onClick={() => toggleSort(h)} style={{ cursor: "pointer", overflow: "hidden", textOverflow: "ellipsis" }}>{h}</span>
                                   {lmSortCol === h && <span style={{ fontSize: 7, color: th.accent }}>{lmSortDir === "asc" ? "\u25B2" : "\u25BC"}</span>}
@@ -4222,13 +4222,13 @@ export default function LateralMovementModal() {
                                   {/* Score */}
                                   <td style={{ padding: "4px 8px", textAlign: "center", fontWeight: 700, fontSize: 11, color: eSc >= 30 ? th.sev.critical : eSc >= 15 ? th.sev.high : th.textMuted }}>{eSc}</td>
                                   {/* Source */}
-                                  <td style={{ padding: "4px 8px", color: isSusHost(e.source) ? th.sev.high : th.text, fontWeight: isSusHost(e.source) ? 600 : 400, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.source}{isSusHost(e.source) && <span title="Suspicious hostname" style={{ marginLeft: 4, fontSize: 9 }}>&#9888;</span>}{e.sourceLabel && e.sourceLabel !== "host" && <span style={{ marginLeft: 4, fontSize: 7, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{e.sourceLabel}</span>}</td>
+                                  <td style={{ padding: "4px 8px", color: isSusHost(e.source) ? th.sev.high : th.text, fontWeight: isSusHost(e.source) ? 600 : 400, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.source}{isSusHost(e.source) && <span title="Suspicious hostname" style={{ marginLeft: 4, fontSize: 9 }}>&#9888;</span>}{e.sourceLabel && e.sourceLabel !== "host" && <span style={{ marginLeft: 4, fontSize: 7, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{e.sourceLabel}</span>}</td>
                                   {/* Target */}
                                   <td style={{ padding: "4px 8px", color: isSusHost(e.target) ? th.sev.high : th.text, fontWeight: isSusHost(e.target) ? 600 : 400, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.target}{isSusHost(e.target) && <span title="Suspicious hostname" style={{ marginLeft: 4, fontSize: 9 }}>&#9888;</span>}</td>
                                   {/* Technique */}
                                   <td style={{ padding: "4px 8px" }}>
-                                    <span style={{ padding: "2px 6px", background: eTc.bg, color: eTc.color, borderRadius: 4, fontSize: 8, fontWeight: 600, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap" }}>{e.technique || "Unknown"}</span>
-                                    {(e.otherTechniques || []).length > 0 && <span title={(e.otherTechniques || []).join(", ")} style={{ marginLeft: 3, fontSize: 7, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>+{e.otherTechniques.length}</span>}
+                                    <span style={{ padding: "2px 6px", background: eTc.bg, color: eTc.color, borderRadius: 4, fontSize: 8, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap" }}>{e.technique || "Unknown"}</span>
+                                    {(e.otherTechniques || []).length > 0 && <span title={(e.otherTechniques || []).join(", ")} style={{ marginLeft: 3, fontSize: 7, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>+{e.otherTechniques.length}</span>}
                                   </td>
                                   {/* Users */}
                                   <td style={{ padding: "4px 8px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: th.textDim }}>{e.users.join(", ")}</td>
@@ -4242,7 +4242,7 @@ export default function LateralMovementModal() {
                                   <td style={{ padding: "4px 6px" }}>
                                     <div style={{ display: "flex", gap: 3, flexWrap: "wrap" }}>
                                       {(e.flags || []).slice(0, 4).map((f, fi) => (
-                                        <span key={fi} style={{ padding: "1px 5px", background: f.startsWith("Finding:") ? th.sev.critical + "12" : `${th.accent}11`, color: f.startsWith("Finding:") ? th.sev.critical : th.textDim, borderRadius: 3, fontSize: 7, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap" }}>{f}</span>
+                                        <span key={fi} style={{ padding: "1px 5px", background: f.startsWith("Finding:") ? th.sev.critical + "12" : `${th.accent}11`, color: f.startsWith("Finding:") ? th.sev.critical : th.textDim, borderRadius: 3, fontSize: 7, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap" }}>{f}</span>
                                       ))}
                                       {(e.flags || []).length > 4 && <span style={{ fontSize: 7, color: th.textMuted }}>+{e.flags.length - 4}</span>}
                                     </div>
@@ -4254,9 +4254,9 @@ export default function LateralMovementModal() {
                                       <div style={{ display: "flex", gap: 24, marginTop: 8 }}>
                                         {/* Left: Episodes */}
                                         <div style={{ flex: 1, minWidth: 0 }}>
-                                          <div style={{ fontWeight: 600, color: th.text, fontSize: 10, fontFamily: "-apple-system, sans-serif", marginBottom: 6 }}>Episodes ({(e.episodes || []).length})</div>
+                                          <div style={{ fontWeight: 600, color: th.text, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 6 }}>Episodes ({(e.episodes || []).length})</div>
                                           {(e.episodes || []).length === 0 ? (
-                                            <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>No episode data</div>
+                                            <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>No episode data</div>
                                           ) : (
                                             <div style={{ maxHeight: 180, overflowY: "auto" }}>
                                               {(e.episodes || []).map((ep, epi) => {
@@ -4268,9 +4268,9 @@ export default function LateralMovementModal() {
                                                 return (
                                                   <div key={epi} style={{ display: "flex", alignItems: "center", gap: 6, padding: "3px 0", fontSize: 9, fontFamily: "monospace", color: th.textDim, borderBottom: epi < e.episodes.length - 1 ? `1px solid ${th.border}15` : "none" }}>
                                                     <span style={{ color: th.textMuted, fontSize: 8, minWidth: 16 }}>#{epi + 1}</span>
-                                                    <span style={{ padding: "0 4px", background: phaseBg, color: phaseColor, borderRadius: 2, fontSize: 7, fontWeight: 700, fontFamily: "-apple-system, sans-serif", minWidth: 32, textAlign: "center" }}>{phaseLabel}</span>
+                                                    <span style={{ padding: "0 4px", background: phaseBg, color: phaseColor, borderRadius: 2, fontSize: 7, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', minWidth: 32, textAlign: "center" }}>{phaseLabel}</span>
                                                     <span style={{ fontWeight: 600, color: th.text }}>{ep.user}</span>
-                                                    <span style={{ padding: "0 4px", background: tfColor + "15", color: tfColor, borderRadius: 2, fontSize: 7, fontFamily: "-apple-system, sans-serif" }}>{techFam}</span>
+                                                    <span style={{ padding: "0 4px", background: tfColor + "15", color: tfColor, borderRadius: 2, fontSize: 7, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{techFam}</span>
                                                     <span>{ep.count} evt{ep.count !== 1 ? "s" : ""}</span>
                                                     <span style={{ color: th.textMuted }}>{(ep.firstTs || "").slice(11, 19)}{ep.lastTs && ep.lastTs !== ep.firstTs ? `\u2013${(ep.lastTs || "").slice(11, 19)}` : ""}</span>
                                                   </div>
@@ -4280,7 +4280,7 @@ export default function LateralMovementModal() {
                                           )}
                                         </div>
                                         {/* Right: Edge Summary */}
-                                        <div style={{ width: 240, flexShrink: 0, fontSize: 9, fontFamily: "-apple-system, sans-serif", color: th.textDim }}>
+                                        <div style={{ width: 240, flexShrink: 0, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: th.textDim }}>
                                           <div style={{ fontWeight: 600, color: th.text, fontSize: 10, marginBottom: 6 }}>Edge Details</div>
                                           <div style={{ display: "flex", gap: 4, marginBottom: 2 }}><span style={{ color: th.textMuted, width: 90 }}>Source type</span><span>{e.sourceLabel || "host"}</span></div>
                                           {(e.otherTechniques || []).length > 0 && <div style={{ display: "flex", gap: 4, marginBottom: 2 }}><span style={{ color: th.textMuted, width: 90 }}>Also seen</span><span>{e.otherTechniques.join(", ")}</span></div>}
@@ -4421,7 +4421,7 @@ export default function LateralMovementModal() {
           )}
           {phase === "loading" && (
             <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
-              <span style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>{Math.round(modal.lmProgress || 0)}% complete</span>
+              <span style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{Math.round(modal.lmProgress || 0)}% complete</span>
               <button onClick={() => setModal((p) => ({ ...p, phase: "config", loading: false, lmProgress: 0, _cancelled: true }))} style={{ ...ms.bs, borderRadius: 8 }}>Cancel</button>
             </div>
           )}

@@ -322,7 +322,7 @@ export default function SigmaRuleModal() {
         ? "rules stale/missing"
         : "rule freshness unknown";
     return (
-      <div style={{ marginBottom: 8, padding: "8px 10px", borderRadius: 8, border: `1px solid ${color}44`, background: `${color}10`, fontFamily: "-apple-system, sans-serif" }}>
+      <div style={{ marginBottom: 8, padding: "8px 10px", borderRadius: 8, border: `1px solid ${color}44`, background: `${color}10`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: hasIssues ? 6 : 0, fontSize: 10, color: th.textDim, flexWrap: "wrap" }}>
           <strong style={{ color }}>{errors.length > 0 ? "Scan setup blocked" : warnings.length > 0 ? "Scan setup warnings" : "Scan setup ready"}</strong>
           {summary.presetName && <span title={summary.presetSummary || summary.presetName}>Preset: {summary.presetName}</span>}
@@ -371,7 +371,7 @@ export default function SigmaRuleModal() {
             cursor: "pointer",
             background: active ? `${accent}18` : th.panelBg,
             border: `1px solid ${active ? accent + "66" : th.border + "44"}`,
-            fontFamily: "-apple-system,sans-serif",
+            fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif",
             minWidth: 0,
           }}
         >
@@ -500,7 +500,7 @@ export default function SigmaRuleModal() {
     return (
       <div style={{ ...ms.fg, padding: "8px 10px", borderRadius: 8, border: `1px solid ${color}44`, background: `${color}0d` }}>
         <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: "3px 8px", marginBottom: 6 }}>
-          <span style={{ color, fontSize: 11, fontWeight: 800, fontFamily: "-apple-system,sans-serif", flexShrink: 0 }}>{issues.length ? "Scan needs attention" : warnings.length ? "Scan ready with warnings" : "Scan ready"}</span>
+          <span style={{ color, fontSize: 11, fontWeight: 800, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", flexShrink: 0 }}>{issues.length ? "Scan needs attention" : warnings.length ? "Scan ready with warnings" : "Scan ready"}</span>
           {modal.activeScanPresetName && <span style={{ color: th.textMuted, fontSize: 9, fontFamily: "'SF Mono',Menlo,monospace", minWidth: 0, ...wrapTextStyle }}>{modal.activeScanPresetName}</span>}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: "8px 12px", alignItems: "start" }}>
@@ -548,7 +548,7 @@ export default function SigmaRuleModal() {
                 border: `1px solid ${active ? th.accent + "66" : complete ? th.sev.clean + "44" : th.border + "33"}`,
                 background: active ? `${th.accent}16` : complete ? th.sev.clean + "0d" : th.panelBg,
                 color,
-                fontFamily: "-apple-system,sans-serif",
+                fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif",
               }}
             >
               <span style={{ width: 16, height: 16, borderRadius: 999, border: `1px solid ${color}88`, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 800, flexShrink: 0 }}>
@@ -569,7 +569,7 @@ export default function SigmaRuleModal() {
     const managementPanel = (
       <div style={{ border: `1px solid ${th.border}66`, borderRadius: 8, background: `${th.panelBg}66`, padding: "9px 10px", marginBottom: 10 }}>
         {modal.scanHistoryNotice && (
-          <div style={{ marginBottom: 8, padding: "5px 8px", borderRadius: 6, border: `1px solid ${th.sev.clean}44`, background: th.sev.clean + "12", color: th.sev.clean, fontSize: 10, fontFamily: "-apple-system,sans-serif" }}>
+          <div style={{ marginBottom: 8, padding: "5px 8px", borderRadius: 6, border: `1px solid ${th.sev.clean}44`, background: th.sev.clean + "12", color: th.sev.clean, fontSize: 10, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>
             {modal.scanHistoryNotice}
           </div>
         )}
@@ -582,7 +582,7 @@ export default function SigmaRuleModal() {
             <div style={{ color: th.textMuted, fontSize: 8, textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.04em" }}>Result store size</div>
             <div style={{ color: th.text, fontSize: 12, fontWeight: 800 }}>{formatBytes(totalStoreBytes || 0)}</div>
           </div>
-          <label style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: "auto", color: th.textDim, fontSize: 10, fontFamily: "-apple-system,sans-serif" }}>
+          <label style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: "auto", color: th.textDim, fontSize: 10, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>
             Keep
             <input
               type="number"
@@ -604,7 +604,7 @@ export default function SigmaRuleModal() {
             Clear All History
           </button>
         </div>
-        <div style={{ color: th.textMuted, fontSize: 9, marginTop: 6, fontFamily: "-apple-system,sans-serif" }}>
+        <div style={{ color: th.textMuted, fontSize: 9, marginTop: 6, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" }}>
           Set retention to 0 to keep scan history until manual deletion or the 200-record cap.
         </div>
       </div>
@@ -667,7 +667,7 @@ export default function SigmaRuleModal() {
               <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 4, flexWrap: "wrap" }}>
-                    <span style={{ fontSize: 12, color: th.text, fontWeight: 700, fontFamily: "-apple-system, sans-serif" }}>{record.scanType === "evtx-dir" ? "EVTX Folder Scan" : record.scanType === "kape-output" ? "EvtxECmd Output Scan" : "Current Timeline Tab Scan"}</span>
+                    <span style={{ fontSize: 12, color: th.text, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{record.scanType === "evtx-dir" ? "EVTX Folder Scan" : record.scanType === "kape-output" ? "EvtxECmd Output Scan" : "Current Timeline Tab Scan"}</span>
                     <span style={{ fontSize: 9, padding: "1px 6px", borderRadius: 3, background: `${engineColor}18`, color: engineColor, border: `1px solid ${engineColor}33` }}>{record.engine || "Sigma"}</span>
                     {record.hayabusaVersion && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{record.hayabusaVersion}</span>}
                     {record.hayabusaRuleCount > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{formatNumber(record.hayabusaRuleCount)} rules</span>}
@@ -676,7 +676,7 @@ export default function SigmaRuleModal() {
                   <div style={{ fontSize: 10, color: th.textDim, fontFamily: "'SF Mono',Menlo,monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", marginBottom: 6 }} title={record.targetPath || record.targetName}>
                     {compactPath(record.targetPath || record.targetName)}
                   </div>
-                  <div style={{ display: "flex", gap: 5, flexWrap: "wrap", fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                  <div style={{ display: "flex", gap: 5, flexWrap: "wrap", fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     {stats.map(([value, label]) => (
                       <span key={label} style={{ padding: "2px 6px", borderRadius: 6, border: `1px solid ${th.border}44`, background: `${th.panelBg}66` }}>
                         <strong style={{ color: th.text }}>{value}</strong> {label}
@@ -794,7 +794,7 @@ export default function SigmaRuleModal() {
       <div data-modal-box onClick={(e) => e.stopPropagation()} style={{ WebkitAppRegion: "no-drag", background: th.modalBg, border: `1px solid ${th.modalBorder}`, borderRadius: 12, padding: 0, width: size.w, maxWidth: pos.x != null ? "none" : "94vw", height: size.h || undefined, maxHeight: pos.x != null ? "none" : "88vh", display: "flex", flexDirection: "column", boxShadow: "0 24px 48px rgba(0,0,0,0.5)", position: pos.x != null ? "absolute" : "relative", left: pos.x != null ? pos.x : undefined, top: pos.y != null ? pos.y : undefined }}>
         {/* Header — draggable (double-click to reset position) */}
         <div onMouseDown={onDragStart} onDoubleClick={() => { setPos({ x: null, y: null }); setSize({ w: 660, h: null }); }} style={{ padding: "16px 20px 12px", borderBottom: `1px solid ${th.border}`, display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "move", userSelect: "none" }}>
-          <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Sigma Scan</h3>
+          <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Sigma Scan</h3>
           <button onClick={handleCloseModal} aria-label="Close" style={{ background: "none", border: "none", color: th.textDim, cursor: "pointer", fontSize: 16, padding: 4 }}>&times;</button>
         </div>
 

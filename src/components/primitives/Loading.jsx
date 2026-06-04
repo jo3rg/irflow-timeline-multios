@@ -28,7 +28,7 @@ export default function Loading({
     return (
       <span style={{
         display: "inline-flex", alignItems: "center", gap: 6,
-        color: th.textDim, fontSize: 11, fontFamily: "-apple-system, sans-serif",
+        color: th.textDim, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif',
       }}>
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={tone} strokeWidth="2.5"
           style={{ animation: "tle-spin 0.8s linear infinite", flexShrink: 0 }}>
@@ -51,7 +51,7 @@ export default function Loading({
       </svg>
       <span style={{
         color: th.textMuted, fontSize: 11,
-        fontFamily: "-apple-system, sans-serif",
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif',
       }}>{label}</span>
     </div>
   );

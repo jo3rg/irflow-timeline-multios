@@ -32,7 +32,7 @@ export default function SigmaScanProgress() {
                 {/* Progress bar */}
                 <div style={{ marginBottom: 14, maxWidth: 480, margin: "0 auto 14px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4, gap: 8 }}>
-                    <span style={{ fontSize: 11, color: th.text, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>
+                    <span style={{ fontSize: 11, color: th.text, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {isPreparing ? "Preparing..." : isHayabusaRunning ? "Hayabusa scanning EVTX files..." : isHayabusaDone ? "Hayabusa scan complete" : isParsingResults ? "Parsing Hayabusa results..." : isSqlScan ? "Evaluating Sigma rules..." : progress?.phase === "done" ? "Done" : "Scanning..."}
                     </span>
                     <span style={{ display: "flex", gap: 10, alignItems: "center" }}>
@@ -83,7 +83,7 @@ export default function SigmaScanProgress() {
                         ].map((s, i) => (
                           <div key={i} style={{ textAlign: "center" }}>
                             <div style={{ fontSize: 20, fontWeight: 700, color: s.color, fontFamily: "'SF Mono',Menlo,monospace" }}>{s.value}</div>
-                            <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif", marginTop: 2 }}>{s.label}</div>
+                            <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 2 }}>{s.label}</div>
                           </div>
                         ))}
                       </div>
@@ -104,7 +104,7 @@ export default function SigmaScanProgress() {
                           return (
                             <span key={s.id} style={{
                               padding: "2px 8px", borderRadius: 4, fontSize: 9, fontWeight: isCurrent ? 700 : 400,
-                              fontFamily: "-apple-system, sans-serif",
+                              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif',
                               background: isCurrent ? `${th.accent}20` : isDone ? `${th.sev.clean}15` : `${th.border}22`,
                               color: isCurrent ? th.accent : isDone ? th.sev.clean : th.textMuted,
                               border: `1px solid ${isCurrent ? th.accent + "44" : isDone ? th.sev.clean + "33" : th.border + "22"}`,
@@ -129,14 +129,14 @@ export default function SigmaScanProgress() {
                     ].map((s, i) => (
                       <div key={i} style={{ textAlign: "center" }}>
                         <div style={{ fontSize: 18, fontWeight: 700, color: s.color, fontFamily: "'SF Mono',Menlo,monospace" }}>{s.value}</div>
-                        <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif", marginTop: 2 }}>{s.label}</div>
+                        <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 2 }}>{s.label}</div>
                       </div>
                     ))}
                   </div>
                 )}
 
                 {/* Status text */}
-                <div style={{ textAlign: "center", fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ textAlign: "center", fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   {progress?.text || (progress?.phase === "done" ? "Finalizing results..." : isSqlScan ? `Evaluating ${formatNumber(progress?.totalRules || 0)} rules across ${formatNumber(progress?.totalGroups || 0)} logsource groups` : "Initializing...")}
                 </div>
               </div>

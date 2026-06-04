@@ -89,7 +89,7 @@ export default function ToastContainer() {
                   style={{
                     marginTop: 8, background: `${color}1f`, border: `1px solid ${color}66`,
                     color, cursor: "pointer", fontSize: 11, fontWeight: 600,
-                    padding: "3px 10px", borderRadius: 5, fontFamily: "-apple-system, sans-serif",
+                    padding: "3px 10px", borderRadius: 5, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif',
                   }}
                 >
                   {t.actionLabel}

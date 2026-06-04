@@ -188,8 +188,8 @@ export default function HeatmapModal() {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="1.8" strokeLinecap="round"><rect x="3" y="3" width="7" height="7" rx="1" fill={th.accent + "44"}/><rect x="14" y="3" width="7" height="7" rx="1" fill={th.accent + "22"}/><rect x="3" y="14" width="7" height="7" rx="1" fill={th.accent + "66"}/><rect x="14" y="14" width="7" height="7" rx="1" fill={th.accent + "88"}/></svg>
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.01em" }}>File Activity Heatmap</h3>
-              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>Visualize file creation and modification patterns over time</p>
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.01em" }}>File Activity Heatmap</h3>
+              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Visualize file creation and modification patterns over time</p>
             </div>
           </div>
           <button onClick={() => setModal(null)} style={{ background: "none", border: "none", color: th.textMuted, fontSize: 18, cursor: "pointer", padding: "4px 8px", lineHeight: 1 }}>{"\u2715"}</button>
@@ -207,11 +207,11 @@ export default function HeatmapModal() {
                   <div style={{ width: 20, height: 20, border: `2px solid ${th.accent}`, borderTopColor: "transparent", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, width: 300 }}>
-                  <span style={{ color: th.textDim, fontSize: 13, fontFamily: "-apple-system, sans-serif" }}>{detail}</span>
+                  <span style={{ color: th.textDim, fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{detail}</span>
                   <div style={{ width: "100%", height: 6, borderRadius: 3, background: th.border + "44", overflow: "hidden" }}>
                     <div style={{ height: "100%", borderRadius: 3, background: `linear-gradient(90deg, ${th.accent}, ${th.accent}cc)`, width: `${pct}%`, transition: "width var(--m-slow) ease" }} />
                   </div>
-                  <span style={{ color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>{pct}%</span>
+                  <span style={{ color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{pct}%</span>
                 </div>
               </div>
             );
@@ -319,12 +319,12 @@ export default function HeatmapModal() {
                       <span title="Activity is bucketed on $STANDARD_INFORMATION ($SI / 0x10) timestamps, which are user-settable and can be timestomped. Corroborate with $FN (Timestomping Detector) and the USN journal." style={{ padding: "2px 9px", borderRadius: 999, fontSize: 9, fontWeight: 600, letterSpacing: "0.03em", color: th.textMuted, background: `${th.border}22`, border: `1px solid ${th.border}33`, cursor: "help" }}>$SI-derived</span>
                       {v.severityScore > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>score {v.severityScore}/100</span>}
                     </div>
-                    <div style={{ fontSize: 12, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4, marginBottom: 6 }}>{v.headline}</div>
-                    <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", lineHeight: 1.5 }}>{v.narrative}</div>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4, marginBottom: 6 }}>{v.headline}</div>
+                    <div style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.5 }}>{v.narrative}</div>
                     {(v.factors?.length ?? 0) > 0 && (
                       <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", gap: 6 }}>
                         {v.factors.map((f, i) => (
-                          <span key={i} title={f.detail} style={{ padding: "3px 8px", borderRadius: 8, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif", color: f.severity === "high" ? th.danger : f.severity === "medium" ? th.warning : th.textDim, background: `${th.border}22`, border: `1px solid ${th.border}33`, cursor: "help" }}>{f.label}</span>
+                          <span key={i} title={f.detail} style={{ padding: "3px 8px", borderRadius: 8, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: f.severity === "high" ? th.danger : f.severity === "medium" ? th.warning : th.textDim, background: `${th.border}22`, border: `1px solid ${th.border}33`, cursor: "help" }}>{f.label}</span>
                         ))}
                       </div>
                     )}
@@ -343,22 +343,22 @@ export default function HeatmapModal() {
               {/* Summary cards */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10, marginBottom: 16 }}>
                 <div style={{ padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 10, color: th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>File Creations</div>
-                  <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{(d.totalCreated || 0).toLocaleString()}</div>
-                  {d.peakCreated && <div style={{ fontSize: 10, color: th.textMuted, marginTop: 3, fontFamily: "-apple-system, sans-serif" }}>Peak: {d.peakCreated.bucket} ({d.peakCreated.count.toLocaleString()})</div>}
+                  <div style={{ fontSize: 10, color: th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>File Creations</div>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(d.totalCreated || 0).toLocaleString()}</div>
+                  {d.peakCreated && <div style={{ fontSize: 10, color: th.textMuted, marginTop: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Peak: {d.peakCreated.bucket} ({d.peakCreated.count.toLocaleString()})</div>}
                 </div>
                 <div style={{ padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 10, color: "#6cb6ff", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>File Modifications</div>
-                  <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{(d.totalModified || 0).toLocaleString()}</div>
-                  {d.peakModified && <div style={{ fontSize: 10, color: th.textMuted, marginTop: 3, fontFamily: "-apple-system, sans-serif" }}>Peak: {d.peakModified.bucket} ({d.peakModified.count.toLocaleString()})</div>}
+                  <div style={{ fontSize: 10, color: "#6cb6ff", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>File Modifications</div>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(d.totalModified || 0).toLocaleString()}</div>
+                  {d.peakModified && <div style={{ fontSize: 10, color: th.textMuted, marginTop: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Peak: {d.peakModified.bucket} ({d.peakModified.count.toLocaleString()})</div>}
                 </div>
                 <div style={{ padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 10, color: th.textDim, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Full Span</div>
+                  <div style={{ fontSize: 10, color: th.textDim, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Full Span</div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: th.text, fontFamily: "'SF Mono',Menlo,monospace" }}>{(d.timeRange?.earliest || "").slice(0, 10)}</div>
                   <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2 }}>to {(d.timeRange?.latest || "").slice(0, 10)} ({d.bucketSize} buckets)</div>
                 </div>
                 <div style={{ padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 10, color: th.warning, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Investigation Focus</div>
+                  <div style={{ fontSize: 10, color: th.warning, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Investigation Focus</div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: th.text, fontFamily: "'SF Mono',Menlo,monospace" }}>{(d.timeRange?.focusEarliest || d.timeRange?.earliest || "").slice(0, 10)}</div>
                   <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2 }}>to {(d.timeRange?.focusLatest || d.timeRange?.latest || "").slice(0, 10)} ({(d.suspiciousWindows || []).length} suspicious windows)</div>
                 </div>
@@ -367,18 +367,18 @@ export default function HeatmapModal() {
               {/* Activity Timeline Chart */}
               <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, padding: "14px", marginBottom: 16 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                  <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Activity Timeline</span>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Activity Timeline</span>
                   <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                     {(d.timeRange?.focusEarliest && d.timeRange?.focusLatest) && (
                       <div style={{ display: "flex", gap: 4 }}>
                         {["focus", "full"].map((m) => (
-                          <button key={m} onClick={() => setModal((p) => p ? { ...p, hmRangeMode: m } : p)} style={{ padding: "3px 9px", fontSize: 10, fontWeight: 600, borderRadius: 6, border: `1px solid ${rangeMode === m ? (th.warning) : th.border}44`, background: rangeMode === m ? `${th.warning}22` : "transparent", color: rangeMode === m ? (th.warning) : th.textMuted, cursor: "pointer", fontFamily: "-apple-system, sans-serif", textTransform: "capitalize" }}>{m}</button>
+                          <button key={m} onClick={() => setModal((p) => p ? { ...p, hmRangeMode: m } : p)} style={{ padding: "3px 9px", fontSize: 10, fontWeight: 600, borderRadius: 6, border: `1px solid ${rangeMode === m ? (th.warning) : th.border}44`, background: rangeMode === m ? `${th.warning}22` : "transparent", color: rangeMode === m ? (th.warning) : th.textMuted, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "capitalize" }}>{m}</button>
                         ))}
                       </div>
                     )}
                     <div style={{ display: "flex", gap: 4 }}>
                     {["created", "modified", "both"].map((m) => (
-                      <button key={m} onClick={() => setModal((p) => p ? { ...p, hmView: m } : p)} style={{ padding: "3px 10px", fontSize: 10, fontWeight: 600, borderRadius: 6, border: `1px solid ${viewMode === m ? th.accent : th.border}44`, background: viewMode === m ? `${th.accent}22` : "transparent", color: viewMode === m ? th.accent : th.textMuted, cursor: "pointer", fontFamily: "-apple-system, sans-serif", textTransform: "capitalize" }}>{m}</button>
+                      <button key={m} onClick={() => setModal((p) => p ? { ...p, hmView: m } : p)} style={{ padding: "3px 10px", fontSize: 10, fontWeight: 600, borderRadius: 6, border: `1px solid ${viewMode === m ? th.accent : th.border}44`, background: viewMode === m ? `${th.accent}22` : "transparent", color: viewMode === m ? th.accent : th.textMuted, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "capitalize" }}>{m}</button>
                     ))}
                     </div>
                   </div>
@@ -431,7 +431,7 @@ export default function HeatmapModal() {
                           </g>
                         );
                       })}
-                      <text x={chartW - 5} y={chartH + 15} fill={th.textMuted + "88"} fontSize="7" fontFamily="-apple-system,sans-serif" textAnchor="end">UTC</text>
+                      <text x={chartW - 5} y={chartH + 15} fill={th.textMuted + "88"} fontSize="7" fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" textAnchor="end">UTC</text>
                     </svg>
                   );
                 })()}
@@ -440,7 +440,7 @@ export default function HeatmapModal() {
               {/* Day-of-Week x Hour Heatmap */}
               <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, padding: "14px", marginBottom: 16 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                  <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Day-of-Week x Hour {viewMode === "both" ? "Combined" : viewMode === "modified" ? "Modification" : "Creation"} Activity <span style={{ fontSize: 9, fontWeight: 500, color: th.textMuted }}>(UTC)</span></span>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Day-of-Week x Hour {viewMode === "both" ? "Combined" : viewMode === "modified" ? "Modification" : "Creation"} Activity <span style={{ fontSize: 9, fontWeight: 500, color: th.textMuted }}>(UTC)</span></span>
                   {availableMonths.length > 1 && (
                     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                       <button onClick={() => setModal((p) => p ? { ...p, hmMonth: "all" } : p)} style={{ padding: "3px 8px", fontSize: 9, fontWeight: 600, borderRadius: 6, border: `1px solid ${hmMonth === "all" ? th.accent : th.border}44`, background: hmMonth === "all" ? `${th.accent}22` : "transparent", color: hmMonth === "all" ? th.accent : th.textMuted, cursor: "pointer", fontFamily: "'SF Mono',Menlo,monospace" }}>All</button>
@@ -460,7 +460,7 @@ export default function HeatmapModal() {
                   </div>
                   {matrix.map((row, dow) => (
                     <div key={dow} style={{ display: "flex", alignItems: "center", gap: 2 }}>
-                      <div style={{ width: 36, fontSize: 10, color: th.textDim, fontWeight: 500, textAlign: "right", paddingRight: 4, fontFamily: "-apple-system, sans-serif" }}>{dayLabels[dow]}</div>
+                      <div style={{ width: 36, fontSize: 10, color: th.textDim, fontWeight: 500, textAlign: "right", paddingRight: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{dayLabels[dow]}</div>
                       {row.map((count, hour) => {
                         const intensity = maxCell > 0 ? count / maxCell : 0;
                         const isWeekend = dow === 0 || dow === 6;
@@ -477,12 +477,12 @@ export default function HeatmapModal() {
                     </div>
                   ))}
                 </div>
-                <div style={{ marginTop: 8, display: "flex", gap: 16, flexWrap: "wrap", fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ marginTop: 8, display: "flex", gap: 16, flexWrap: "wrap", fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   <span style={{ display: "flex", alignItems: "center", gap: 4 }}><div style={{ width: 10, height: 10, borderRadius: 2, background: `${th.accent}66` }} /> Normal activity</span>
                   <span style={{ display: "flex", alignItems: "center", gap: 4 }}><div style={{ width: 10, height: 10, borderRadius: 2, background: `${th.danger}66` }} /> Weekend / off-hours concentration</span>
                   {selWinDow !== null && <span style={{ display: "flex", alignItems: "center", gap: 4 }}><div style={{ width: 10, height: 10, borderRadius: 2, background: "transparent", outline: `2px solid ${th.accent}`, outlineOffset: -1 }} /> Selected window&rsquo;s slot</span>}
                 </div>
-                <div style={{ marginTop: 6, fontSize: 9, color: th.textMuted, lineHeight: 1.45, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ marginTop: 6, fontSize: 9, color: th.textMuted, lineHeight: 1.45, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   This matrix shows the <strong style={{ color: th.textDim }}>recurring</strong> day-of-week × hour-of-day pattern (a cell aggregates every matching hour across the range). Red = a statistical outlier <em>among matrix cells</em> — a coarse heat indicator, <strong style={{ color: th.textDim }}>distinct</strong> from the per-time-bucket “Suspicious Windows” ranking below.
                   {isDaily && <> Timeline &amp; suspicious windows are <strong style={{ color: th.textDim }}>day-resolution</strong> (span &gt; 90 days), so off-hours timing is not scored for windows even though this matrix keeps hour resolution.</>}
                 </div>
@@ -493,8 +493,8 @@ export default function HeatmapModal() {
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, padding: "14px", marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 10 }}>
                     <div>
-                      <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Suspicious Windows</div>
-                      <div style={{ marginTop: 3, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Ranked by statistical burst score, off-hours/weekend timing, risky extension ratio, and deletion rate.</div>
+                      <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Suspicious Windows</div>
+                      <div style={{ marginTop: 3, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Ranked by statistical burst score, off-hours/weekend timing, risky extension ratio, and deletion rate.</div>
                     </div>
                     <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>{suspiciousWindows.length} ranked {viewMode === "both" ? "windows" : `${viewMode} windows`}</div>
                   </div>
@@ -508,14 +508,14 @@ export default function HeatmapModal() {
                             style={{ width: "100%", textAlign: "left", padding: "10px 12px", borderRadius: 10, border: `1px solid ${active ? (th.warning) : `${th.border}33`}`, background: active ? `${th.warning}14` : `${th.border}10`, cursor: "pointer", transition: "all var(--m-fast)" }}>
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                               <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-                                <span style={{ fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: win.mode === "modified" ? "#6cb6ff" : th.accent, fontFamily: "-apple-system, sans-serif" }}>{win.mode}</span>
+                                <span style={{ fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: win.mode === "modified" ? "#6cb6ff" : th.accent, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{win.mode}</span>
                                 <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "'SF Mono',Menlo,monospace", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{win.bucket}</span>
                               </div>
                               <span style={{ fontSize: 10, fontWeight: 700, color: th.warning, fontFamily: "'SF Mono',Menlo,monospace" }}>score {win.score.toFixed(2)}</span>
                             </div>
                             <div style={{ marginTop: 5, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                              <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{win.count.toLocaleString()} files</span>
-                              <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>{notes.join(" \u2022 ") || "volume spike"}</span>
+                              <span style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{win.count.toLocaleString()} files</span>
+                              <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{notes.join(" \u2022 ") || "volume spike"}</span>
                             </div>
                           </button>
                         );
@@ -525,11 +525,11 @@ export default function HeatmapModal() {
                       {selectedWindow ? (<>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
                           <div>
-                            <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: selectedWindow.mode === "modified" ? "#6cb6ff" : th.accent, fontFamily: "-apple-system, sans-serif" }}>{selectedWindow.mode} window</div>
+                            <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: selectedWindow.mode === "modified" ? "#6cb6ff" : th.accent, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{selectedWindow.mode} window</div>
                             <div style={{ marginTop: 3, fontSize: 13, fontWeight: 700, color: th.text, fontFamily: "'SF Mono',Menlo,monospace" }}>{selectedWindow.bucket}</div>
                           </div>
                           <div style={{ textAlign: "right" }}>
-                            <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Suspicion score</div>
+                            <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Suspicion score</div>
                             <div style={{ fontSize: 18, fontWeight: 700, color: th.warning, fontFamily: "'SF Mono',Menlo,monospace" }}>{selectedWindow.score.toFixed(2)}</div>
                           </div>
                         </div>
@@ -540,15 +540,15 @@ export default function HeatmapModal() {
                           </div>
                           <div style={{ padding: "8px 9px", borderRadius: 8, background: `${th.panelBg}77`, border: `1px solid ${th.border}22` }}>
                             <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>{selectedWindow.mode === "modified" ? "Modification Count" : "Creation Count"}</div>
-                            <div style={{ fontSize: 14, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{selectedWindow.count.toLocaleString()}</div>
+                            <div style={{ fontSize: 14, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{selectedWindow.count.toLocaleString()}</div>
                           </div>
                           <div style={{ padding: "8px 9px", borderRadius: 8, background: `${th.panelBg}77`, border: `1px solid ${th.border}22` }}>
                             <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>Risky Extensions</div>
-                            <div style={{ fontSize: 14, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{(selectedWindow.riskyExtensionCount || 0).toLocaleString()}</div>
+                            <div style={{ fontSize: 14, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(selectedWindow.riskyExtensionCount || 0).toLocaleString()}</div>
                           </div>
                           <div title={"MFT records currently marked not-in-use (InUse='False') whose $SI timestamp falls in this window — NOT confirmed deletions during the window. The actual deletion time is recorded in the USN journal ($J), not the MFT."} style={{ padding: "8px 9px", borderRadius: 8, background: `${th.panelBg}77`, border: `1px solid ${th.border}22`, cursor: "help" }}>
                             <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>Freed Records {"ⓘ"}</div>
-                            <div style={{ fontSize: 14, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{(selectedWindow.deletedCount || 0).toLocaleString()}</div>
+                            <div style={{ fontSize: 14, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(selectedWindow.deletedCount || 0).toLocaleString()}</div>
                           </div>
                         </div>
                         {/* Tier 7: minute-level burst profile + transparent score decomposition */}
@@ -569,14 +569,14 @@ export default function HeatmapModal() {
                           return (
                             <div style={{ marginBottom: 10, padding: "8px 11px", borderRadius: 8, background: `${th.border}10`, border: `1px solid ${th.border}22` }}>
                               {mp && (
-                                <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", marginBottom: sb ? 7 : 0 }}>
+                                <div style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: sb ? 7 : 0 }}>
                                   <span style={{ color: forged ? th.textMuted : th.accent, fontWeight: 700 }}>{mp.peakPerMin.toLocaleString()}</span> files/min peak at <span style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>{mp.peakMinute}</span>{isDaily ? " (busiest minute within the day)" : " (minute bin)"} · active across {mp.activeMinutes.toLocaleString()} min{forged ? " — $SI-derived; these timings may be forged" : ""}
                                 </div>
                               )}
                               {sb && (<>
                                 <div style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>Score breakdown</div>
                                 <div style={{ fontSize: 10, color: th.text, fontFamily: "'SF Mono',Menlo,monospace", lineHeight: 1.5 }}>{sb.total} = {parts.join(" ")}</div>
-                                <div style={{ marginTop: 3, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", lineHeight: 1.45 }}>
+                                <div style={{ marginTop: 3, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.45 }}>
                                   baseline {sb.baseline} = {baseParts.join(" ")}{sb.churnFactor < 1 ? ` · × churn ${sb.churnFactor} → ${sb.baselineDamped}` : ""}. Admitted: {sb.admittedBy === "statistical-outlier" ? `statistical outlier (robust-Z ≥ ${sb.admissionThreshold})` : "high-volume bucket"}.
                                 </div>
                               </>)}
@@ -587,14 +587,14 @@ export default function HeatmapModal() {
                         {selectedWindow.timestompSuspected && (
                           <div style={{ marginBottom: 10, padding: "8px 11px", borderRadius: 8, background: `${th.danger}14`, border: `1px solid ${th.danger}44`, display: "flex", gap: 8, alignItems: "flex-start" }}>
                             <span style={{ color: th.danger, fontSize: 12, lineHeight: 1.3, flexShrink: 0 }}>{"⚠"}</span>
-                            <span style={{ fontSize: 10, lineHeight: 1.45, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>
+                            <span style={{ fontSize: 10, lineHeight: 1.45, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                               <strong style={{ color: th.danger }}>Possible timestomping in this window.</strong> {(selectedWindow.uSecZerosCount || 0).toLocaleString()} file{selectedWindow.uSecZerosCount === 1 ? "" : "s"} have zeroed sub-second $SI timestamps (a hallmark of timestomping tools){(selectedWindow.siFnCount || 0) > 0 ? `, and ${selectedWindow.siFnCount.toLocaleString()} have $SI earlier than $FN (SI<FN)` : ""}. Bulk copies from FAT/exFAT can also zero sub-seconds, so corroborate: run the Timestomping Detector ($SI vs $FN) from the menu and cross-check the USN journal.
                             </span>
                           </div>
                         )}
                         {/* Tier 6: explain the score down-weight whenever OS/servicing churn materially reduced it */}
                         {(selectedWindow.systemRatio || 0) >= 0.15 && (
-                          <div style={{ marginBottom: 10, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", lineHeight: 1.45 }}>
+                          <div style={{ marginBottom: 10, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.45 }}>
                             {Math.round((selectedWindow.systemRatio || 0) * 100)}% of files here are in OS/servicing-churn paths (e.g. Windows Update / WinSxS) — burst score down-weighted accordingly (risky/timestomp signals are not).
                           </div>
                         )}
@@ -617,12 +617,12 @@ export default function HeatmapModal() {
                               {cor.usn && (
                                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: cor.evtx ? 6 : 0 }}>
                                   {[["USN deletes", cor.usn.fileDelete], ["content writes", cor.usn.contentWrite], ["USN creates", cor.usn.fileCreate], ["renames", cor.usn.renameNew]].map(([k, v]) => (
-                                    <span key={k} style={{ fontSize: 9, color: th.textDim, padding: "3px 7px", borderRadius: 6, background: `${th.panelBg}88`, border: `1px solid ${th.border}22`, fontFamily: "-apple-system, sans-serif" }}>{(v || 0).toLocaleString()} {k}</span>
+                                    <span key={k} style={{ fontSize: 9, color: th.textDim, padding: "3px 7px", borderRadius: 6, background: `${th.panelBg}88`, border: `1px solid ${th.border}22`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(v || 0).toLocaleString()} {k}</span>
                                   ))}
                                 </div>
                               )}
                               {cor.evtx && (
-                                <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>
+                                <div style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                                   <span style={{ fontWeight: 700, color: cor.evtx.processCreations > 0 ? green : th.textMuted }}>{(cor.evtx.processCreations || 0).toLocaleString()}</span> process-creation event{cor.evtx.processCreations === 1 ? "" : "s"} (EVTX) in this window
                                   {(cor.evtx.sampleProcesses || []).length > 0 && (
                                     <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 2 }}>
@@ -636,14 +636,14 @@ export default function HeatmapModal() {
                             </div>
                           );
                         })() : ((d.correlation && (d.correlation.usnAvailable || d.correlation.evtxAvailable)) ? null : (
-                          <div style={{ marginBottom: 10, padding: "8px 11px", borderRadius: 8, background: `${th.border}0e`, border: `1px dashed ${th.border}33`, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", lineHeight: 1.45 }}>
+                          <div style={{ marginBottom: 10, padding: "8px 11px", borderRadius: 8, background: `${th.border}0e`, border: `1px dashed ${th.border}33`, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.45 }}>
                             Open the matching <strong style={{ color: th.textDim }}>USN journal ($J)</strong> or <strong style={{ color: th.textDim }}>EVTX</strong> tab to corroborate this $SI-derived window against forgery-resistant evidence.
                           </div>
                         ))}
                         {windowDetails.length > 0 && (
                           <div style={{ marginBottom: 10, display: "flex", flexWrap: "wrap", gap: 6 }}>
                             {windowDetails.map((note, idx) => (
-                              <span key={`${note}-${idx}`} style={{ padding: "3px 7px", borderRadius: 999, fontSize: 9, fontWeight: 600, color: th.warning, background: `${th.warning}18`, border: `1px solid ${th.warning}33`, fontFamily: "-apple-system, sans-serif" }}>{note}</span>
+                              <span key={`${note}-${idx}`} style={{ padding: "3px 7px", borderRadius: 999, fontSize: 9, fontWeight: 600, color: th.warning, background: `${th.warning}18`, border: `1px solid ${th.warning}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{note}</span>
                             ))}
                           </div>
                         )}
@@ -655,7 +655,7 @@ export default function HeatmapModal() {
                                 <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 6 }}>
                                   <span style={{ color: th.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{dir.path || "(blank path)"}</span>
                                   {dir.class && dir.class !== "other" && (
-                                    <span style={{ flexShrink: 0, fontSize: 8, fontWeight: 600, padding: "1px 5px", borderRadius: 999, fontFamily: "-apple-system, sans-serif", color: dir.class === "servicing-churn" ? th.textMuted : th.textDim, background: `${th.border}22`, border: `1px solid ${th.border}33` }}>{PATH_CLASS_LABELS[dir.class] || dir.class}</span>
+                                    <span style={{ flexShrink: 0, fontSize: 8, fontWeight: 600, padding: "1px 5px", borderRadius: 999, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: dir.class === "servicing-churn" ? th.textMuted : th.textDim, background: `${th.border}22`, border: `1px solid ${th.border}33` }}>{PATH_CLASS_LABELS[dir.class] || dir.class}</span>
                                   )}
                                 </span>
                                 <span style={{ color: th.accent, fontWeight: 700, flexShrink: 0 }}>{dir.count.toLocaleString()}</span>
@@ -690,10 +690,10 @@ export default function HeatmapModal() {
               {(d.usnDeletionWindows || []).length > 0 && (
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, padding: "14px", marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 4 }}>
-                    <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>USN Deletion Activity</div>
+                    <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>USN Deletion Activity</div>
                     <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>from USN journal ($J)</div>
                   </div>
-                  <div style={{ marginBottom: 10, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", lineHeight: 1.45 }}>
+                  <div style={{ marginBottom: 10, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.45 }}>
                     Hours with the most <strong style={{ color: th.textDim }}>FileDelete</strong> events, stamped at the moment of deletion — the MFT $SI heatmap above cannot show this (a deleted record keeps its original $SI times). User-driven only (OS/defrag/replication churn excluded).
                   </div>
                   {(() => {
@@ -715,8 +715,8 @@ export default function HeatmapModal() {
               {topPeriods.length > 0 && (
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, padding: "14px", marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
-                    <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Top {modeTitle} Periods</div>
-                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Volume-ranked. Click a highlighted row to inspect its suspicious-window context.</div>
+                    <div style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Top {modeTitle} Periods</div>
+                    <div style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Volume-ranked. Click a highlighted row to inspect its suspicious-window context.</div>
                   </div>
                   {topPeriods.map((h, i) => {
                     const maxH = topPeriods[0]?.count || 1;
@@ -753,7 +753,7 @@ export default function HeatmapModal() {
         {/* Footer */}
         {!loading && data && !isIpcError(data) && (
           <div style={{ padding: "12px 20px", borderTop: `1px solid ${th.border}22`, display: "flex", gap: 10, justifyContent: "space-between", alignItems: "center", flexShrink: 0, background: `linear-gradient(135deg, ${th.panelBg}ee, ${th.modalBg}dd)`, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}>
-            <div style={{ minHeight: 18, fontSize: 10, color: modal.hmTagMsg ? (th.success || th.accent) : th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+            <div style={{ minHeight: 18, fontSize: 10, color: modal.hmTagMsg ? (th.success || th.accent) : th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
               {modal.hmTagMsg || (footerSelectedWindow ? `Selected ${footerSelectedWindow.mode} window ${footerSelectedWindow.bucket}` : "Select a suspicious window to filter or tag the underlying rows.")}
             </div>
             <div style={{ display: "flex", gap: 10 }}>

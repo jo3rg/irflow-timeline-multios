@@ -7,14 +7,14 @@ import { formatNumber, formatBytes } from "../utils/format.js";
 // Helper to build the theme-dependent modal styles object
 export function makeModalStyles(th) {
   return {
-    mh: { margin: "0 0 14px", fontSize: 16, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" },
+    mh: { margin: "0 0 14px", fontSize: 16, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' },
     fg: { marginBottom: 10 },
-    lb: { display: "block", fontSize: 10, color: th.textDim, marginBottom: 3, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" },
+    lb: { display: "block", fontSize: 10, color: th.textDim, marginBottom: 3, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' },
     sl: { width: "100%", padding: "6px 8px", background: th.bgInput, border: `1px solid ${th.btnBorder}`, borderRadius: 6, color: th.text, fontSize: 12, outline: "none", fontFamily: "inherit" },
     ip: { width: "100%", padding: "6px 8px", background: th.bgInput, border: `1px solid ${th.btnBorder}`, borderRadius: 6, color: th.text, fontSize: 12, outline: "none", fontFamily: "inherit", boxSizing: "border-box" },
-    bp: { padding: "6px 16px", background: th.primaryBtn, color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: "pointer", fontFamily: "-apple-system,sans-serif" },
-    bs: { padding: "6px 16px", background: th.btnBg, color: th.text, border: `1px solid ${th.btnBorder}`, borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: "-apple-system,sans-serif" },
-    bsm: { padding: "3px 8px", background: th.btnBg, color: th.text, border: `1px solid ${th.btnBorder}`, borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system,sans-serif" },
+    bp: { padding: "6px 16px", background: th.primaryBtn, color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" },
+    bs: { padding: "6px 16px", background: th.btnBg, color: th.text, border: `1px solid ${th.btnBorder}`, borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" },
+    bsm: { padding: "3px 8px", background: th.btnBg, color: th.text, border: `1px solid ${th.btnBorder}`, borderRadius: 4, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif" },
   };
 }
 
@@ -142,7 +142,7 @@ export function ColModal({ th, ct, up, ms, colMgrSearch, setColMgrSearch, colMgr
         style={{ ...ms.ip, marginBottom: 8 }}
         autoFocus
       />
-      <div style={{ fontSize: 10, color: th.textMuted, marginBottom: 8, fontFamily: "-apple-system, sans-serif" }}>
+      <div style={{ fontSize: 10, color: th.textMuted, marginBottom: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
         Drag ⠿ to reorder · checkbox to show/hide
       </div>
       <div style={{ maxHeight: "55vh", overflow: "auto" }}>
@@ -264,15 +264,15 @@ export function ImportProgress({ th, info }) {
       <line x1="32" y1="20" x2="32" y2="17.5" stroke={th.accent} strokeWidth="1.2" opacity="0.7" strokeLinecap="round" />
       <line x1="32" y1="20" x2="34.5" y2="20" stroke={th.accent} strokeWidth="1.2" opacity="0.7" strokeLinecap="round" />
     </svg>
-    <div style={{ fontSize: 18, fontWeight: 700, color: th.text, fontFamily: "-apple-system, 'SF Pro Display', sans-serif", marginBottom: 2 }}>IRFlow <span style={{ color: th.accent }}>Timeline</span></div>
-    <p style={{ color: th.textMuted, fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 28, fontFamily: "-apple-system, sans-serif" }}>DFIR Timeline Analysis</p>
+    <div style={{ fontSize: 18, fontWeight: 700, color: th.text, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable', 'Cantarell', 'Roboto', sans-serif", marginBottom: 2 }}>IRFlow <span style={{ color: th.accent }}>Timeline</span></div>
+    <p style={{ color: th.textMuted, fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 28, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>DFIR Timeline Analysis</p>
     {/* Progress */}
     <div style={{ width: 400, maxWidth: "100%" }}>
-      <h3 style={{ color: th.text, fontSize: 16, marginBottom: 8, fontFamily: "-apple-system, sans-serif" }}>
+      <h3 style={{ color: th.text, fontSize: 16, marginBottom: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
         {info?.status === "indexing" ? "Finalizing..." : "Importing..."}
       </h3>
       <p style={{ color: th.textDim, fontSize: 13, marginBottom: 8 }}>{info?.fileName}</p>
-      <p style={{ color: th.textMuted, fontSize: 11, marginBottom: 16, fontFamily: "-apple-system, sans-serif" }}>{phaseLabel}</p>
+      <p style={{ color: th.textMuted, fontSize: 11, marginBottom: 16, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{phaseLabel}</p>
       <div style={{ height: 6, background: th.border, borderRadius: 3, overflow: "hidden", marginBottom: 12 }}>
         <div style={{ height: "100%", width: "100%", background: info?.status === "indexing" ? th.warning : th.borderAccent, borderRadius: 3, transformOrigin: "left", transform: `scaleX(${percent / 100})`, transition: "transform var(--m-slow)" }} />
       </div>
@@ -287,17 +287,17 @@ export function ImportProgress({ th, info }) {
         </div>
       )}
       {info?.fileSize > 3 * 1024 * 1024 * 1024 && (
-        <div style={{ marginTop: 16, padding: "10px 14px", background: (th.warning) + "15", border: `1px solid ${(th.warning)}44`, borderRadius: 8, color: th.warning, fontSize: 11, lineHeight: 1.5, fontFamily: "-apple-system, sans-serif" }}>
+        <div style={{ marginTop: 16, padding: "10px 14px", background: (th.warning) + "15", border: `1px solid ${(th.warning)}44`, borderRadius: 8, color: th.warning, fontSize: 11, lineHeight: 1.5, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
           <strong>Large file detected ({(info.fileSize / (1024 * 1024 * 1024)).toFixed(1)} GB)</strong> — This may take several minutes. Do not close this window or import additional files until ingestion is complete.
         </div>
       )}
       {queueLen > 0 && (
         <div style={{ marginTop: 20, padding: "12px 14px", background: `${th.accent}08`, border: `1px solid ${th.border}44`, borderRadius: 8 }}>
-          <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, fontFamily: "-apple-system, sans-serif" }}>
+          <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
             Queued ({queueLen} file{queueLen > 1 ? "s" : ""} waiting)
           </div>
           {importQueue.map((q, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0", fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>
+            <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0", fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
               <span style={{ color: th.textMuted, fontSize: 10, fontFamily: "SF Mono, monospace", minWidth: 16 }}>{i + 1}.</span>
               <span style={{ color: th.text, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{q.fileName}</span>
               <span style={{ color: th.textDim, fontSize: 10, fontFamily: "SF Mono, monospace", flexShrink: 0 }}>{q.fileSize > 1048576 ? `${(q.fileSize / 1048576).toFixed(1)} MB` : q.fileSize > 1024 ? `${(q.fileSize / 1024).toFixed(0)} KB` : `${q.fileSize} B`}</span>

@@ -144,28 +144,28 @@ export default function BurstAnalysisModal() {
               <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                 {[{v: 1, l: "1m"}, {v: 5, l: "5m"}, {v: 15, l: "15m"}, {v: 30, l: "30m"}, {v: 60, l: "1h"}].map(({v, l}) => (
                   <button key={v} onClick={() => setModal((p) => ({ ...p, windowMinutes: v }))}
-                    style={{ padding: "5px 12px", background: windowMinutes === v ? th.accent : th.btnBg, color: windowMinutes === v ? "#fff" : th.text, border: `1px solid ${windowMinutes === v ? th.accent : th.btnBorder}`, borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>
+                    style={{ padding: "5px 12px", background: windowMinutes === v ? th.accent : th.btnBg, color: windowMinutes === v ? "#fff" : th.text, border: `1px solid ${windowMinutes === v ? th.accent : th.btnBorder}`, borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     {l}
                   </button>
                 ))}
                 <input type="number" min="1" value={windowMinutes} onChange={(e) => setModal((p) => ({ ...p, windowMinutes: Math.max(1, Number(e.target.value) || 5) }))}
                   style={{ ...ms.ip, width: 60 }} />
-                <span style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>minutes</span>
+                <span style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>minutes</span>
               </div>
             </div>
             <div style={ms.fg}>
               <label style={ms.lb}>Threshold Multiplier</label>
-              <p style={{ color: th.textMuted, fontSize: 10, margin: "0 0 6px", fontFamily: "-apple-system, sans-serif" }}>Flag windows with N times the median baseline event rate</p>
+              <p style={{ color: th.textMuted, fontSize: 10, margin: "0 0 6px", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Flag windows with N times the median baseline event rate</p>
               <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
                 {[3, 5, 10, 20].map((v) => (
                   <button key={v} onClick={() => setModal((p) => ({ ...p, thresholdMultiplier: v }))}
-                    style={{ padding: "5px 12px", background: thresholdMultiplier === v ? th.accent : th.btnBg, color: thresholdMultiplier === v ? "#fff" : th.text, border: `1px solid ${thresholdMultiplier === v ? th.accent : th.btnBorder}`, borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>
+                    style={{ padding: "5px 12px", background: thresholdMultiplier === v ? th.accent : th.btnBg, color: thresholdMultiplier === v ? "#fff" : th.text, border: `1px solid ${thresholdMultiplier === v ? th.accent : th.btnBorder}`, borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     {v}{"\u00D7"}
                   </button>
                 ))}
                 <input type="number" min="1" step="0.5" value={thresholdMultiplier} onChange={(e) => setModal((p) => ({ ...p, thresholdMultiplier: Math.max(1, Number(e.target.value) || 5) }))}
                   style={{ ...ms.ip, width: 60 }} />
-                <span style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>{"\u00D7"} baseline</span>
+                <span style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{"\u00D7"} baseline</span>
               </div>
             </div>
             {modal.error && <div style={{ color: th.danger, fontSize: 11, padding: "8px 10px", background: `${th.danger}15`, borderRadius: 6, marginBottom: 10 }}>Error: {modal.error}</div>}
@@ -174,7 +174,7 @@ export default function BurstAnalysisModal() {
           {/* Loading phase */}
           {phase === "loading" && (
             <div style={{ textAlign: "center", padding: 40 }}>
-              <div style={{ color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>Analyzing event density ({windowMinutes}m windows, {thresholdMultiplier}{"\u00D7"} threshold)...</div>
+              <div style={{ color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Analyzing event density ({windowMinutes}m windows, {thresholdMultiplier}{"\u00D7"} threshold)...</div>
             </div>
           )}
 
@@ -189,8 +189,8 @@ export default function BurstAnalysisModal() {
                 { val: formatNumber(data.totalEvents), label: "total events", color: th.textDim },
               ].map((c, i) => (
                 <div key={i} style={{ flex: 1, textAlign: "center", padding: "12px 8px", background: th.panelBg, borderRadius: 8, border: `1px solid ${th.border}` }}>
-                  <div style={{ fontSize: 22, fontWeight: 700, color: c.color, fontFamily: "-apple-system, sans-serif" }}>{c.val}</div>
-                  <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2, fontFamily: "-apple-system, sans-serif" }}>{c.label}</div>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: c.color, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.val}</div>
+                  <div style={{ fontSize: 10, color: th.textMuted, marginTop: 2, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.label}</div>
                 </div>
               ))}
             </div>
@@ -212,7 +212,7 @@ export default function BurstAnalysisModal() {
                           fill={s.isBurst ? (th.danger) : th.accent + "66"} />;
                       })}
                     </svg>
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, color: th.textMuted, marginTop: 4, padding: "0 2px", fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, color: th.textMuted, marginTop: 4, padding: "0 2px", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       <span>{data.sparkline[0]?.ts?.slice(0, 16)}</span>
                       <span style={{ color: th.danger, fontSize: 8 }}>--- threshold ({data.threshold}/{windowMinutes}m)</span>
                       <span>{data.sparkline[data.sparkline.length - 1]?.ts?.slice(0, 16)}</span>
@@ -231,7 +231,7 @@ export default function BurstAnalysisModal() {
                     <div key={i} style={rowStyle(i)} onClick={() => zoomTo(b.from, b.to)}
                       onMouseEnter={(e) => { e.currentTarget.style.background = th.btnBg; }}
                       onMouseLeave={(e) => { e.currentTarget.style.background = i % 2 === 0 ? "transparent" : `${th.border}15`; }}>
-                      <span style={{ padding: "1px 8px", borderRadius: 3, fontSize: 10, fontWeight: 600, color: "#fff", background: th.danger, fontFamily: "-apple-system, sans-serif" }}>Burst {i + 1}</span>
+                      <span style={{ padding: "1px 8px", borderRadius: 3, fontSize: 10, fontWeight: 600, color: "#fff", background: th.danger, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Burst {i + 1}</span>
                       <span style={{ color: th.textDim, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{b.from} {"\u2014"} {b.to}</span>
                       <span style={{ color: th.textMuted, fontSize: 10, whiteSpace: "nowrap" }}>{formatNumber(b.eventCount)} events</span>
                       <span style={{ color: th.danger, fontSize: 10, fontWeight: 700, whiteSpace: "nowrap" }}>{b.burstFactor}{"\u00D7"}</span>
@@ -241,14 +241,14 @@ export default function BurstAnalysisModal() {
                 </div>
               </div>
             ) : (
-              <div style={{ padding: "20px 0", textAlign: "center", color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>
+              <div style={{ padding: "20px 0", textAlign: "center", color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                 No bursts detected above {thresholdMultiplier}{"\u00D7"} baseline. Try lowering the threshold or adjusting the window size.
               </div>
             )}
 
             {/* Tagged confirmation */}
             {modal.tagged && (
-              <div style={{ padding: "8px 12px", background: `${th.success}15`, border: `1px solid ${th.success}33`, borderRadius: 6, color: th.success, fontSize: 11, fontFamily: "-apple-system, sans-serif", marginBottom: 10 }}>
+              <div style={{ padding: "8px 12px", background: `${th.success}15`, border: `1px solid ${th.success}33`, borderRadius: 6, color: th.success, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 10 }}>
                 Tagged {modal.taggedCount?.toLocaleString()} rows across {data.bursts.length} burst periods
               </div>
             )}

@@ -489,7 +489,7 @@ export default function PersistenceModal() {
   }
 
   // --- Pivot handlers ---
-  const _paBtnS = { padding: "2px 8px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 };
+  const _paBtnS = { padding: "2px 8px", background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 4, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 };
   const _paBtnActive = (a) => a ? { ..._paBtnS, background: th.accent, color: "#fff" } : _paBtnS;
   // Artifact search term: use the shortest unique identifier so it actually matches payload text
   const _artSearchTerm = (inc) => {
@@ -578,8 +578,8 @@ export default function PersistenceModal() {
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill={(th.danger)+"22"} stroke={th.danger} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>
             <div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: th.text, letterSpacing: "-0.3px", fontFamily: "-apple-system, sans-serif" }}>Persistence Analyzer</div>
-              <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", marginTop: 1 }}>
+              <div style={{ fontSize: 15, fontWeight: 700, color: th.text, letterSpacing: "-0.3px", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Persistence Analyzer</div>
+              <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginTop: 1 }}>
                 {phase === "results" && data ? (modal.paFindingsView === "alerts" && viewTab === "grouped"
                   ? `${data.stats.incidentCount || 0} incidents (${data.stats.total} items) | ${data.stats.byIncidentSeverity?.critical || 0} critical | ${data.detectedMode?.toUpperCase()} mode`
                   : `${data.stats.total} mechanisms found | ${data.stats.bySeverity?.critical || 0} critical | ${data.detectedMode?.toUpperCase()} mode`) : "Automated persistence mechanism detection"}
@@ -595,7 +595,7 @@ export default function PersistenceModal() {
           {/* Config phase */}
           {phase === "config" && (
             <div>
-              {modal.error && <div style={{ padding: "10px 14px", marginBottom: 14, background: `${(th.danger)}15`, border: `1px solid ${(th.danger)}33`, borderRadius: 8, color: th.danger, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>{modal.error}</div>}
+              {modal.error && <div style={{ padding: "10px 14px", marginBottom: 14, background: `${(th.danger)}15`, border: `1px solid ${(th.danger)}33`, borderRadius: 8, color: th.danger, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{modal.error}</div>}
 
               {/* Auto-detect summary card */}
               {(() => {
@@ -607,14 +607,14 @@ export default function PersistenceModal() {
                   <div style={{ padding: "12px 14px", background: `${th.panelBg}44`, border: `1px solid ${th.border}22`, borderRadius: 10, marginBottom: 14 }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" }}>Data Source</span>
-                        {dm && <span style={{ fontSize: 10, padding: "2px 8px", borderRadius: 4, background: `${th.accent}15`, color: th.accent, fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>{modeLabel}</span>}
-                        {dm && <span style={{ fontSize: 9, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>{modeHint}</span>}
+                        <span style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Data Source</span>
+                        {dm && <span style={{ fontSize: 10, padding: "2px 8px", borderRadius: 4, background: `${th.accent}15`, color: th.accent, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{modeLabel}</span>}
+                        {dm && <span style={{ fontSize: 9, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{modeHint}</span>}
                       </div>
                       <div style={{ display: "flex", gap: 4 }}>
                         {["auto", "evtx", "registry"].map((m) => (
                           <button key={m} onClick={() => { setModal((p) => ({ ...p, mode: m, _paNeedsPreview: true })); }}
-                            style={{ padding: "3px 10px", borderRadius: 6, border: `1px solid ${pMode === m ? th.accent : th.border}44`, background: pMode === m ? `${th.accent}15` : "transparent", color: pMode === m ? th.accent : th.textMuted, fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: "-apple-system, sans-serif", transition: "all var(--m-base)" }}>
+                            style={{ padding: "3px 10px", borderRadius: 6, border: `1px solid ${pMode === m ? th.accent : th.border}44`, background: pMode === m ? `${th.accent}15` : "transparent", color: pMode === m ? th.accent : th.textMuted, fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', transition: "all var(--m-base)" }}>
                             {m === "auto" ? "Auto" : m.toUpperCase()}
                           </button>
                         ))}
@@ -634,9 +634,9 @@ export default function PersistenceModal() {
                 <div style={{ marginBottom: 14 }}>
                   <button onClick={() => setModal((p) => ({ ...p, paShowMapping: !p.paShowMapping }))}
                     style={{ width: "100%", padding: "8px 14px", background: `${th.panelBg}44`, border: `1px solid ${th.border}22`, borderRadius: 10, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", transition: "all var(--m-base)" }}>
-                    <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Column Mapping ({mappingMode === "evtx" ? "EVTX" : "Registry"})</span>
+                    <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Column Mapping ({mappingMode === "evtx" ? "EVTX" : "Registry"})</span>
                     <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                      <span style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         {(() => {
                           const cq = modal.paPreview?.columnQuality;
                           if (!cq) return "auto-detected";
@@ -658,7 +658,7 @@ export default function PersistenceModal() {
                           const cq = modal.paPreview?.columnQuality?.[key];
                           return (
                             <div key={key}>
-                              <div style={{ fontSize: 10, color: th.textMuted, marginBottom: 3, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 4 }}>
+                              <div style={{ fontSize: 10, color: th.textMuted, marginBottom: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 4 }}>
                                 {label}
                                 {cq && cq.mapped && <span style={{ fontSize: 8, color: cq.nullRate > 50 ? (th.danger) : th.sev.clean }}>{cq.nullRate > 0 ? `${cq.nullRate}% null` : "OK"}</span>}
                               </div>
@@ -682,12 +682,12 @@ export default function PersistenceModal() {
                 {PA_INTENTS.map((intent) => (
                   <button key={intent.id} onClick={() => applyPaIntent(intent)}
                     style={{ flex: 1, padding: "8px 10px", borderRadius: 8, border: `1px solid ${modal.paIntent === intent.id ? th.accent : th.border}44`, background: modal.paIntent === intent.id ? `${th.accent}12` : "transparent", cursor: "pointer", transition: "all var(--m-base)", textAlign: "center" }}>
-                    <div style={{ fontSize: 11, fontWeight: 600, color: modal.paIntent === intent.id ? th.accent : th.text, fontFamily: "-apple-system, sans-serif" }}>{intent.label}{intent.id === "balanced" && <span title="Recommended default" style={{ color: th.accent, marginLeft: 3, fontSize: 9 }}>★</span>}</div>
-                    <div style={{ fontSize: 9, color: th.textMuted, marginTop: 1, fontFamily: "-apple-system, sans-serif" }}>{intent.desc}</div>
+                    <div style={{ fontSize: 11, fontWeight: 600, color: modal.paIntent === intent.id ? th.accent : th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{intent.label}{intent.id === "balanced" && <span title="Recommended default" style={{ color: th.accent, marginLeft: 3, fontSize: 9 }}>★</span>}</div>
+                    <div style={{ fontSize: 9, color: th.textMuted, marginTop: 1, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{intent.desc}</div>
                   </button>
                 ))}
                 <button onClick={resetPaRules} title="Reset to recommended"
-                  style={{ padding: "8px 10px", borderRadius: 8, border: `1px solid ${th.border}44`, background: "transparent", cursor: "pointer", color: th.textMuted, fontSize: 10, fontWeight: 600, fontFamily: "-apple-system, sans-serif", transition: "all var(--m-base)", flexShrink: 0 }}
+                  style={{ padding: "8px 10px", borderRadius: 8, border: `1px solid ${th.border}44`, background: "transparent", cursor: "pointer", color: th.textMuted, fontSize: 10, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', transition: "all var(--m-base)", flexShrink: 0 }}
                   onMouseEnter={(e) => e.currentTarget.style.color = th.accent} onMouseLeave={(e) => e.currentTarget.style.color = th.textMuted}>
                   Reset
                 </button>
@@ -695,7 +695,7 @@ export default function PersistenceModal() {
 
               {/* Technique Preset Cards */}
               <div style={{ marginBottom: 14 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, fontFamily: "-apple-system, sans-serif" }}>Detection Techniques</div>
+                <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Detection Techniques</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   {((pMode === "registry") ? PA_REG_PRESETS : PA_EVTX_PRESETS).map((preset) => {
                     const prefix = pMode === "registry" ? "reg" : "evtx";
@@ -710,14 +710,14 @@ export default function PersistenceModal() {
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                             <span style={{ color: isOn ? th.accent : th.textMuted, transition: "color var(--m-base)" }}>{preset.icon}</span>
-                            <span style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{preset.name}</span>
+                            <span style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{preset.name}</span>
                             <span style={{ fontSize: 9, color: th.textDim, fontFamily: "SF Mono, monospace" }}>{activeCount}/{preset.rules.length}</span>
                           </div>
                           <div style={{ width: 28, height: 16, borderRadius: 8, background: isOn ? th.accent : th.border, position: "relative", transition: "background var(--m-base)" }}>
                             <div style={{ width: 12, height: 12, borderRadius: 6, background: "#fff", position: "absolute", top: 2, left: isOn ? 14 : 2, transition: "left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1)" }} />
                           </div>
                         </div>
-                        <div style={{ fontSize: 10, color: th.textMuted, marginTop: 4, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4 }}>{preset.desc}</div>
+                        <div style={{ fontSize: 10, color: th.textMuted, marginTop: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4 }}>{preset.desc}</div>
                       </div>
                     );
                   })}
@@ -727,13 +727,13 @@ export default function PersistenceModal() {
               {/* Event/Coverage Availability Strip */}
               <div style={{ padding: "10px 14px", background: `${th.panelBg}44`, border: `1px solid ${th.border}22`, borderRadius: 10, marginBottom: 12 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     {pMode === "registry" ? "Registry Coverage" : "Event Availability"}
                   </div>
                   {modal.paPreview && <span style={{ fontSize: 9, color: th.textDim, fontFamily: "SF Mono, monospace" }}>{(modal.paPreview.trackedEvents || 0).toLocaleString()} tracked events</span>}
                 </div>
                 {modal.paPreviewLoading ? (
-                  <div style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", padding: "6px 0" }}>Scanning dataset...</div>
+                  <div style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', padding: "6px 0" }}>Scanning dataset...</div>
                 ) : (
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                     {(pMode === "registry" ? PA_REG_GROUPS : PA_EVTX_GROUPS).map((g, gi) => {
@@ -750,7 +750,7 @@ export default function PersistenceModal() {
                       return (
                         <div key={gi} title={clickable ? `Click to highlight rules using ${g.detector || g.label}` : (g.detector || g.label)}
                           onClick={clickable ? () => setModal((p) => ({ ...p, paHilite: active ? null : g.eids, showRules: true })) : undefined}
-                          style={{ padding: "3px 8px", borderRadius: 6, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif", cursor: clickable ? "pointer" : "default",
+                          style={{ padding: "3px 8px", borderRadius: 6, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: clickable ? "pointer" : "default",
                           background: active ? th.accent : hasData ? `${th.accent}15` : `${th.border}22`, color: active ? "#fff" : hasData ? th.accent : th.textMuted, border: `1px solid ${active ? th.accent : hasData ? th.accent + "33" : th.border + "22"}`, transition: "all var(--m-base)" }}>
                           {g.label} {hasData && <span style={{ fontFamily: "SF Mono, monospace", fontSize: 8 }}>({count.toLocaleString()})</span>}
                         </div>
@@ -772,7 +772,7 @@ export default function PersistenceModal() {
                     scope = [...eids].reduce((s, e) => s + (prev[e] || 0), 0);
                   }
                   return (
-                    <div style={{ marginTop: 8, paddingTop: 8, borderTop: `1px solid ${th.border}22`, display: "flex", alignItems: "center", gap: 8, fontSize: 10, fontFamily: "-apple-system, sans-serif", flexWrap: "wrap" }}>
+                    <div style={{ marginTop: 8, paddingTop: 8, borderTop: `1px solid ${th.border}22`, display: "flex", alignItems: "center", gap: 8, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexWrap: "wrap" }}>
                       <span style={{ color: th.text, fontWeight: 600 }}>{enabled}<span style={{ color: th.textMuted, fontWeight: 400 }}>/{total}</span> {pMode === "registry" ? "registry" : "EVTX"} {enabled === 1 ? "rule" : "rules"} enabled</span>
                       {scope != null && <><span style={{ color: th.textDim }}>·</span><span style={{ color: th.textMuted }}>≈ <span style={{ color: th.accent, fontFamily: "SF Mono, monospace", fontWeight: 600 }}>{scope.toLocaleString()}</span> events in scope</span></>}
                     </div>
@@ -790,7 +790,7 @@ export default function PersistenceModal() {
                   return (
                     <div style={{ marginTop: 8 }}>
                       {allW.map((w, wi) => (
-                        <div key={wi} style={{ fontSize: 10, color: wColors[w.level] || th.textMuted, fontFamily: "-apple-system, sans-serif", padding: "2px 0", lineHeight: 1.4 }}>
+                        <div key={wi} style={{ fontSize: 10, color: wColors[w.level] || th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', padding: "2px 0", lineHeight: 1.4 }}>
                           {w.level === "error" ? "\u2718" : w.level === "warn" ? "\u26A0" : "\u2139"} {w.text}
                         </div>
                       ))}
@@ -803,11 +803,11 @@ export default function PersistenceModal() {
               <div>
                 <button onClick={() => setModal((p) => ({ ...p, showRules: !p.showRules }))}
                   style={{ width: "100%", padding: "10px 14px", background: `${th.accent}08`, border: `1px solid ${th.border}33`, borderRadius: 10, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", transition: "all var(--m-base)" }}>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 6 }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={th.textMuted} strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     Advanced
                   </span>
-                  <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 6 }}>
                     <span>{evtxActive}/{EVTX_SUMMARIES.length} EVTX, {regActive}/{REG_SUMMARIES.length} Reg{customCount > 0 ? `, ${customCount} custom` : ""}</span>
                     <span style={{ transform: modal.showRules ? "rotate(180deg)" : "rotate(0deg)", transition: "transform var(--m-base)", fontSize: 12 }}>&#9662;</span>
                   </span>
@@ -817,7 +817,7 @@ export default function PersistenceModal() {
                   <div style={{ marginTop: 8, padding: "10px 12px", background: `${th.panelBg}88`, border: `1px solid ${th.border}22`, borderRadius: 10, maxHeight: 320, overflowY: "auto" }}>
                     {(pMode === "evtx" || pMode === "auto") && (
                       <div style={{ marginBottom: 10 }}>
-                        <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>
+                        <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           EVTX Rules ({evtxActive}/{EVTX_SUMMARIES.length})
                         </div>
                         {(() => {
@@ -840,7 +840,7 @@ export default function PersistenceModal() {
                               rows.push(
                                 <div key={`hdr-${r.sev}`} style={{ display: "flex", alignItems: "center", gap: 6, margin: "9px 0 3px", paddingLeft: 1 }}>
                                   <span style={{ width: 6, height: 6, borderRadius: 3, background: sevColor, flexShrink: 0 }} />
-                                  <span style={{ fontSize: 9, fontWeight: 700, color: sevColor, textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: "-apple-system, sans-serif" }}>{SEV_LABEL[r.sev] || r.sev}</span>
+                                  <span style={{ fontSize: 9, fontWeight: 700, color: sevColor, textTransform: "uppercase", letterSpacing: "0.08em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{SEV_LABEL[r.sev] || r.sev}</span>
                                   <span style={{ flex: 1, height: 1, background: `${sevColor}22` }} />
                                   <span style={{ fontSize: 9, color: th.textDim, fontFamily: "SF Mono, monospace" }}>{sevTotal}</span>
                                 </div>
@@ -850,15 +850,15 @@ export default function PersistenceModal() {
                               <div key={key} style={{ padding: "2px 4px 2px 8px", borderLeft: `2px solid ${off ? th.border + "33" : sevColor + (evCount > 0 ? "" : "44")}`, background: isHi ? th.accent + "14" : "transparent", borderRadius: isHi ? 4 : 0, opacity: off ? 0.4 : (evCount > 0 ? 1 : 0.6), transition: "opacity var(--m-base), background var(--m-base), border-color var(--m-base)" }}>
                                 <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
                                   <input type="checkbox" checked={!off} onChange={() => toggleRule(key)} style={{ accentColor: th.accent, margin: 0, flexShrink: 0 }} />
-                                  <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: sevColor + "22", color: sevColor, fontWeight: 600, fontFamily: "-apple-system, sans-serif", minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{r.sev}</span>
-                                  <span style={{ fontSize: 11, color: th.text, fontFamily: "-apple-system, sans-serif", flex: 1 }}>{r.cat} — {r.name}</span>
+                                  <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: sevColor + "22", color: sevColor, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{r.sev}</span>
+                                  <span style={{ fontSize: 11, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1 }}>{r.cat} — {r.name}</span>
                                   <span title={`${evCount.toLocaleString()} events`} style={{ width: 36, height: 4, borderRadius: 2, background: th.border + "33", overflow: "hidden", flexShrink: 0 }}>
                                     <span style={{ display: "block", height: "100%", width: `${evCount > 0 ? Math.max(6, Math.round((evCount / maxCount) * 100)) : 0}%`, background: sevColor, borderRadius: 2, transition: "width var(--m-base)" }} />
                                   </span>
                                   <span style={{ fontSize: 9, color: evCount > 0 ? th.accent : th.textDim, fontFamily: "SF Mono, monospace", minWidth: 44, textAlign: "right" }}>{evCount > 0 ? evCount.toLocaleString() : "0"}</span>
                                   <span style={{ fontSize: 10, color: th.textDim, fontFamily: "SF Mono, monospace", minWidth: 30, textAlign: "right" }}>EID {r.hint}</span>
                                 </label>
-                                {blurb && <div style={{ fontSize: 9, color: th.textDim, fontFamily: "-apple-system, sans-serif", marginLeft: 22, marginTop: 1 }}>{blurb}</div>}
+                                {blurb && <div style={{ fontSize: 9, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginLeft: 22, marginTop: 1 }}>{blurb}</div>}
                               </div>
                             );
                           }
@@ -869,7 +869,7 @@ export default function PersistenceModal() {
 
                     {(pMode === "registry" || pMode === "auto") && (
                       <div style={{ marginBottom: 10 }}>
-                        <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>
+                        <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           Registry Rules ({regActive}/{REG_SUMMARIES.length})
                         </div>
                         {REG_SUMMARIES.map((r, i) => {
@@ -878,8 +878,8 @@ export default function PersistenceModal() {
                           return (
                             <label key={key} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0", cursor: "pointer", opacity: off ? 0.45 : 1, transition: "opacity var(--m-base)" }}>
                               <input type="checkbox" checked={!off} onChange={() => toggleRule(key)} style={{ accentColor: th.accent, margin: 0, flexShrink: 0 }} />
-                              <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: SEVERITY_COLORS[r.sev] + "22", color: SEVERITY_COLORS[r.sev], fontWeight: 600, fontFamily: "-apple-system, sans-serif", minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{r.sev}</span>
-                              <span style={{ fontSize: 11, color: th.text, fontFamily: "-apple-system, sans-serif", flex: 1 }}>{r.cat} — {r.name}</span>
+                              <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: SEVERITY_COLORS[r.sev] + "22", color: SEVERITY_COLORS[r.sev], fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{r.sev}</span>
+                              <span style={{ fontSize: 11, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1 }}>{r.cat} — {r.name}</span>
                               <span style={{ fontSize: 10, color: th.textDim, fontFamily: "SF Mono, monospace" }}>{r.hint}</span>
                             </label>
                           );
@@ -889,12 +889,12 @@ export default function PersistenceModal() {
 
                     {(modal.customRules || []).length > 0 && (
                       <div style={{ marginBottom: 10 }}>
-                        <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Custom Rules</div>
+                        <div style={{ fontSize: 10, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Custom Rules</div>
                         {(modal.customRules || []).map((cr, i) => (
                           <div key={`custom-${i}`} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0" }}>
-                            <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: SEVERITY_COLORS[cr.severity || "medium"] + "22", color: SEVERITY_COLORS[cr.severity || "medium"], fontWeight: 600, fontFamily: "-apple-system, sans-serif", minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{cr.severity || "med"}</span>
-                            <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: `${th.accent}22`, color: th.accent, fontWeight: 600, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase" }}>{cr.type}</span>
-                            <span style={{ fontSize: 11, color: th.text, fontFamily: "-apple-system, sans-serif", flex: 1 }}>{cr.category || "Custom"} — {cr.name || "Custom Rule"}</span>
+                            <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: SEVERITY_COLORS[cr.severity || "medium"] + "22", color: SEVERITY_COLORS[cr.severity || "medium"], fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', minWidth: 42, textAlign: "center", textTransform: "uppercase" }}>{cr.severity || "med"}</span>
+                            <span style={{ fontSize: 9, padding: "1px 5px", borderRadius: 3, background: `${th.accent}22`, color: th.accent, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase" }}>{cr.type}</span>
+                            <span style={{ fontSize: 11, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1 }}>{cr.category || "Custom"} — {cr.name || "Custom Rule"}</span>
                             <button onClick={() => deleteCustomRule(i)} style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 14, padding: "0 4px", lineHeight: 1 }} onMouseEnter={(e) => e.currentTarget.style.color = th.danger} onMouseLeave={(e) => e.currentTarget.style.color = th.textMuted}>&times;</button>
                           </div>
                         ))}
@@ -911,7 +911,7 @@ export default function PersistenceModal() {
                         <div style={{ display: "flex", gap: 6, marginBottom: 8 }}>
                           {["evtx", "registry"].map((t) => (
                             <button key={t} onClick={() => setModal((p) => ({ ...p, addingRule: t, newRule: { ...(p.newRule || {}), type: t } }))}
-                              style={{ padding: "3px 10px", borderRadius: 4, border: `1px solid ${modal.addingRule === t ? th.accent : th.border}44`, background: modal.addingRule === t ? `${th.accent}15` : "transparent", color: modal.addingRule === t ? th.accent : th.textMuted, fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>
+                              style={{ padding: "3px 10px", borderRadius: 4, border: `1px solid ${modal.addingRule === t ? th.accent : th.border}44`, background: modal.addingRule === t ? `${th.accent}15` : "transparent", color: modal.addingRule === t ? th.accent : th.textMuted, fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                               {t.toUpperCase()}
                             </button>
                           ))}
@@ -966,12 +966,12 @@ export default function PersistenceModal() {
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/>
                   </svg>
                 </div>
-                <div style={{ color: th.text, fontSize: 13, fontWeight: 500, marginBottom: 6, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.2px" }}>{plabels[pi]}</div>
-                <div style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif", marginBottom: 24 }}>This may take a moment for large datasets</div>
+                <div style={{ color: th.text, fontSize: 13, fontWeight: 500, marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.2px" }}>{plabels[pi]}</div>
+                <div style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 24 }}>This may take a moment for large datasets</div>
                 <div style={{ position: "relative", height: 4, background: th.border + "22", borderRadius: 2, overflow: "hidden", maxWidth: 360, margin: "0 auto 12px" }}>
                   <div style={{ position: "absolute", left: 0, top: 0, height: "100%", width: `${prog}%`, background: `linear-gradient(90deg, ${th.accent}, ${th.danger})`, borderRadius: 2, transition: "width var(--m-slow) ease-out", boxShadow: `0 0 12px ${th.accent}44` }} />
                 </div>
-                <div style={{ color: th.textDim, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>{Math.round(prog)}%</div>
+                <div style={{ color: th.textDim, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{Math.round(prog)}%</div>
               </div>
             );
           })()}
@@ -979,7 +979,7 @@ export default function PersistenceModal() {
           {/* Results phase */}
           {phase === "results" && data && (
             <div>
-              {(data.warnings || []).length > 0 && <div style={{ padding: "6px 10px", background: (th.warning) + "12", border: `1px solid ${(th.warning)}30`, borderRadius: 6, color: th.warning, fontSize: 10, marginBottom: 10, fontFamily: "-apple-system, sans-serif", lineHeight: 1.5 }}>
+              {(data.warnings || []).length > 0 && <div style={{ padding: "6px 10px", background: (th.warning) + "12", border: `1px solid ${(th.warning)}30`, borderRadius: 6, color: th.warning, fontSize: 10, marginBottom: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.5 }}>
                 <span style={{ fontWeight: 600 }}>Data quality:</span> {data.warnings.map((w, i) => <span key={i}>{i > 0 && " | "}{w}</span>)}
               </div>}
               {/* Stats cards — uniform glass */}
@@ -1001,8 +1001,8 @@ export default function PersistenceModal() {
                     onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.borderColor = th.accent + "44"; }}
                     onMouseLeave={(e) => { e.currentTarget.style.transform = "none"; e.currentTarget.style.borderColor = th.border + "33"; }}
                     style={{ flex: 1, textAlign: "center", padding: "10px 6px 8px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: 10, border: `1px solid ${th.border}33`, transition: "transform var(--m-base), border-color var(--m-base)" }}>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: c.danger && c.val > 0 ? (th.danger) : th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.5px", lineHeight: 1 }}><CountUp value={c.val} /></div>
-                    <div style={{ fontSize: 9, color: c.danger && c.val > 0 ? (th.danger) + "bb" : th.textMuted, marginTop: 3, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 500 }}>{c.label}</div>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: c.danger && c.val > 0 ? (th.danger) : th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.5px", lineHeight: 1 }}><CountUp value={c.val} /></div>
+                    <div style={{ fontSize: 9, color: c.danger && c.val > 0 ? (th.danger) + "bb" : th.textMuted, marginTop: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", letterSpacing: "0.05em", fontWeight: 500 }}>{c.label}</div>
                   </div>
                 ))}
               </div>
@@ -1028,7 +1028,7 @@ export default function PersistenceModal() {
                         </div>
                         <div style={{ display: "flex", gap: 12, marginTop: 5, flexWrap: "wrap" }}>
                           {order.filter((k) => (sevCounts[k] || 0) > 0).map((k) => (
-                            <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", textTransform: "capitalize" }}>
+                            <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "capitalize" }}>
                               <span style={{ width: 7, height: 7, borderRadius: 2, background: SEVERITY_COLORS[k] }} />
                               {k} <span style={{ color: th.text, fontWeight: 600, fontFamily: "SF Mono, monospace" }}>{sevCounts[k]}</span>
                             </span>
@@ -1038,12 +1038,12 @@ export default function PersistenceModal() {
                     )}
                     {cats.length > 0 && (
                       <div style={{ display: "flex", gap: 5, marginTop: 9, flexWrap: "wrap", alignItems: "center" }}>
-                        <span style={{ fontSize: 9, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif" }}>Top</span>
+                        <span style={{ fontSize: 9, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Top</span>
                         {cats.map(([cat, cnt]) => {
                           const sel = categoryFilter === cat;
                           return (
                             <button key={cat} onClick={() => setModal((p) => ({ ...p, categoryFilter: sel ? "all" : cat }))}
-                              style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "2px 8px", borderRadius: 6, border: `1px solid ${sel ? th.accent : th.border + "33"}`, background: sel ? th.accent + "18" : `${th.panelBg}66`, color: sel ? th.accent : th.text, fontSize: 10, fontWeight: 500, cursor: "pointer", fontFamily: "-apple-system, sans-serif", transition: "all var(--m-base)" }}>
+                              style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "2px 8px", borderRadius: 6, border: `1px solid ${sel ? th.accent : th.border + "33"}`, background: sel ? th.accent + "18" : `${th.panelBg}66`, color: sel ? th.accent : th.text, fontSize: 10, fontWeight: 500, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', transition: "all var(--m-base)" }}>
                               {cat} <span style={{ fontSize: 9, color: sel ? th.accent : th.textMuted, fontFamily: "SF Mono, monospace" }}>{cnt}</span>
                             </button>
                           );
@@ -1078,7 +1078,7 @@ export default function PersistenceModal() {
                 <div style={{ display: "flex", gap: 0, background: th.border + "22", borderRadius: 8, padding: 2, width: "fit-content" }}>
                   {["grouped", "timeline", "table"].map((tab) => (
                     <button key={tab} onClick={() => setModal((p) => ({ ...p, viewTab: tab }))}
-                      style={{ padding: "5px 16px", fontSize: 11, fontWeight: viewTab === tab ? 600 : 400, fontFamily: "-apple-system, sans-serif", background: viewTab === tab ? th.accent + "20" : "transparent", color: viewTab === tab ? th.accent : th.textMuted, border: "none", borderRadius: 6, cursor: "pointer", textTransform: "capitalize", transition: "all var(--m-base)" }}>{tab}</button>
+                      style={{ padding: "5px 16px", fontSize: 11, fontWeight: viewTab === tab ? 600 : 400, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', background: viewTab === tab ? th.accent + "20" : "transparent", color: viewTab === tab ? th.accent : th.textMuted, border: "none", borderRadius: 6, cursor: "pointer", textTransform: "capitalize", transition: "all var(--m-base)" }}>{tab}</button>
                   ))}
                 </div>
                 <div style={{ display: "flex", gap: 4, marginLeft: "auto", alignItems: "center" }}>
@@ -1088,8 +1088,8 @@ export default function PersistenceModal() {
                       filteredItems.forEach((i) => s.add(persistItemKey(i)));
                       return { ...p, checkedItems: s };
                     });
-                  }} style={{ padding: "3px 8px", fontSize: 10, background: "transparent", color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 6, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>Select All ({filteredItems.length})</button>
-                  {checkedItems.size > 0 && <button onClick={() => setModal((p) => ({ ...p, checkedItems: new Set() }))} style={{ padding: "3px 8px", fontSize: 10, background: "transparent", color: th.textMuted, border: `1px solid ${th.border}`, borderRadius: 6, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Clear ({checkedItems.size})</button>}
+                  }} style={{ padding: "3px 8px", fontSize: 10, background: "transparent", color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 6, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>Select All ({filteredItems.length})</button>
+                  {checkedItems.size > 0 && <button onClick={() => setModal((p) => ({ ...p, checkedItems: new Set() }))} style={{ padding: "3px 8px", fontSize: 10, background: "transparent", color: th.textMuted, border: `1px solid ${th.border}`, borderRadius: 6, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Clear ({checkedItems.size})</button>}
                 <div style={{ width: 1, height: 14, background: th.border + "55", margin: "0 2px" }} />
                 <button onClick={() => {
                   const rows = filteredItems.map((item) => ({
@@ -1101,16 +1101,16 @@ export default function PersistenceModal() {
                     SuspiciousReasons: Array.isArray(item.suspiciousReasons) ? item.suspiciousReasons.join("; ") : "",
                   }));
                   _downloadFile(_toCSV(rows), "persistence-findings.csv", "text/csv");
-                }} style={{ padding: "3px 8px", fontSize: 10, background: "transparent", color: th.textMuted, border: `1px solid ${th.border}`, borderRadius: 6, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }} title="Export current filtered results as CSV">↓ CSV</button>
+                }} style={{ padding: "3px 8px", fontSize: 10, background: "transparent", color: th.textMuted, border: `1px solid ${th.border}`, borderRadius: 6, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }} title="Export current filtered results as CSV">↓ CSV</button>
                 <button onClick={() => {
                   const payload = { exportedAt: new Date().toISOString(), stats: data.stats, incidents: data.incidents || [], items: data.items || [] };
                   _downloadFile(JSON.stringify(payload, null, 2), "persistence-findings.json", "application/json");
-                }} style={{ padding: "3px 8px", fontSize: 10, background: "transparent", color: th.textMuted, border: `1px solid ${th.border}`, borderRadius: 6, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }} title="Export all findings as JSON">↓ JSON</button>
+                }} style={{ padding: "3px 8px", fontSize: 10, background: "transparent", color: th.textMuted, border: `1px solid ${th.border}`, borderRadius: 6, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }} title="Export all findings as JSON">↓ JSON</button>
                 </div>
               </div>
 
               {filteredItems.length === 0 && (
-                <div style={{ textAlign: "center", padding: "40px 20px", color: th.textMuted, fontSize: 13, fontFamily: "-apple-system, sans-serif" }}>
+                <div style={{ textAlign: "center", padding: "40px 20px", color: th.textMuted, fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                   No persistence mechanisms found{searchText || severityFilter !== "all" || categoryFilter !== "all" ? " matching filters" : ""}
                 </div>
               )}
@@ -1127,16 +1127,16 @@ export default function PersistenceModal() {
                       onMouseLeave={(e) => { if (!isExp) e.currentTarget.style.borderColor = SEVERITY_COLORS[inc.severity] + "22"; }}>
                       {/* Collapsed row */}
                       <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", minHeight: 28 }}>
-                        <span style={{ padding: "1px 6px", background: SEVERITY_COLORS[inc.severity] + "22", color: SEVERITY_COLORS[inc.severity], borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: "-apple-system, sans-serif", letterSpacing: "0.03em", flexShrink: 0 }}>{inc.severity}</span>
+                        <span style={{ padding: "1px 6px", background: SEVERITY_COLORS[inc.severity] + "22", color: SEVERITY_COLORS[inc.severity], borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "0.03em", flexShrink: 0 }}>{inc.severity}</span>
                         <span style={{ fontFamily: "monospace", fontSize: 9, color: th.accent, background: `${th.accent}15`, padding: "1px 4px", borderRadius: 3, fontWeight: 600, flexShrink: 0, minWidth: 20, textAlign: "center" }}>{inc.triageScore}</span>
                         <PaMitreBadge category={inc.category} />
-                        <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{inc.title}</span>
-                        {inc.computer && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: th.textMuted + "18", color: th.textDim, fontWeight: 500, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>{inc.computer}</span>}
-                        {inc.occurrenceCount > 1 && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.accent}15`, color: th.accent, fontWeight: 500, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>{inc.occurrenceCount}x</span>}
+                        <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{inc.title}</span>
+                        {inc.computer && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: th.textMuted + "18", color: th.textDim, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>{inc.computer}</span>}
+                        {inc.occurrenceCount > 1 && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.accent}15`, color: th.accent, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>{inc.occurrenceCount}x</span>}
                         {pills.slice(0, 3).map((p, i) => (
-                          <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: "-apple-system, sans-serif", flexShrink: 0, whiteSpace: "nowrap" }}>{p.text}</span>
+                          <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0, whiteSpace: "nowrap" }}>{p.text}</span>
                         ))}
-                        {inc.rmmTool && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: th.sev.high + "22", color: th.sev.high, fontWeight: 700, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", flexShrink: 0 }}>RMM</span>}
+                        {inc.rmmTool && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: th.sev.high + "22", color: th.sev.high, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", flexShrink: 0 }}>RMM</span>}
                       </div>
                       {/* Expanded detail */}
                       {isExp && (
@@ -1158,7 +1158,7 @@ export default function PersistenceModal() {
                           {inc.suspiciousReasons.length > 0 && (
                             <div style={{ marginBottom: 6, display: "flex", gap: 4, flexWrap: "wrap" }}>
                               {inc.suspiciousReasons.map((r, i) => (
-                                <span key={i} style={{ fontSize: 9, padding: "2px 7px", borderRadius: 4, background: `${th.danger}15`, color: th.danger, fontWeight: 500, fontFamily: "-apple-system, sans-serif" }}>{r}</span>
+                                <span key={i} style={{ fontSize: 9, padding: "2px 7px", borderRadius: 4, background: `${th.danger}15`, color: th.danger, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{r}</span>
                               ))}
                             </div>
                           )}
@@ -1166,14 +1166,14 @@ export default function PersistenceModal() {
                           {pills.length > 0 && (
                             <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 8 }}>
                               {pills.map((p, i) => (
-                                <span key={i} style={{ fontSize: 9, padding: "2px 7px", borderRadius: 4, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: "-apple-system, sans-serif" }}>{p.text}</span>
+                                <span key={i} style={{ fontSize: 9, padding: "2px 7px", borderRadius: 4, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{p.text}</span>
                               ))}
                             </div>
                           )}
                           {/* All occurrences when multiple */}
                           {inc.occurrenceCount > 1 && (
                             <div style={{ marginBottom: 8 }}>
-                              <div style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, marginBottom: 4, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", letterSpacing: "0.04em" }}>All Occurrences</div>
+                              <div style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, marginBottom: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", letterSpacing: "0.04em" }}>All Occurrences</div>
                               <div style={{ display: "flex", flexDirection: "column", gap: 2, maxHeight: 120, overflowY: "auto" }}>
                                 {inc.items.slice(0, 50).map((it, i) => (
                                   <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 9, fontFamily: "SF Mono, Menlo, monospace", color: th.textDim, padding: "2px 4px", borderRadius: 3, background: i % 2 === 0 ? "transparent" : `${th.border}11` }}>
@@ -1190,7 +1190,7 @@ export default function PersistenceModal() {
                           {/* Raw fields */}
                           {inc.details && Object.keys(inc.details).length > 0 && (
                             <div style={{ marginBottom: 8 }}>
-                              <div style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, marginBottom: 4, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", letterSpacing: "0.04em" }}>Raw Fields</div>
+                              <div style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, marginBottom: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", letterSpacing: "0.04em" }}>Raw Fields</div>
                               <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 12px" }}>
                                 {Object.entries(inc.details).filter(([k]) => !k.startsWith("_")).map(([k, v]) => v ? (
                                   <div key={k} style={{ fontSize: 9, fontFamily: "SF Mono, Menlo, monospace" }}>
@@ -1221,16 +1221,16 @@ export default function PersistenceModal() {
                       <button onClick={() => setModal((p) => ({ ...p, paFindingsView: "alerts" }))} style={_paBtnActive(paFindingsView === "alerts")}>Alerts ({sortedIncidents.length})</button>
                       <button onClick={() => setModal((p) => ({ ...p, paFindingsView: "items" }))} style={_paBtnActive(paFindingsView === "items")}>Items ({filteredItems.length})</button>
                       <span style={{ width: 1, height: 16, background: th.border, margin: "0 4px" }} />
-                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Sort:</span>
-                      <select value={paSortBy} onChange={(e) => setModal((p) => ({ ...p, paSortBy: e.target.value }))} style={{ fontSize: 9, padding: "2px 4px", background: th.bg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 3, fontFamily: "-apple-system, sans-serif" }}>
+                      <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Sort:</span>
+                      <select value={paSortBy} onChange={(e) => setModal((p) => ({ ...p, paSortBy: e.target.value }))} style={{ fontSize: 9, padding: "2px 4px", background: th.bg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         <option value="triage">Priority</option>
                         <option value="severity">Severity</option>
                         <option value="recency">Recency</option>
                         <option value="events">Events</option>
                       </select>
                       {paFindingsView === "alerts" && <>
-                        <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Group:</span>
-                        <select value={paGroupBy} onChange={(e) => setModal((p) => ({ ...p, paGroupBy: e.target.value }))} style={{ fontSize: 9, padding: "2px 4px", background: th.bg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 3, fontFamily: "-apple-system, sans-serif" }}>
+                        <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Group:</span>
+                        <select value={paGroupBy} onChange={(e) => setModal((p) => ({ ...p, paGroupBy: e.target.value }))} style={{ fontSize: 9, padding: "2px 4px", background: th.bg, color: th.text, border: `1px solid ${th.border}`, borderRadius: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                           <option value="incident">By Incident</option>
                           <option value="host">By Host</option>
                           <option value="technique">By Technique</option>
@@ -1239,7 +1239,7 @@ export default function PersistenceModal() {
                       </>}
                       <span style={{ width: 1, height: 16, background: th.border, margin: "0 4px" }} />
                       {Object.entries((paFindingsView === "alerts" ? data.stats.byIncidentSeverity : data.stats.bySeverity) || {}).filter(([, v]) => v > 0).map(([sev, cnt]) => (
-                        <span key={sev} style={{ display: "inline-flex", alignItems: "center", gap: 3, padding: "2px 7px", background: SEVERITY_COLORS[sev] + "15", color: SEVERITY_COLORS[sev], borderRadius: 4, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase" }}>
+                        <span key={sev} style={{ display: "inline-flex", alignItems: "center", gap: 3, padding: "2px 7px", background: SEVERITY_COLORS[sev] + "15", color: SEVERITY_COLORS[sev], borderRadius: 4, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase" }}>
                           {cnt} {sev}
                         </span>
                       ))}
@@ -1250,13 +1250,13 @@ export default function PersistenceModal() {
                       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
                         {paGroupedEntries ? paGroupedEntries.map(([gKey, gIncs]) => (
                           <div key={gKey}>
-                            <div style={{ fontSize: 10, fontWeight: 600, color: th.textDim, padding: "6px 0 4px", fontFamily: "-apple-system, sans-serif", borderBottom: `1px solid ${th.border}`, marginBottom: 4 }}>
+                            <div style={{ fontSize: 10, fontWeight: 600, color: th.textDim, padding: "6px 0 4px", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', borderBottom: `1px solid ${th.border}`, marginBottom: 4 }}>
                               {gKey} <span style={{ fontWeight: 400, color: th.textMuted }}>({gIncs.length} incidents) | Top score: {Math.max(...gIncs.map(i => i.triageScore || 0))}</span>
                             </div>
                             {gIncs.map(inc => _renderIncCard(inc))}
                           </div>
                         )) : sortedIncidents.map(inc => _renderIncCard(inc))}
-                        {sortedIncidents.length === 0 && <div style={{ fontSize: 11, color: th.textMuted, fontFamily: "-apple-system, sans-serif", padding: 20, textAlign: "center" }}>No persistence incidents found matching filters.</div>}
+                        {sortedIncidents.length === 0 && <div style={{ fontSize: 11, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', padding: 20, textAlign: "center" }}>No persistence incidents found matching filters.</div>}
                       </div>
                     )}
 
@@ -1268,19 +1268,19 @@ export default function PersistenceModal() {
                             onClick={() => _paOpenInTimeline({ ...item, firstSeen: item.timestamp, lastSeen: item.timestamp, mode: item.mode, source: item.source, artifact: item.artifact, computer: item.computer })}>
                             <span style={{ padding: "1px 5px", background: SEVERITY_COLORS[item.severity] + "22", color: SEVERITY_COLORS[item.severity], borderRadius: 3, fontSize: 8, fontWeight: 700, textTransform: "uppercase", flexShrink: 0 }}>{item.severity}</span>
                             <span style={{ fontFamily: "monospace", fontSize: 9, color: th.accent, background: `${th.accent}15`, padding: "1px 4px", borderRadius: 3, fontWeight: 600, flexShrink: 0 }}>{item.riskScore}</span>
-                            <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 500, fontSize: 10, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{item.name}</span>
+                            <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 500, fontSize: 10, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{item.name}</span>
                             <span style={{ color: th.textMuted, fontSize: 9, fontFamily: "monospace", flexShrink: 0 }}>{(item.timestamp || "").slice(0, 19)}</span>
-                            {item.computer && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: th.textMuted + "18", color: th.textDim, fontWeight: 500, flexShrink: 0, fontFamily: "-apple-system, sans-serif" }}>{item.computer}</span>}
+                            {item.computer && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: th.textMuted + "18", color: th.textDim, fontWeight: 500, flexShrink: 0, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{item.computer}</span>}
                             {(item.evidencePills || []).slice(0, 2).map((p, i) => (
-                              <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, flexShrink: 0, whiteSpace: "nowrap", fontFamily: "-apple-system, sans-serif" }}>{p.text}</span>
+                              <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, flexShrink: 0, whiteSpace: "nowrap", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{p.text}</span>
                             ))}
                           </div>
                         ))}
-                        {filteredItems.length > (modal._itemsLimit || 500) && <div style={{ fontSize: 10, color: th.textMuted, padding: 6, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 8 }}>
+                        {filteredItems.length > (modal._itemsLimit || 500) && <div style={{ fontSize: 10, color: th.textMuted, padding: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 8 }}>
                           <span style={{ fontStyle: "italic" }}>Showing {modal._itemsLimit || 500} of {filteredItems.length}</span>
-                          <button onClick={() => setModal(p => ({ ...p, _itemsLimit: (p._itemsLimit || 500) + 500 }))} style={{ padding: "2px 10px", fontSize: 9, background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Load more</button>
+                          <button onClick={() => setModal(p => ({ ...p, _itemsLimit: (p._itemsLimit || 500) + 500 }))} style={{ padding: "2px 10px", fontSize: 9, background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Load more</button>
                         </div>}
-                        {filteredItems.length === 0 && <div style={{ fontSize: 11, color: th.textMuted, fontFamily: "-apple-system, sans-serif", padding: 20, textAlign: "center" }}>No items found matching filters.</div>}
+                        {filteredItems.length === 0 && <div style={{ fontSize: 11, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', padding: 20, textAlign: "center" }}>No items found matching filters.</div>}
                       </div>
                     )}
                   </div>
@@ -1409,11 +1409,11 @@ export default function PersistenceModal() {
                   <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6, flexWrap: "wrap" }}>
                     {Object.entries(TL_MODES).map(([k, m]) => (
                       <button key={k} onClick={() => setModal((p) => ({ ...p, tlMode: k }))} title={m.desc}
-                        style={{ padding: "3px 10px", fontSize: 10, fontWeight: tlMode === k ? 700 : 500, background: tlMode === k ? th.accent : `${th.accent}15`, color: tlMode === k ? "#fff" : th.accent, border: `1px solid ${tlMode === k ? th.accent : th.accent + "33"}`, borderRadius: 4, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>{m.label}</button>
+                        style={{ padding: "3px 10px", fontSize: 10, fontWeight: tlMode === k ? 700 : 500, background: tlMode === k ? th.accent : `${th.accent}15`, color: tlMode === k ? "#fff" : th.accent, border: `1px solid ${tlMode === k ? th.accent : th.accent + "33"}`, borderRadius: 4, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{m.label}</button>
                     ))}
-                    {tlMode === "custom" && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", fontStyle: "italic" }}>Custom sort/filter</span>}
+                    {tlMode === "custom" && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontStyle: "italic" }}>Custom sort/filter</span>}
                     <span style={{ width: 1, height: 16, background: th.border, margin: "0 2px" }} />
-                    <label style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", cursor: "pointer" }}>
+                    <label style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "pointer" }}>
                       <input type="checkbox" checked={suspOnly} onChange={(e) => {
                         if (e.target.checked) setModal((p) => ({ ...p, tlMode: "custom", _tlSuspOnly: true }));
                         else setModal((p) => ({ ...p, _tlSuspOnly: false, tlMode: p.tlMode === "custom" ? "chronology" : p.tlMode }));
@@ -1421,7 +1421,7 @@ export default function PersistenceModal() {
                       Suspicious Only
                     </label>
                     {/* Banner summary */}
-                    {suspCount > 0 && <span style={{ marginLeft: "auto", fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                    {suspCount > 0 && <span style={{ marginLeft: "auto", fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       <span style={{ color: th.danger, fontWeight: 600 }}>{suspCount} suspicious</span> across {suspHosts} host{suspHosts !== 1 ? "s" : ""}
                       {topCats.length > 0 && <> | Top: {topCats.join(", ")}</>}
                       {topPills.length > 0 && <> | {topPills.map(([t, c]) => `${c} ${t}`).join(", ")}</>}
@@ -1437,17 +1437,17 @@ export default function PersistenceModal() {
                             const cur = p.tlCatFilter ? new Set(p.tlCatFilter) : new Set(allCatKeys);
                             if (cur.has(cat)) cur.delete(cat); else cur.add(cat);
                             return { ...p, tlCatFilter: cur.size === allCatKeys.length ? null : cur };
-                          })} style={{ padding: "2px 7px", fontSize: 9, background: active ? `${th.accent}18` : "transparent", color: active ? th.accent : th.textMuted + "66", border: `1px solid ${active ? th.accent + "33" : th.border + "22"}`, borderRadius: 3, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: active ? 600 : 400 }}>
+                          })} style={{ padding: "2px 7px", fontSize: 9, background: active ? `${th.accent}18` : "transparent", color: active ? th.accent : th.textMuted + "66", border: `1px solid ${active ? th.accent + "33" : th.border + "22"}`, borderRadius: 3, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: active ? 600 : 400 }}>
                             {cat} ({catCounts[cat] || 0})
                           </button>
                         );
                       })}
-                      {tlCatFilter && <button onClick={() => setModal((p) => ({ ...p, tlCatFilter: null }))} style={{ padding: "2px 7px", fontSize: 9, background: "transparent", color: th.textMuted, border: `1px solid ${th.border}22`, borderRadius: 3, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Reset</button>}
+                      {tlCatFilter && <button onClick={() => setModal((p) => ({ ...p, tlCatFilter: null }))} style={{ padding: "2px 7px", fontSize: 9, background: "transparent", color: th.textMuted, border: `1px solid ${th.border}22`, borderRadius: 3, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Reset</button>}
                     </div>
                   )}
                   {/* Active filter indicator */}
                   {activeFilterCount > 0 && (
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 8px", marginBottom: 6, background: `${th.accent}11`, borderRadius: 6, fontSize: 10, color: th.accent, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 8px", marginBottom: 6, background: `${th.accent}11`, borderRadius: 6, fontSize: 10, color: th.accent, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       <span style={{ fontWeight: 600 }}>Filter active ({activeFilterCount} column{activeFilterCount > 1 ? "s" : ""})</span>
                       <span style={{ fontSize: 10, color: th.textMuted }}>— {tlFiltered.length} of {filteredItems.length} items</span>
                       <button onClick={() => setModal((p) => ({ ...p, tableColFilters: {} }))} style={{ marginLeft: "auto", padding: "1px 8px", fontSize: 9, background: th.accent, color: "#fff", border: "none", borderRadius: 4, cursor: "pointer", fontWeight: 600 }}>Clear All</button>
@@ -1468,7 +1468,7 @@ export default function PersistenceModal() {
                     }} style={{ width: 13, height: 13, cursor: "pointer", accentColor: th.accent, flexShrink: 0 }} title={sorted.length > 0 && sorted.slice(0, modal._tlRowLimit || 500).every((i) => isChecked(i)) ? "Deselect all" : "Select all visible"} />
                     {tlCols.map((col) => (
                       <div key={col.key} style={{ width: gtlw(col.key), minWidth: 40, flexShrink: 0, display: "flex", alignItems: "center", position: "relative", userSelect: "none", gap: 3 }}>
-                        <span onClick={() => col.key !== "evidence" && toggleTlSort(col.key)} style={{ fontSize: 10, fontWeight: 600, color: tlSortCol === col.key ? th.accent : th.textMuted, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase", letterSpacing: 0.5, cursor: col.key !== "evidence" ? "pointer" : "default", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        <span onClick={() => col.key !== "evidence" && toggleTlSort(col.key)} style={{ fontSize: 10, fontWeight: 600, color: tlSortCol === col.key ? th.accent : th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase", letterSpacing: 0.5, cursor: col.key !== "evidence" ? "pointer" : "default", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                           {col.label}{tlSortCol === col.key ? (tlSortDir === "asc" ? " \u25B2" : " \u25BC") : ""}
                         </span>
                         {col.key !== "evidence" && col.key !== "riskScore" && <span style={{ cursor: "pointer", fontSize: 9, color: colFilters[col.key] ? th.accent : th.textMuted, flexShrink: 0, marginLeft: "auto", paddingRight: 8, opacity: colFilters[col.key] ? 1 : 0.5 }}
@@ -1490,7 +1490,7 @@ export default function PersistenceModal() {
                             onClick={() => setModal((p) => ({ ...p, _expandedStreak: p._expandedStreak === idx ? null : idx }))}>
                             <div style={{ position: "absolute", left: -17, width: 8, height: 8, borderRadius: 4, background: th.textMuted + "44", border: `2px solid ${th.modalBg}`, zIndex: 1 }} />
                             <span style={{ width: 13, flexShrink: 0, fontSize: 9, textAlign: "center", color: th.textMuted }}>{expanded ? "\u25BC" : "\u25B6"}</span>
-                            <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                            <span style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                               <span style={{ fontWeight: 500 }}>{rep.artifact || rep.name}</span>
                               {rep.computer && <span> on {rep.computer}</span>}
                               <span style={{ padding: "1px 5px", marginLeft: 6, borderRadius: 3, background: `${th.border}22`, fontSize: 9, fontWeight: 600 }}>\u00D7 {count}</span>
@@ -1519,16 +1519,16 @@ export default function PersistenceModal() {
                       <input type="checkbox" checked={isChecked(item)} onChange={(e) => toggleCheck(item, e)} onClick={(e) => e.stopPropagation()} style={{ width: 13, height: 13, cursor: "pointer", accentColor: th.accent, flexShrink: 0 }} />
                       <span style={{ width: gtlw("timestamp"), minWidth: 40, fontSize: 10, color: isLowRisk ? th.textDim : th.textMuted, fontFamily: "SF Mono, Menlo, monospace", flexShrink: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.timestamp ? String(item.timestamp).substring(0, 19) : "\u2014"}</span>
                       <span style={{ width: gtlw("severity"), minWidth: 40, fontSize: 9, flexShrink: 0 }}>
-                        <span style={{ padding: "1px 5px", borderRadius: 3, background: (SEVERITY_COLORS[item.severity] || th.textMuted) + "20", color: SEVERITY_COLORS[item.severity] || th.textMuted, fontWeight: 700, fontFamily: "-apple-system, sans-serif", textTransform: "uppercase" }}>{item.severity.substring(0, 4)}</span>
+                        <span style={{ padding: "1px 5px", borderRadius: 3, background: (SEVERITY_COLORS[item.severity] || th.textMuted) + "20", color: SEVERITY_COLORS[item.severity] || th.textMuted, fontWeight: 700, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "uppercase" }}>{item.severity.substring(0, 4)}</span>
                       </span>
                       <span style={{ width: gtlw("riskScore"), minWidth: 40, fontSize: 10, fontFamily: "monospace", fontWeight: 600, textAlign: "right", paddingRight: 6, color: (item.riskScore || 0) >= 8 ? th.sev.critical : (item.riskScore || 0) >= 6 ? th.sev.high : th.textMuted, flexShrink: 0 }}>{item.riskScore || 0}{item.confidence === "confirmed" ? <span style={{ fontSize: 6, color: th.sev.clean, marginLeft: 2 }}>●</span> : item.confidence === "likely" ? <span style={{ fontSize: 6, color: th.sev.high, marginLeft: 2 }}>●</span> : null}</span>
-                      <span style={{ width: gtlw("name"), minWidth: 40, fontSize: 11, fontWeight: 500, color: isLowRisk ? th.textDim : th.text, fontFamily: "-apple-system, sans-serif", flexShrink: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      <span style={{ width: gtlw("name"), minWidth: 40, fontSize: 11, fontWeight: 500, color: isLowRisk ? th.textDim : th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {item.name}{item.isSuspicious && <span style={{ fontSize: 7, padding: "1px 4px", marginLeft: 4, borderRadius: 2, background: `${th.danger}22`, color: th.danger, fontWeight: 700, textTransform: "uppercase" }}>!</span>}{item.rmmTool && <span title="Remote Management tool" style={{ fontSize: 7, padding: "1px 4px", marginLeft: 4, borderRadius: 2, background: th.sev.high + "22", color: th.sev.high, fontWeight: 700, textTransform: "uppercase" }}>RMM</span>}
                       </span>
                       <span title={item.artifact || ""} style={{ width: gtlw("artifact"), minWidth: 40, fontSize: 10, color: item.isSuspicious ? (th.danger) : isLowRisk ? th.textDim : th.textMuted, fontWeight: item.isSuspicious ? 500 : 400, fontFamily: "SF Mono, Menlo, monospace", flexShrink: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.artifact || ""}</span>
                       <span style={{ width: gtlw("evidence"), minWidth: 40, flexShrink: 0, display: "flex", gap: 3, alignItems: "center", overflow: "hidden" }}>
                         {(item.evidencePills || []).filter(p => p.type !== "target").slice(0, 3).map((p, i) => (
-                          <span key={i} style={{ fontSize: 8, padding: "1px 4px", borderRadius: 3, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap", flexShrink: 0 }}>{p.text}</span>
+                          <span key={i} style={{ fontSize: 8, padding: "1px 4px", borderRadius: 3, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap", flexShrink: 0 }}>{p.text}</span>
                         ))}
                         {(!item.evidencePills || item.evidencePills.filter(p => p.type !== "target").length === 0) && <span style={{ fontSize: 9, color: th.textMuted + "44" }}>\u2014</span>}
                       </span>
@@ -1536,11 +1536,11 @@ export default function PersistenceModal() {
                     </div>
                     );
                   })}
-                  {sorted.length > (modal._tlRowLimit || 500) && <div style={{ padding: "8px 0 4px 10px", fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif", display: "flex", alignItems: "center", gap: 8 }}>
+                  {sorted.length > (modal._tlRowLimit || 500) && <div style={{ padding: "8px 0 4px 10px", fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{ fontStyle: "italic" }}>Showing {modal._tlRowLimit || 500} of {sorted.length}</span>
-                    <button onClick={() => setModal(p => ({ ...p, _tlRowLimit: (p._tlRowLimit || 500) + 500 }))} style={{ padding: "2px 10px", fontSize: 9, background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Load more</button>
+                    <button onClick={() => setModal(p => ({ ...p, _tlRowLimit: (p._tlRowLimit || 500) + 500 }))} style={{ padding: "2px 10px", fontSize: 9, background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Load more</button>
                   </div>}
-                  {displayRows.length === 0 && <div style={{ padding: "20px 10px", fontSize: 11, color: th.textMuted, textAlign: "center", fontFamily: "-apple-system, sans-serif" }}>No items match current filters{tlMode === "triage" ? " — try Hunt or Chronology mode" : ""}</div>}
+                  {displayRows.length === 0 && <div style={{ padding: "20px 10px", fontSize: 11, color: th.textMuted, textAlign: "center", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>No items match current filters{tlMode === "triage" ? " — try Hunt or Chronology mode" : ""}</div>}
                   {/* Column filter dropdown popup */}
                   {filterOpen && (
                     <>
@@ -1782,7 +1782,7 @@ export default function PersistenceModal() {
                       <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{rep?.name || inc.category}</span>
                       {inc.occurrenceCount > 1 && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.accent}15`, color: th.accent, fontWeight: 600, flexShrink: 0 }}>{inc.occurrenceCount}x</span>}
                       {inc.rmmTool && <span style={{ fontSize: 7, padding: "1px 4px", borderRadius: 2, background: th.sev.high + "22", color: th.sev.high, fontWeight: 700, textTransform: "uppercase", flexShrink: 0 }}>RMM</span>}
-                      {topPills.map((p, i) => <span key={i} style={{ fontSize: 7, padding: "1px 4px", borderRadius: 2, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "15", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap", flexShrink: 0 }}>{p.text}</span>)}
+                      {topPills.map((p, i) => <span key={i} style={{ fontSize: 7, padding: "1px 4px", borderRadius: 2, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "15", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap", flexShrink: 0 }}>{p.text}</span>)}
                     </span>;
                   }
                   if (col.key === "timestamp") {
@@ -1806,15 +1806,15 @@ export default function PersistenceModal() {
                     <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", borderBottom: `1px solid ${th.border}22` }}>
                       {Object.entries(TBL_MODES).map(([k, m]) => (
                         <button key={k} onClick={() => setModal((p) => ({ ...p, tblMode: k, _expandedCluster: null }))} title={m.desc}
-                          style={{ padding: "3px 10px", fontSize: 10, fontWeight: tblMode === k ? 700 : 500, background: tblMode === k ? th.accent : `${th.accent}15`, color: tblMode === k ? "#fff" : th.accent, border: `1px solid ${tblMode === k ? th.accent : th.accent + "33"}`, borderRadius: 4, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>{m.label}</button>
+                          style={{ padding: "3px 10px", fontSize: 10, fontWeight: tblMode === k ? 700 : 500, background: tblMode === k ? th.accent : `${th.accent}15`, color: tblMode === k ? "#fff" : th.accent, border: `1px solid ${tblMode === k ? th.accent : th.accent + "33"}`, borderRadius: 4, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{m.label}</button>
                       ))}
-                      {tblMode === "custom" && <span style={{ fontSize: 9, color: th.textMuted, fontStyle: "italic", fontFamily: "-apple-system, sans-serif" }}>Custom</span>}
+                      {tblMode === "custom" && <span style={{ fontSize: 9, color: th.textMuted, fontStyle: "italic", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Custom</span>}
                       <button onClick={() => setModal(p => ({ ...p, _tblHideExpected: !p._tblHideExpected }))} title="Hide expected/whitelisted items"
-                        style={{ padding: "2px 8px", fontSize: 9, fontWeight: hideExpected ? 600 : 400, background: hideExpected ? `${th.accent}15` : "transparent", color: hideExpected ? th.accent : th.textMuted, border: `1px solid ${hideExpected ? th.accent + "33" : th.border + "33"}`, borderRadius: 3, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>
+                        style={{ padding: "2px 8px", fontSize: 9, fontWeight: hideExpected ? 600 : 400, background: hideExpected ? `${th.accent}15` : "transparent", color: hideExpected ? th.accent : th.textMuted, border: `1px solid ${hideExpected ? th.accent + "33" : th.border + "33"}`, borderRadius: 3, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         {hideExpected ? "Expected Hidden" : "Hide Expected"}
                       </button>
-                      {expectedHiddenCount > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", fontStyle: "italic" }}>{expectedHiddenCount} hidden</span>}
-                      <span style={{ marginLeft: "auto", fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                      {expectedHiddenCount > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontStyle: "italic" }}>{expectedHiddenCount} hidden</span>}
+                      <span style={{ marginLeft: "auto", fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         {useCollapse ? `${sortedIncidentsTable.length} clusters` : `${tableFiltered.length} items`}
                         {useCollapse && sortedIncidentsTable.filter(i => i.isSuspicious).length > 0 && <span style={{ color: th.danger, fontWeight: 600 }}> | {sortedIncidentsTable.filter(i => i.isSuspicious).length} suspicious</span>}
                       </span>
@@ -1837,7 +1837,7 @@ export default function PersistenceModal() {
                           </div>
                           {orderedCols.map((c) => (
                             <div key={c.key} draggable onDragStart={(e) => onColDragStart(e, c.key)} onDragOver={(e) => e.preventDefault()} onDrop={(e) => onColDrop(e, c.key)} onDragEnd={() => setModal((p) => ({ ...p, dragCol: null }))}
-                              style={{ width: gw(c.key), flexShrink: 0, padding: "6px 8px", fontSize: 10, fontWeight: 600, color: sortCol === c.key ? th.accent : th.textMuted, cursor: "grab", fontFamily: "-apple-system, sans-serif", userSelect: "none", position: "relative", opacity: modal.dragCol === c.key ? 0.4 : 1, transition: "opacity var(--m-base)", display: "flex", alignItems: "center", gap: 2 }}>
+                              style={{ width: gw(c.key), flexShrink: 0, padding: "6px 8px", fontSize: 10, fontWeight: 600, color: sortCol === c.key ? th.accent : th.textMuted, cursor: "grab", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', userSelect: "none", position: "relative", opacity: modal.dragCol === c.key ? 0.4 : 1, transition: "opacity var(--m-base)", display: "flex", alignItems: "center", gap: 2 }}>
                               <span onClick={() => toggleSort(c.key)} style={{ cursor: "pointer", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                 {c.label}{sortCol === c.key ? (sortDir === "asc" ? " \u25B2" : " \u25BC") : ""}
                               </span>
@@ -1864,7 +1864,7 @@ export default function PersistenceModal() {
                                 onMouseLeave={(e) => e.currentTarget.style.background = inc.isSuspicious ? `${(th.danger)}06` : "transparent"}>
                                 <div style={{ width: 30, flexShrink: 0, padding: "5px 8px" }} />
                                 {orderedCols.map((col) => (
-                                  <div key={col.key} style={{ width: gw(col.key), flexShrink: 0, padding: "5px 8px", fontSize: col.key === "riskScore" ? 11 : 10, color: col.key === "name" || col.key === "category" ? th.text : col.key === "artifact" && inc.isSuspicious ? (th.danger) : th.textMuted, fontWeight: col.key === "name" ? 500 : col.key === "artifact" && inc.isSuspicious ? 600 : 400, fontFamily: col.key === "artifact" || col.key === "command" || col.key === "timestamp" ? "SF Mono, Menlo, monospace" : "-apple-system, sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                                  <div key={col.key} style={{ width: gw(col.key), flexShrink: 0, padding: "5px 8px", fontSize: col.key === "riskScore" ? 11 : 10, color: col.key === "name" || col.key === "category" ? th.text : col.key === "artifact" && inc.isSuspicious ? (th.danger) : th.textMuted, fontWeight: col.key === "name" ? 500 : col.key === "artifact" && inc.isSuspicious ? 600 : 400, fontFamily: col.key === "artifact" || col.key === "command" || col.key === "timestamp" ? "SF Mono, Menlo, monospace" : '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                     {renderIncCell(inc, col)}
                                   </div>
                                 ))}
@@ -1880,7 +1880,7 @@ export default function PersistenceModal() {
                                       <input type="checkbox" checked={isChecked(item)} onChange={(e) => toggleCheck(item, e)} onClick={(e) => e.stopPropagation()} style={{ width: 13, height: 13, cursor: "pointer", accentColor: th.accent }} />
                                     </div>
                                     {orderedCols.map((col) => (
-                                      <div key={col.key} style={{ width: gw(col.key), flexShrink: 0, padding: "5px 8px", fontSize: 10, opacity: 0.75, color: th.textDim, fontFamily: col.key === "artifact" || col.key === "command" || col.key === "timestamp" ? "SF Mono, Menlo, monospace" : "-apple-system, sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                                      <div key={col.key} style={{ width: gw(col.key), flexShrink: 0, padding: "5px 8px", fontSize: 10, opacity: 0.75, color: th.textDim, fontFamily: col.key === "artifact" || col.key === "command" || col.key === "timestamp" ? "SF Mono, Menlo, monospace" : '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                         {renderCell(item, col)}
                                       </div>
                                     ))}
@@ -1903,7 +1903,7 @@ export default function PersistenceModal() {
                               <input type="checkbox" checked={isChecked(item)} onChange={(e) => toggleCheck(item, e)} onClick={(e) => e.stopPropagation()} style={{ width: 13, height: 13, cursor: "pointer", accentColor: th.accent }} />
                             </div>
                             {orderedCols.map((col) => (
-                              <div key={col.key} title={col.key === "artifact" && item.isSuspicious ? item.suspiciousReasons?.join(", ") : undefined} style={{ width: gw(col.key), flexShrink: 0, padding: "5px 8px", fontSize: col.key === "riskScore" ? 11 : 10, color: col.key === "name" || col.key === "category" ? th.text : col.key === "artifact" && item.isSuspicious ? (th.danger) : th.textMuted, fontWeight: col.key === "name" ? 500 : col.key === "artifact" && item.isSuspicious ? 600 : 400, fontFamily: col.key === "artifact" || col.key === "command" || col.key === "timestamp" ? "SF Mono, Menlo, monospace" : "-apple-system, sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                              <div key={col.key} title={col.key === "artifact" && item.isSuspicious ? item.suspiciousReasons?.join(", ") : undefined} style={{ width: gw(col.key), flexShrink: 0, padding: "5px 8px", fontSize: col.key === "riskScore" ? 11 : 10, color: col.key === "name" || col.key === "category" ? th.text : col.key === "artifact" && item.isSuspicious ? (th.danger) : th.textMuted, fontWeight: col.key === "name" ? 500 : col.key === "artifact" && item.isSuspicious ? 600 : 400, fontFamily: col.key === "artifact" || col.key === "command" || col.key === "timestamp" ? "SF Mono, Menlo, monospace" : '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                 {renderCell(item, col)}
                               </div>
                             ))}
@@ -1913,9 +1913,9 @@ export default function PersistenceModal() {
                     </div>
                     {displayData.length > (modal._tblLimit || 500) && <div style={{ padding: "6px 10px", fontSize: 10, color: th.textMuted, borderTop: `1px solid ${th.border}11`, display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{ fontStyle: "italic" }}>Showing {modal._tblLimit || 500} of {displayData.length} {useCollapse ? "clusters" : "items"}</span>
-                      <button onClick={() => setModal(p => ({ ...p, _tblLimit: (p._tblLimit || 500) + 500 }))} style={{ padding: "2px 10px", fontSize: 9, background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Load more</button>
+                      <button onClick={() => setModal(p => ({ ...p, _tblLimit: (p._tblLimit || 500) + 500 }))} style={{ padding: "2px 10px", fontSize: 9, background: `${th.accent}15`, color: th.accent, border: `1px solid ${th.accent}33`, borderRadius: 3, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Load more</button>
                     </div>}
-                    {displayData.length === 0 && <div style={{ padding: "20px 10px", fontSize: 11, color: th.textMuted, textAlign: "center", fontFamily: "-apple-system, sans-serif" }}>No items match current filters{tblMode === "triage" ? " \u2014 try Review or Raw mode" : ""}</div>}
+                    {displayData.length === 0 && <div style={{ padding: "20px 10px", fontSize: 11, color: th.textMuted, textAlign: "center", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>No items match current filters{tblMode === "triage" ? " \u2014 try Review or Raw mode" : ""}</div>}
                     {/* Column filter dropdown popup */}
                     {filterOpen && (
                       <>
@@ -2001,9 +2001,9 @@ export default function PersistenceModal() {
                 {selItem.rmmTool && <span style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: th.sev.high + "22", color: th.sev.high, fontWeight: 700, textTransform: "uppercase" }}>RMM</span>}
                 {(selItem.tags || []).filter(t => t !== "RMM Tool").map((t, i) => <span key={i} style={{ fontSize: 8, padding: "1px 5px", borderRadius: 3, background: `${th.accent}22`, color: th.accent, fontWeight: 600, textTransform: "uppercase" }}>{t}</span>)}
                 <PaMitreBadge category={selItem.category} />
-                <span style={{ fontSize: 13, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{selItem.name}</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{selItem.name}</span>
                 <span style={{ fontSize: 10, color: th.textMuted, marginLeft: "auto", display: "flex", alignItems: "center", gap: 6 }}>Risk Score: <span style={{ fontWeight: 700, color: selItem.riskScore >= 8 ? th.sev.critical : selItem.riskScore >= 6 ? th.sev.high : th.textMuted }}>{selItem.riskScore}/10</span>
-                  {selItem.confidence && <span style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, fontWeight: 600, fontFamily: "-apple-system, sans-serif", textTransform: "capitalize", background: selItem.confidence === "confirmed" ? th.sev.clean + "20" : selItem.confidence === "likely" ? th.sev.high + "20" : (th.textMuted + "15"), color: selItem.confidence === "confirmed" ? th.sev.clean : selItem.confidence === "likely" ? th.sev.high : th.textMuted }}>{selItem.confidence}</span>}
+                  {selItem.confidence && <span style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textTransform: "capitalize", background: selItem.confidence === "confirmed" ? th.sev.clean + "20" : selItem.confidence === "likely" ? th.sev.high + "20" : (th.textMuted + "15"), color: selItem.confidence === "confirmed" ? th.sev.clean : selItem.confidence === "likely" ? th.sev.high : th.textMuted }}>{selItem.confidence}</span>}
                 </span>
                 <button onClick={() => setModal((p) => ({ ...p, selectedPersistKey: null }))} style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 14, padding: "0 4px", lineHeight: 1 }} title="Close">&times;</button>
               </div>
@@ -2018,7 +2018,7 @@ export default function PersistenceModal() {
                   { label: "Confidence", value: selItem.confidence ? selItem.confidence.charAt(0).toUpperCase() + selItem.confidence.slice(1) : "" },
                 ].filter(f => f.value).map((f, i) => (
                   <div key={i} style={{ display: "flex", gap: 6, alignItems: "baseline" }}>
-                    <span style={{ fontSize: 10, color: th.accent, fontWeight: 600, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>{f.label}:</span>
+                    <span style={{ fontSize: 10, color: th.accent, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>{f.label}:</span>
                     <span style={{ fontSize: 10, color: th.text, fontFamily: "SF Mono, Menlo, monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.value}</span>
                   </div>
                 ))}
@@ -2035,14 +2035,14 @@ export default function PersistenceModal() {
                 if (sameAH.length <= 1 && otherCats.length === 0 && userOther.length === 0) return null;
                 return (
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap", padding: "6px 0", borderTop: `1px solid ${th.border}15`, borderBottom: `1px solid ${th.border}15` }}>
-                    {sameAH.length > 1 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                    {sameAH.length > 1 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       <span style={{ fontWeight: 600, color: th.accent }}>{sameAH.length}</span> occurrences on {ctxHost}
                       {sahFirst && sahLast && sahFirst !== sahLast && <span style={{ marginLeft: 4, fontFamily: "SF Mono, Menlo, monospace", fontSize: 8 }}>({String(sahFirst).substring(0, 10)} \u2014 {String(sahLast).substring(0, 10)})</span>}
                     </span>}
-                    {otherCats.length > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                    {otherCats.length > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       Also in: {otherCats.map((c, i) => <span key={i} style={{ fontSize: 8, padding: "1px 4px", borderRadius: 3, marginLeft: 2, background: `${th.accent}12`, color: th.accent, fontWeight: 500 }}>{c}</span>)}
                     </span>}
-                    {userOther.length > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>
+                    {userOther.length > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       {ctxUser} \u2192 <span style={{ fontWeight: 600, color: th.text }}>{userOther.length}</span> other artifact{userOther.length !== 1 ? "s" : ""}
                       {userOther.length <= 3 && <span style={{ fontFamily: "SF Mono, Menlo, monospace", fontSize: 8, marginLeft: 4, color: th.textDim }}>({userOther.map(a => (a || "").split("\\").pop()).join(", ")})</span>}
                     </span>}
@@ -2052,24 +2052,24 @@ export default function PersistenceModal() {
               {/* Artifact + Command */}
               {selItem.artifact && (
                 <div style={{ display: "flex", gap: 6, alignItems: "baseline" }}>
-                  <span style={{ fontSize: 10, color: th.accent, fontWeight: 600, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>Artifact:</span>
+                  <span style={{ fontSize: 10, color: th.accent, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>Artifact:</span>
                   <span style={{ fontSize: 10, color: selItem.isSuspicious ? (th.danger) : th.text, fontWeight: selItem.isSuspicious ? 600 : 400, fontFamily: "SF Mono, Menlo, monospace", wordBreak: "break-all" }}>{selItem.artifact}</span>
                 </div>
               )}
               {selItem.command && (
                 <div style={{ display: "flex", gap: 6, alignItems: "baseline" }}>
-                  <span style={{ fontSize: 10, color: th.accent, fontWeight: 600, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>Command:</span>
+                  <span style={{ fontSize: 10, color: th.accent, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>Command:</span>
                   <span style={{ fontSize: 10, color: th.text, fontFamily: "SF Mono, Menlo, monospace", wordBreak: "break-all", maxHeight: 60, overflow: "auto" }}>{selItem.command}</span>
                 </div>
               )}
               {/* All extracted details */}
               {selItem.details && Object.keys(selItem.details).length > 0 && (
                 <div style={{ background: `${th.modalBg}cc`, borderRadius: 6, padding: "8px 10px", border: `1px solid ${th.border}22` }}>
-                  <div style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 4, fontFamily: "-apple-system, sans-serif" }}>Extracted Fields</div>
+                  <div style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Extracted Fields</div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "3px 16px" }}>
                     {Object.entries(selItem.details).filter(([k]) => !k.startsWith("_")).map(([k, v]) => (
                       <div key={k} style={{ display: "flex", gap: 6, alignItems: "baseline" }}>
-                        <span style={{ fontSize: 10, color: th.accent + "cc", fontWeight: 500, fontFamily: "-apple-system, sans-serif", flexShrink: 0 }}>{k}:</span>
+                        <span style={{ fontSize: 10, color: th.accent + "cc", fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flexShrink: 0 }}>{k}:</span>
                         <span style={{ fontSize: 10, color: th.text, fontFamily: "SF Mono, Menlo, monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={v}>{v}</span>
                       </div>
                     ))}
@@ -2080,16 +2080,16 @@ export default function PersistenceModal() {
               {selItem.isSuspicious && selItem.suspiciousReasons?.length > 0 && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                   {selItem.suspiciousReasons.map((r, i) => (
-                    <span key={i} style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, background: `${th.danger}15`, color: th.danger, fontFamily: "-apple-system, sans-serif" }}>{r}</span>
+                    <span key={i} style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, background: `${th.danger}15`, color: th.danger, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{r}</span>
                   ))}
                 </div>
               )}
               {/* Evidence pills */}
               {selItem.evidencePills?.length > 0 && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-                  <span style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, fontFamily: "-apple-system, sans-serif", marginRight: 2 }}>Evidence:</span>
+                  <span style={{ fontSize: 9, color: th.textMuted, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginRight: 2 }}>Evidence:</span>
                   {selItem.evidencePills.filter(p => p.type !== "target").map((p, i) => (
-                    <span key={i} style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: "-apple-system, sans-serif" }}>{p.text}</span>
+                    <span key={i} style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, background: (PA_PILL_COLORS[p.type] || th.sev.low) + "18", color: PA_PILL_COLORS[p.type] || th.sev.low, fontWeight: 500, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{p.text}</span>
                   ))}
                 </div>
               )}
@@ -2098,13 +2098,13 @@ export default function PersistenceModal() {
                 {selItem.artifact && <button onClick={() => {
                   const leaf = (selItem.artifact || "").split(/[/\\]/).pop().replace(/\{[0-9a-f-]+\}$/i, "").trim();
                   setModal((p) => ({ ...p, searchTerm: leaf || selItem.artifact, tableColFilters: {}, viewTab: "timeline", tlMode: "chronology", tlCatFilter: null }));
-                }} style={{ fontSize: 9, padding: "3px 8px", borderRadius: 4, background: `${th.accent}11`, color: th.accent, border: `1px solid ${th.accent}22`, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>Same Artifact</button>}
+                }} style={{ fontSize: 9, padding: "3px 8px", borderRadius: 4, background: `${th.accent}11`, color: th.accent, border: `1px solid ${th.accent}22`, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>Same Artifact</button>}
                 {selItem.computer && <button onClick={() => {
                   setModal((p) => ({ ...p, tableColFilters: { computer: [selItem.computer] }, searchTerm: "", viewTab: "timeline", tlMode: "chronology", tlCatFilter: null }));
-                }} style={{ fontSize: 9, padding: "3px 8px", borderRadius: 4, background: `${th.accent}11`, color: th.accent, border: `1px solid ${th.accent}22`, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>Same Host</button>}
+                }} style={{ fontSize: 9, padding: "3px 8px", borderRadius: 4, background: `${th.accent}11`, color: th.accent, border: `1px solid ${th.accent}22`, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>Same Host</button>}
                 {selItem.user && <button onClick={() => {
                   setModal((p) => ({ ...p, tableColFilters: { user: [selItem.user] }, searchTerm: "", viewTab: "timeline", tlMode: "chronology", tlCatFilter: null }));
-                }} style={{ fontSize: 9, padding: "3px 8px", borderRadius: 4, background: `${th.accent}11`, color: th.accent, border: `1px solid ${th.accent}22`, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>Same User</button>}
+                }} style={{ fontSize: 9, padding: "3px 8px", borderRadius: 4, background: `${th.accent}11`, color: th.accent, border: `1px solid ${th.accent}22`, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>Same User</button>}
                 <button onClick={() => {
                   const lines = [`[${selItem.severity.toUpperCase()}] ${selItem.name}`, `Category: ${selItem.category}`, `Source: ${selItem.source}`, `Timestamp: ${selItem.timestamp}`, `Computer: ${selItem.computer}`, `User: ${selItem.user}`];
                   if (selItem.artifact) lines.push(`Artifact: ${selItem.artifact}`);
@@ -2117,7 +2117,7 @@ export default function PersistenceModal() {
                   const mitre = PA_CAT_MITRE[selItem.category];
                   if (mitre) lines.push(`MITRE ATT&CK: ${mitre}`);
                   navigator.clipboard?.writeText?.(lines.join("\n"));
-                }} style={{ fontSize: 10, padding: "3px 10px", borderRadius: 6, background: th.accent + "18", color: th.accent, border: `1px solid ${th.accent}33`, cursor: "pointer", fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>Copy Details</button>
+                }} style={{ fontSize: 10, padding: "3px 10px", borderRadius: 6, background: th.accent + "18", color: th.accent, border: `1px solid ${th.accent}33`, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>Copy Details</button>
               </div>
             </div>
           );
@@ -2133,7 +2133,7 @@ export default function PersistenceModal() {
           )}
           {phase === "loading" && (
             <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
-              <span style={{ color: th.textMuted, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>{Math.round(modal.progress || 0)}% complete</span>
+              <span style={{ color: th.textMuted, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{Math.round(modal.progress || 0)}% complete</span>
               <button onClick={() => setModal((p) => ({ ...p, phase: "config", loading: false, progress: 0, _cancelled: true }))} style={{ ...ms.bs, borderRadius: 8 }}>Cancel</button>
             </div>
           )}
@@ -2143,7 +2143,7 @@ export default function PersistenceModal() {
               <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                 {checkedItems.size > 0 && (
                   <>
-                    <span style={{ fontSize: 11, color: th.accent, fontFamily: "-apple-system, sans-serif", fontWeight: 500 }}>{checkedItems.size} selected</span>
+                    <span style={{ fontSize: 11, color: th.accent, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 500 }}>{checkedItems.size} selected</span>
                     <button onClick={() => {
                       const hdr = "Severity\tDetection\tDetails\tTimestamp\tComputer\tUser\tSource\tRisk\n";
                       const body = [...checkedItems].map((key) => itemForKey(key)).filter(Boolean).map((i) => formatItemText(i)).join("\n");

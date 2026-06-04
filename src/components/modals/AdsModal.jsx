@@ -231,7 +231,7 @@ export default function AdsModal() {
   );
 
   const pill = (text, color = th.accent, bg = `${th.accent}22`) => (
-    <span style={{ fontSize: 9, padding: "2px 6px", borderRadius: 999, background: bg, color, fontWeight: 700, letterSpacing: "0.01em", fontFamily: "-apple-system, sans-serif" }}>{text}</span>
+    <span style={{ fontSize: 9, padding: "2px 6px", borderRadius: 999, background: bg, color, fontWeight: 700, letterSpacing: "0.01em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{text}</span>
   );
 
   return (
@@ -244,8 +244,8 @@ export default function AdsModal() {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="1.8" strokeLinecap="round"><rect x="4" y="4" width="16" height="16" rx="2" fill={th.accent + "18"}/><path d="M8 8h8"/><path d="M8 12h8" opacity="0.6"/><path d="M8 16h5" opacity="0.3"/></svg>
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.01em" }}>ADS Analyzer</h3>
-              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>Alternate Data Streams, Zone.Identifier, and download forensics</p>
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.01em" }}>ADS Analyzer</h3>
+              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Alternate Data Streams, Zone.Identifier, and download forensics</p>
             </div>
           </div>
           <button onClick={() => setModal(null)} style={{ background: "none", border: "none", color: th.textMuted, fontSize: 18, cursor: "pointer", padding: "4px 8px", lineHeight: 1 }}>{"\u2715"}</button>
@@ -258,7 +258,7 @@ export default function AdsModal() {
               <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg, ${th.accent}33, ${th.accent}11)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <div style={{ width: 20, height: 20, border: `2px solid ${th.accent}`, borderTopColor: "transparent", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
               </div>
-              <span style={{ color: th.textDim, fontSize: 13, fontFamily: "-apple-system, sans-serif" }}>Analyzing Alternate Data Streams...</span>
+              <span style={{ color: th.textDim, fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Analyzing Alternate Data Streams...</span>
             </div>
           )}
 
@@ -275,7 +275,7 @@ export default function AdsModal() {
               <div style={{ width: 44, height: 44, borderRadius: 12, background: `linear-gradient(135deg, ${th.textDim}33, ${th.textDim}11)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={th.textDim} strokeWidth="2" strokeLinecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 12h4"/></svg>
               </div>
-              <span style={{ color: th.textDim, fontSize: 13, fontFamily: "-apple-system, sans-serif" }}>No Alternate Data Streams found</span>
+              <span style={{ color: th.textDim, fontSize: 13, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>No Alternate Data Streams found</span>
             </div>
           )}
 
@@ -298,7 +298,7 @@ export default function AdsModal() {
               {isRawMft && (
                 <div style={{ display: "flex", gap: 8, alignItems: "flex-start", padding: "9px 12px", marginBottom: 14, borderRadius: 8, background: `${th.warning}12`, border: `1px solid ${th.warning}33` }}>
                   <span style={{ fontSize: 13, lineHeight: 1.3, color: th.warning, flexShrink: 0 }}>{"ⓘ"}</span>
-                  <span style={{ fontSize: 11, lineHeight: 1.45, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>
+                  <span style={{ fontSize: 11, lineHeight: 1.45, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                     Raw <strong style={{ color: th.text }}>$MFT</strong>: non-Zone alternate-stream <strong style={{ color: th.text }}>names &amp; sizes are recovered</strong> (the <span style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>file.txt:evil.exe</span> case, T1564.004), and resident <strong style={{ color: th.text }}>PE/MZ</strong> content is flagged — see "Files Carrying a Non-Zone Named Stream" below.{(d.totalAdsExecStreams || 0) > 0 ? <> <strong style={{ color: th.danger }}>{d.totalAdsExecStreams.toLocaleString()} look executable/script.</strong></> : null} Full content for <em>non-resident</em> streams (&gt;~700 B) still requires MFTECmd CSV / extraction; corroborate timing with USN StreamChange.
                   </span>
                 </div>
@@ -307,25 +307,25 @@ export default function AdsModal() {
               {/* Summary cards */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 16 }}>
                 <div style={{ padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 10, color: th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Files with ADS</div>
-                  <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{(d.totalWithAds || 0).toLocaleString()}</div>
+                  <div style={{ fontSize: 10, color: th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Files with ADS</div>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(d.totalWithAds || 0).toLocaleString()}</div>
                 </div>
                 {isRawMft ? (
                   <div title="Files carrying a named alternate data stream that is not (only) Zone.Identifier — candidate hidden streams (T1564.004). Stream names + sizes are recovered from $MFT; resident PE/MZ content is flagged." style={{ padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${(d.totalStreamCarriers || 0) > 0 ? th.warning : th.border}33`, borderRadius: 10, cursor: "help" }}>
-                    <div style={{ fontSize: 10, color: (d.totalStreamCarriers || 0) > 0 ? th.warning : th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Non-Zone Streams</div>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{(d.totalStreamCarriers || 0).toLocaleString()}</div>
-                    <div style={{ fontSize: 10, color: (d.totalAdsExecStreams || 0) > 0 ? th.danger : th.textMuted, marginTop: 3, fontFamily: "-apple-system, sans-serif" }}>{(d.totalAdsExecStreams || 0) > 0 ? `${d.totalAdsExecStreams.toLocaleString()} executable/script` : `named stream ≠ Zone.Identifier`}</div>
+                    <div style={{ fontSize: 10, color: (d.totalStreamCarriers || 0) > 0 ? th.warning : th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Non-Zone Streams</div>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(d.totalStreamCarriers || 0).toLocaleString()}</div>
+                    <div style={{ fontSize: 10, color: (d.totalAdsExecStreams || 0) > 0 ? th.danger : th.textMuted, marginTop: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(d.totalAdsExecStreams || 0) > 0 ? `${d.totalAdsExecStreams.toLocaleString()} executable/script` : `named stream ≠ Zone.Identifier`}</div>
                   </div>
                 ) : (
                   <div style={{ padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10 }}>
-                    <div style={{ fontSize: 10, color: th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>ADS Entries</div>
-                    <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{(d.totalAdsEntries || 0).toLocaleString()}</div>
+                    <div style={{ fontSize: 10, color: th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>ADS Entries</div>
+                    <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(d.totalAdsEntries || 0).toLocaleString()}</div>
                   </div>
                 )}
                 <div style={{ padding: "14px 16px", background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${(d.totalWithZoneId || 0) > 0 ? (th.danger) : th.border}33`, borderRadius: 10 }}>
-                  <div style={{ fontSize: 10, color: (d.totalWithZoneId || 0) > 0 ? (th.danger) : th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: "-apple-system, sans-serif" }}>Downloaded Files</div>
-                  <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{(d.totalWithZoneId || 0).toLocaleString()}</div>
-                  <div style={{ fontSize: 10, color: th.textMuted, marginTop: 3, fontFamily: "-apple-system, sans-serif" }}>Zone.Identifier present</div>
+                  <div style={{ fontSize: 10, color: (d.totalWithZoneId || 0) > 0 ? (th.danger) : th.accent, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Downloaded Files</div>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{(d.totalWithZoneId || 0).toLocaleString()}</div>
+                  <div style={{ fontSize: 10, color: th.textMuted, marginTop: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Zone.Identifier present</div>
                 </div>
               </div>
 
@@ -345,12 +345,12 @@ export default function AdsModal() {
                       <span title="A stream's EXISTENCE is structural ($MFT); its TIMING rests on $SI (user-settable). Stream content for non-resident streams is not in $MFT — extract with MFTECmd to hash." style={{ padding: "2px 9px", borderRadius: 999, fontSize: 9, fontWeight: 600, letterSpacing: "0.03em", color: th.textMuted, background: `${th.border}22`, border: `1px solid ${th.border}33`, cursor: "help" }}>$MFT-derived</span>
                       {v.severityScore > 0 && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "'SF Mono',Menlo,monospace" }}>score {v.severityScore}/100</span>}
                     </div>
-                    <div style={{ fontSize: 12, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4, marginBottom: 6 }}>{v.headline}</div>
-                    <div style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", lineHeight: 1.5 }}>{v.narrative}</div>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4, marginBottom: 6 }}>{v.headline}</div>
+                    <div style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.5 }}>{v.narrative}</div>
                     {(v.factors?.length ?? 0) > 0 && (
                       <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", gap: 6 }}>
                         {v.factors.map((f, i) => (
-                          <span key={i} title={f.detail} style={{ padding: "3px 8px", borderRadius: 8, fontSize: 9, fontWeight: 600, fontFamily: "-apple-system, sans-serif", color: f.severity === "high" ? th.danger : f.severity === "medium" ? th.warning : th.textDim, background: `${th.border}22`, border: `1px solid ${th.border}33`, cursor: "help" }}>{f.label}</span>
+                          <span key={i} title={f.detail} style={{ padding: "3px 8px", borderRadius: 8, fontSize: 9, fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', color: f.severity === "high" ? th.danger : f.severity === "medium" ? th.warning : th.textDim, background: `${th.border}22`, border: `1px solid ${th.border}33`, cursor: "help" }}>{f.label}</span>
                         ))}
                       </div>
                     )}
@@ -366,7 +366,7 @@ export default function AdsModal() {
                       <div style={{ marginTop: 10, paddingTop: 8, borderTop: `1px solid ${th.border}22`, display: "flex", flexWrap: "wrap", gap: 8 }}>
                         <span style={{ fontSize: 9, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", width: "100%" }}>Coverage</span>
                         {v.coverage.map((c, i) => (
-                          <span key={i} title={c.detail} style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 9, color: th.textDim, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>
+                          <span key={i} title={c.detail} style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 9, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>
                             <span style={{ width: 7, height: 7, borderRadius: 999, background: covColor(c.status), flexShrink: 0 }} />{c.label}
                           </span>
                         ))}
@@ -379,7 +379,7 @@ export default function AdsModal() {
               {d.summary?.narrative && (
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.accent}33`, borderRadius: 10, padding: "14px 16px", marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 6 }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Download Forensics Summary</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Download Forensics Summary</span>
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
                       {d.summary.execCount > 0 && pill(`${d.summary.execCount} exec/script`, th.danger, `${th.danger}22`)}
                       {d.summary.archiveCount > 0 && pill(`${d.summary.archiveCount} archive`, th.warning, `${th.warning}22`)}
@@ -387,15 +387,15 @@ export default function AdsModal() {
                       {d.summary.internalHostCount > 0 && pill(`${d.summary.internalHostCount} internal host`, "#6cb6ff", "#6cb6ff22")}
                     </div>
                   </div>
-                  <div style={{ fontSize: 12, color: th.text, lineHeight: 1.5, fontFamily: "-apple-system, sans-serif" }}>{d.summary.narrative}</div>
+                  <div style={{ fontSize: 12, color: th.text, lineHeight: 1.5, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{d.summary.narrative}</div>
                 </div>
               )}
 
               {(d.prioritizedDownloads || []).length > 0 && (
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.warning}33`, borderRadius: 10, padding: "12px 14px", marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Prioritized Downloads</span>
-                    <span style={{ fontSize: 10, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>ranked by extension, location, source, and MOTW context{zoneSampleNote ? ` • ${zoneSampleNote}` : ""}</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Prioritized Downloads</span>
+                    <span style={{ fontSize: 10, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>ranked by extension, location, source, and MOTW context{zoneSampleNote ? ` • ${zoneSampleNote}` : ""}</span>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {d.prioritizedDownloads.slice(0, 8).map((f, i) => (
@@ -426,8 +426,8 @@ export default function AdsModal() {
               {totalZoned > 0 && (
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, padding: "14px", marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 10 }}>
-                    <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Zone Distribution <span style={{ fontSize: 9, fontWeight: 500, color: th.textMuted }}>(all {(d.totalWithZoneId || 0).toLocaleString()} downloads)</span></span>
-                    {(d.zoneNoUrlCount || 0) > 0 && <span title="Zone.Identifier present but no HostUrl/ReferrerUrl recorded (URL-less MOTW, or a Zone blob dropped at the parser size cap)." style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>{d.zoneNoUrlCount.toLocaleString()} with no source URL</span>}
+                    <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Zone Distribution <span style={{ fontSize: 9, fontWeight: 500, color: th.textMuted }}>(all {(d.totalWithZoneId || 0).toLocaleString()} downloads)</span></span>
+                    {(d.zoneNoUrlCount || 0) > 0 && <span title="Zone.Identifier present but no HostUrl/ReferrerUrl recorded (URL-less MOTW, or a Zone blob dropped at the parser size cap)." style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>{d.zoneNoUrlCount.toLocaleString()} with no source URL</span>}
                   </div>
                   <div style={{ display: "flex", height: 22, borderRadius: 6, overflow: "hidden", border: `1px solid ${th.border}33`, marginBottom: 10 }}>
                     {[
@@ -438,7 +438,7 @@ export default function AdsModal() {
                       { label: "Restricted", count: zb.restricted || 0, color: zoneColors.Restricted },
                       { label: "Unknown", count: zb.unknown || 0, color: th.textMuted },
                     ].filter((z) => z.count > 0).map((z, i) => (
-                      <div key={i} title={`${z.label}: ${z.count}`} style={{ flex: z.count, background: `linear-gradient(180deg, ${z.color}cc, ${z.color}88)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 600, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,0.4)", fontFamily: "-apple-system, sans-serif" }}>
+                      <div key={i} title={`${z.label}: ${z.count}`} style={{ flex: z.count, background: `linear-gradient(180deg, ${z.color}cc, ${z.color}88)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 600, color: "#fff", textShadow: "0 1px 2px rgba(0,0,0,0.4)", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         {(z.count / totalZoned * 100) >= 10 ? `${z.label} ${z.count}` : ""}
                       </div>
                     ))}
@@ -452,7 +452,7 @@ export default function AdsModal() {
                       { label: "Restricted", count: zb.restricted || 0, color: zoneColors.Restricted },
                       { label: "Unknown", count: zb.unknown || 0, color: th.textMuted },
                     ].map((z, i) => (
-                      <span key={i} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif" }}>
+                      <span key={i} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                         <div style={{ width: 8, height: 8, borderRadius: 2, background: z.color }} />
                         {z.label}: {z.count.toLocaleString()} ({totalZoned > 0 ? ((z.count / totalZoned) * 100).toFixed(1) : 0}%)
                       </span>
@@ -469,11 +469,11 @@ export default function AdsModal() {
                       <div onClick={() => toggleAll("adSelExec", d.downloadedExecutables.length)} style={cbStyle(selExec.size === d.downloadedExecutables.length && d.downloadedExecutables.length > 0)}>
                         {selExec.size === d.downloadedExecutables.length && d.downloadedExecutables.length > 0 && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>}
                       </div>
-                      <span style={{ fontSize: 11, fontWeight: 600, color: th.danger, fontFamily: "-apple-system, sans-serif" }}>Downloaded Executables ({d.downloadedExecutables.length})</span>
+                      <span style={{ fontSize: 11, fontWeight: 600, color: th.danger, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Downloaded Executables ({d.downloadedExecutables.length})</span>
                     </div>
                   </div>
                   <div style={{ maxHeight: 220, overflow: "auto" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
                       <div style={{ width: 14, flexShrink: 0 }} />
                       {adHdrCol(execW[0], "FileName", "adSortExec", "fileName", "adExecColW", defExecW, 0)}
                       {adHdrCol(execW[1], "Ext", "adSortExec", "extension", "adExecColW", defExecW, 1)}
@@ -506,7 +506,7 @@ export default function AdsModal() {
                 {(d.topDownloadDirs || []).length > 0 && (
                   <div style={{ flex: 1, minWidth: 0, background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, overflow: "hidden" }}>
                     <div style={{ padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Top Download Directories</span>
+                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Top Download Directories</span>
                     </div>
                     <div style={{ maxHeight: 200, overflow: "auto", padding: "4px 0" }}>
                       {d.topDownloadDirs.map((dir, i) => {
@@ -531,11 +531,11 @@ export default function AdsModal() {
                 {((d.referrerUrls || []).length > 0 || (d.hostUrls || []).length > 0) && (
                   <div style={{ flex: 1, minWidth: 0, background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, overflow: "hidden" }}>
                     <div style={{ padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>URLs from Zone.Identifier{zoneSampleNote ? <span style={{ fontSize: 9, fontWeight: 500, color: th.textMuted }}> ({zoneSampleNote})</span> : null}</span>
+                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>URLs from Zone.Identifier{zoneSampleNote ? <span style={{ fontSize: 9, fontWeight: 500, color: th.textMuted }}> ({zoneSampleNote})</span> : null}</span>
                     </div>
                     <div style={{ maxHeight: 200, overflow: "auto", padding: "8px 12px" }}>
                       {(d.referrerUrls || []).length > 0 && (<>
-                        <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4, fontFamily: "-apple-system, sans-serif" }}>Referrer URLs</div>
+                        <div style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Referrer URLs</div>
                         {d.referrerUrls.slice(0, 10).map((u, i) => (
                           <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "2px 0", fontSize: 10, fontFamily: "'SF Mono',Menlo,monospace" }}>
                             <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: th.text, flex: 1, minWidth: 0 }} title={u.url}>{u.url}</span>
@@ -544,7 +544,7 @@ export default function AdsModal() {
                         ))}
                       </>)}
                       {(d.hostUrls || []).length > 0 && (<>
-                        <div title="Folded onto the delivery host (the IOC): all downloads from the same HostUrl host are counted together." style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginTop: 10, marginBottom: 4, fontFamily: "-apple-system, sans-serif", cursor: "help" }}>Download Hosts</div>
+                        <div title="Folded onto the delivery host (the IOC): all downloads from the same HostUrl host are counted together." style={{ fontSize: 9, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginTop: 10, marginBottom: 4, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', cursor: "help" }}>Download Hosts</div>
                         {d.hostUrls.slice(0, 10).map((u, i) => (
                           <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "2px 0", fontSize: 10, fontFamily: "'SF Mono',Menlo,monospace" }}>
                             <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: th.text, flex: 1, minWidth: 0 }} title={u.url}>{u.url}</span>
@@ -562,7 +562,7 @@ export default function AdsModal() {
                   {(d.internalHosts || []).length > 0 && (
                     <div style={{ flex: 1, minWidth: 0, background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid #6cb6ff33`, borderRadius: 10, overflow: "hidden" }}>
                       <div style={{ padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: "#6cb6ff", fontFamily: "-apple-system, sans-serif" }}>Internal / Private Source Hosts</span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: "#6cb6ff", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Internal / Private Source Hosts</span>
                       </div>
                       <div style={{ maxHeight: 190, overflow: "auto", padding: "8px 12px" }}>
                         {d.internalHosts.slice(0, 10).map((h, i) => (
@@ -580,7 +580,7 @@ export default function AdsModal() {
                   {(d.sourceClusters || []).length > 0 && (
                     <div style={{ flex: 1, minWidth: 0, background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.border}33`, borderRadius: 10, overflow: "hidden" }}>
                       <div style={{ padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Source Clusters{zoneSampleNote ? <span style={{ fontSize: 9, fontWeight: 500, color: th.textMuted }}> ({zoneSampleNote})</span> : null}</span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Source Clusters{zoneSampleNote ? <span style={{ fontSize: 9, fontWeight: 500, color: th.textMuted }}> ({zoneSampleNote})</span> : null}</span>
                       </div>
                       <div style={{ maxHeight: 190, overflow: "auto", padding: "8px 12px" }}>
                         {d.sourceClusters.slice(0, 8).map((c, i) => (
@@ -606,7 +606,7 @@ export default function AdsModal() {
                   {(d.archiveLineage || []).length > 0 && (
                     <div style={{ flex: 1.2, minWidth: 0, background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.warning}33`, borderRadius: 10, overflow: "hidden" }}>
                       <div style={{ padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Archive / Extraction Lineage</span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Archive / Extraction Lineage</span>
                       </div>
                       <div style={{ maxHeight: 240, overflow: "auto", padding: "8px 12px" }}>
                         {d.archiveLineage.slice(0, 8).map((a, i) => (
@@ -630,14 +630,14 @@ export default function AdsModal() {
                   {(d.motwSuspicious || []).length > 0 && (
                     <div style={{ flex: 0.8, minWidth: 0, background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.danger}33`, borderRadius: 10, overflow: "hidden" }}>
                       <div style={{ padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: th.danger, fontFamily: "-apple-system, sans-serif" }}>Possible MOTW Loss / Tamper</span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: th.danger, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Possible MOTW Loss / Tamper</span>
                       </div>
                       <div style={{ maxHeight: 240, overflow: "auto", padding: "8px 12px" }}>
                         {d.motwSuspicious.slice(0, 10).map((m, i) => (
                           <div key={i} style={{ padding: "7px 0", borderBottom: i === d.motwSuspicious.slice(0, 10).length - 1 ? "none" : `1px solid ${th.border}15` }}>
                             <div style={{ color: th.text, fontSize: 10, fontWeight: 700, fontFamily: "'SF Mono',Menlo,monospace" }}>{m.childName}</div>
                             <div style={{ marginTop: 3, color: th.textMuted, fontSize: 9, fontFamily: "'SF Mono',Menlo,monospace" }}>{m.archiveName}</div>
-                            <div style={{ marginTop: 4, fontSize: 9, color: th.warning, fontFamily: "-apple-system, sans-serif" }}>{m.reason}</div>
+                            <div style={{ marginTop: 4, fontSize: 9, color: th.warning, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{m.reason}</div>
                           </div>
                         ))}
                       </div>
@@ -649,7 +649,7 @@ export default function AdsModal() {
               {(d.adsAnomalies || []).length > 0 && (
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.warning}33`, borderRadius: 10, padding: "12px 14px", marginBottom: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Non-Zone ADS Anomalies</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Non-Zone ADS Anomalies</span>
                     {pill(`${d.adsAnomalies.length}`, th.warning, `${th.warning}22`)}
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -662,8 +662,8 @@ export default function AdsModal() {
               {(d.streamCarriers || []).length > 0 && (
                 <div style={{ background: `linear-gradient(160deg, ${th.panelBg}cc, ${th.modalBg}88)`, backdropFilter: "blur(12px)", border: `1px solid ${th.warning}33`, borderRadius: 10, marginBottom: 16, overflow: "hidden" }}>
                   <div style={{ padding: "10px 12px", borderBottom: `1px solid ${th.border}22` }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif" }}>Files Carrying a Non-Zone Named Stream ({d.streamCarriers.length.toLocaleString()}{d.totalStreamCarriers > d.streamCarriers.length ? ` of ${d.totalStreamCarriers.toLocaleString()}` : ""})</span>
-                    <div style={{ marginTop: 3, fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif", lineHeight: 1.4 }}>HasAds set with no Zone.Identifier — a candidate hidden stream (e.g. <span style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>invoice.pdf:payload.exe</span>).{isRawMft ? " Stream name(s) + size are recovered from $MFT (resident PE/MZ flagged ⚑); full content for non-resident streams needs MFTECmd CSV / extraction." : ""}</div>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Files Carrying a Non-Zone Named Stream ({d.streamCarriers.length.toLocaleString()}{d.totalStreamCarriers > d.streamCarriers.length ? ` of ${d.totalStreamCarriers.toLocaleString()}` : ""})</span>
+                    <div style={{ marginTop: 3, fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.4 }}>HasAds set with no Zone.Identifier — a candidate hidden stream (e.g. <span style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>invoice.pdf:payload.exe</span>).{isRawMft ? " Stream name(s) + size are recovered from $MFT (resident PE/MZ flagged ⚑); full content for non-resident streams needs MFTECmd CSV / extraction." : ""}</div>
                     {/* T6: forgery-resistant corroboration coverage. $SI (the timing axis here) is user-settable. */}
                     {(() => {
                       const c = d.correlation || {}; const sr = d.siReliability || {};
@@ -678,7 +678,7 @@ export default function AdsModal() {
                       if (c.evtxCapped) bits.push(`EID 15 scan capped at ${(c.evtxScanned || 0).toLocaleString()}`);
                       const siBit = (sr.suspectStreamCarriers || 0) > 0 ? `${sr.suspectStreamCarriers.toLocaleString()} of ${(sr.totalStreamCarriers || 0).toLocaleString()} carrier(s) have timestomped-looking $SI` : "";
                       return (
-                        <div style={{ marginTop: 5, fontSize: 9, fontFamily: "-apple-system, sans-serif", lineHeight: 1.45, color: haveCompanion ? th.success : th.textDim, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+                        <div style={{ marginTop: 5, fontSize: 9, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', lineHeight: 1.45, color: haveCompanion ? th.success : th.textDim, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
                           {haveCompanion
                             ? <span title="Forgery-resistant cross-artifact corroboration: USN journal NamedData*/StreamChange reasons and Sysmon EID 15 (FileCreateStreamHash) are stamped at the real operation, unlike $SI.">✓ {bits.join("  •  ")}</span>
                             : <span style={{ color: th.warning }} title="The non-Zone-ADS surface and its timing here come from $MFT alone, and the ordering rests on $SI (user-settable). Open a USN ($J) or EVTX (Sysmon) companion tab to corroborate.">⚠ Single-source $MFT — load a USN ($J) or EVTX companion tab to corroborate stream activity</span>}
@@ -688,7 +688,7 @@ export default function AdsModal() {
                     })()}
                   </div>
                   <div style={{ maxHeight: 220, overflow: "auto" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
                       <div style={{ width: 200, flexShrink: 0 }}>FileName</div>
                       <div style={{ width: 230, flexShrink: 0 }}>Stream(s)</div>
                       <div style={{ width: 220, flexShrink: 0 }}>ParentPath</div>
@@ -713,8 +713,8 @@ export default function AdsModal() {
                         <div style={{ width: 130, flexShrink: 0, fontSize: 10, color: f.siSuspect ? th.warning : th.text, display: "flex", alignItems: "center", gap: 3 }} title={f.siSuspect ? "$SI ($SI<$FN or sub-second-zeroed) looks timestomped — this Created time is unreliable; rely on USN/EVTX corroboration." : undefined}>{f.siSuspect ? "⚠ " : ""}{(f.created || "").slice(0, 19)}</div>
                         <div style={{ width: 70, flexShrink: 0, color: th.textDim }}>{f.fileSize || ""}</div>
                         <div style={{ width: 150, flexShrink: 0, display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
-                          {f.usnCorroboration ? <span title={`USN journal: ${f.usnCorroboration.namedStreamOps} named-stream/StreamChange op(s)${f.usnCorroboration.lastTs ? ` — last ${String(f.usnCorroboration.lastTs).slice(0, 19)}` : ""} (forgery-resistant). ${f.usnCorroboration.strong ? "Matched on MFT entry + name (strong)." : "Matched on file name only — USN carries no path, so a same-named file elsewhere is possible (weaker)."}`} style={{ fontSize: 9, padding: "1px 5px", borderRadius: 4, color: th.success, background: `${th.success}1e`, border: `1px solid ${th.success}44`, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap" }}>✓ USN {f.usnCorroboration.namedStreamOps}{f.usnCorroboration.strong ? "" : "~"}</span> : null}
-                          {f.evtxCorroboration ? <span title={`Sysmon EID 15 (FileCreateStreamHash): ${f.evtxCorroboration.streamCreates} event(s)${(f.evtxCorroboration.samples || [])[0] ? `\n${f.evtxCorroboration.samples[0].text}` : ""}`} style={{ fontSize: 9, padding: "1px 5px", borderRadius: 4, color: th.success, background: `${th.success}1e`, border: `1px solid ${th.success}44`, fontFamily: "-apple-system, sans-serif", whiteSpace: "nowrap" }}>✓ EID15 {f.evtxCorroboration.streamCreates}</span> : null}
+                          {f.usnCorroboration ? <span title={`USN journal: ${f.usnCorroboration.namedStreamOps} named-stream/StreamChange op(s)${f.usnCorroboration.lastTs ? ` — last ${String(f.usnCorroboration.lastTs).slice(0, 19)}` : ""} (forgery-resistant). ${f.usnCorroboration.strong ? "Matched on MFT entry + name (strong)." : "Matched on file name only — USN carries no path, so a same-named file elsewhere is possible (weaker)."}`} style={{ fontSize: 9, padding: "1px 5px", borderRadius: 4, color: th.success, background: `${th.success}1e`, border: `1px solid ${th.success}44`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap" }}>✓ USN {f.usnCorroboration.namedStreamOps}{f.usnCorroboration.strong ? "" : "~"}</span> : null}
+                          {f.evtxCorroboration ? <span title={`Sysmon EID 15 (FileCreateStreamHash): ${f.evtxCorroboration.streamCreates} event(s)${(f.evtxCorroboration.samples || [])[0] ? `\n${f.evtxCorroboration.samples[0].text}` : ""}`} style={{ fontSize: 9, padding: "1px 5px", borderRadius: 4, color: th.success, background: `${th.success}1e`, border: `1px solid ${th.success}44`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', whiteSpace: "nowrap" }}>✓ EID15 {f.evtxCorroboration.streamCreates}</span> : null}
                           {!f.usnCorroboration && !f.evtxCorroboration ? (() => {
                             const haveComp = d.correlation && (d.correlation.usnAvailable || d.correlation.evtxAvailable);
                             const title = !haveComp ? "No USN/EVTX companion loaded — single-source $MFT." : (f.corrChecked ? "Checked: no matching USN named-stream / Sysmon EID 15 event for this file (uncorroborated — $MFT only)." : "Not checked — beyond the corroboration sample.");
@@ -735,11 +735,11 @@ export default function AdsModal() {
                       <div onClick={() => toggleAll("adSelZone", d.zoneIdFiles.length)} style={cbStyle(selZone.size === d.zoneIdFiles.length && d.zoneIdFiles.length > 0)}>
                         {selZone.size === d.zoneIdFiles.length && d.zoneIdFiles.length > 0 && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>}
                       </div>
-                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>All Zone.Identifier Files ({d.zoneIdFiles.length.toLocaleString()}{d.totalWithZoneId > d.zoneIdFiles.length ? ` of ${d.totalWithZoneId.toLocaleString()}` : ""})</span>
+                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>All Zone.Identifier Files ({d.zoneIdFiles.length.toLocaleString()}{d.totalWithZoneId > d.zoneIdFiles.length ? ` of ${d.totalWithZoneId.toLocaleString()}` : ""})</span>
                     </div>
                   </div>
                   <div style={{ maxHeight: 200, overflow: "auto" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
                       <div style={{ width: 14, flexShrink: 0 }} />
                       {adHdrCol(zoneW[0], "FileName", "adSortZone", "fileName", "adZoneColW", defZoneW, 0)}
                       {adHdrCol(zoneW[1], "Ext", "adSortZone", "extension", "adZoneColW", defZoneW, 1)}
@@ -775,11 +775,11 @@ export default function AdsModal() {
                       <div onClick={() => toggleAll("adSelAds", d.adsEntries.length)} style={cbStyle(selAds.size === d.adsEntries.length && d.adsEntries.length > 0)}>
                         {selAds.size === d.adsEntries.length && d.adsEntries.length > 0 && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>}
                       </div>
-                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: "-apple-system, sans-serif" }}>ADS Entries ({d.adsEntries.length.toLocaleString()}{d.totalAdsEntries > d.adsEntries.length ? ` of ${d.totalAdsEntries.toLocaleString()}` : ""})</span>
+                      <span style={{ fontSize: 11, fontWeight: 600, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>ADS Entries ({d.adsEntries.length.toLocaleString()}{d.totalAdsEntries > d.adsEntries.length ? ` of ${d.totalAdsEntries.toLocaleString()}` : ""})</span>
                     </div>
                   </div>
                   <div style={{ maxHeight: 200, overflow: "auto" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: "-apple-system, sans-serif", position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", fontSize: 10, fontWeight: 600, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.04em", borderBottom: `1px solid ${th.border}33`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', position: "sticky", top: 0, background: th.modalBg, zIndex: 1, minWidth: "fit-content" }}>
                       <div style={{ width: 14, flexShrink: 0 }} />
                       {adHdrCol(adsW[0], "FileName", "adSortAds", "fileName", "adAdsColW", defAdsW, 0)}
                       {adHdrCol(adsW[1], "ParentPath", "adSortAds", "parentPath", "adAdsColW", defAdsW, 1)}
@@ -807,7 +807,7 @@ export default function AdsModal() {
         {/* Footer */}
         {!loading && data && !isIpcError(data) && (
           <div style={{ padding: "12px 20px", borderTop: `1px solid ${th.border}22`, display: "flex", gap: 10, justifyContent: "space-between", alignItems: "center", flexShrink: 0, background: `linear-gradient(135deg, ${th.panelBg}ee, ${th.modalBg}dd)`, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}>
-            <div style={{ minHeight: 16, fontSize: 10, color: /fail/i.test(modal.adTagMsg || "") ? th.danger : (th.success || th.accent), fontFamily: "-apple-system, sans-serif" }}>{modal.adTagMsg || ""}</div>
+            <div style={{ minHeight: 16, fontSize: 10, color: /fail/i.test(modal.adTagMsg || "") ? th.danger : (th.success || th.accent), fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{modal.adTagMsg || ""}</div>
             <div style={{ display: "flex", gap: 10 }}>
               {totalSelected > 0 && <button onClick={copySelected} style={{ ...ms.bs, position: "relative" }}>Copy Selected <span style={{ marginLeft: 4, fontSize: 9, padding: "1px 5px", borderRadius: 8, background: `${th.accent}33`, color: th.accent }}>{totalSelected}</span></button>}
               <button onClick={copyReport} style={ms.bs}>Copy Summary</button>

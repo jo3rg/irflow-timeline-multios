@@ -63,7 +63,7 @@ export default function ColumnStatsModal() {
               ].map((c) => (
                 <div key={c.label} style={{ background: th.bgAlt, border: `1px solid ${th.border}`, borderRadius: 8, padding: "10px 12px", textAlign: "center" }}>
                   <div style={{ fontSize: 18, fontWeight: 700, color: th.text, fontFamily: "'SF Mono',Menlo,monospace" }}>{c.value}</div>
-                  <div style={{ fontSize: 10, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginTop: 2, fontFamily: "-apple-system, sans-serif" }}>{c.label}</div>
+                  <div style={{ fontSize: 10, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginTop: 2, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.label}</div>
                 </div>
               ))}
             </div>

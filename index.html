@@ -7,7 +7,18 @@
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body, #root { height: 100%; overflow: hidden; }
-      body { background: #0f1114; }
+      body {
+        background: #0f1114;
+        /* System font stack: macOS / Windows / Linux / ChromeOS each pick the
+           first name they recognize, falling back to a generic sans-serif.
+           This is the default for any element that doesn't set fontFamily inline. */
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", "Cantarell", "Roboto", "Helvetica Neue", sans-serif;
+        font-size: 13px;
+        color: #e0ddd8;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
       ::-webkit-scrollbar { width: 10px; height: 10px; }
       ::-webkit-scrollbar-track { background: #0f1114; }
       ::-webkit-scrollbar-thumb { background: #333639; border-radius: 5px; }

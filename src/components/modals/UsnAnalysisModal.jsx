@@ -422,7 +422,7 @@ export default function UsnAnalysisModal() {
     "rename-burst": "#D4783A",
     "stream-activity": "#D4956A",
   }[key] || "#E8A050");
-  const tagPill = (tag, color = "#E8A050") => ({ fontSize: 9, padding: "2px 7px", borderRadius: 999, background: `${color}16`, color, border: `1px solid ${color}28`, fontFamily: "-apple-system, sans-serif", fontWeight: 600 });
+  const tagPill = (tag, color = "#E8A050") => ({ fontSize: 9, padding: "2px 7px", borderRadius: 999, background: `${color}16`, color, border: `1px solid ${color}28`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', fontWeight: 600 });
   const incidentSeverity = (score) => score >= 10 ? { label: "High", color: th.accent } : score >= 6 ? { label: "Medium", color: "#E8A050" } : { label: "Low", color: "#C8A882" };
   const likelyFindingSeverity = (finding) => ({
     critical: { label: "Critical", color: "#C44D1E" },
@@ -597,7 +597,7 @@ export default function UsnAnalysisModal() {
     const secSev = secStats ? incidentSeverity(secStats.priorityScore || 0) : { label: "Info", color: sec.color };
     return (
       <div key={sec.key} style={{ marginBottom: 10, borderRadius: 10, overflow: "hidden", border: `1px solid ${sec.color}18`, background: `linear-gradient(135deg, ${sec.color}04, ${th.modalBg}88)`, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", boxShadow: `0 2px 12px ${sec.color}08, 0 0 0 1px rgba(255,255,255,0.02) inset` }}>
-        <button onClick={() => toggleExpand(sec.key, hasVisibleEvents)} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 14px", background: `linear-gradient(135deg, ${sec.color}0a, ${sec.color}04)`, border: "none", borderBottom: isExpanded ? `1px solid ${sec.color}15` : "none", color: th.text, cursor: hasVisibleEvents ? "pointer" : "default", textAlign: "left", fontFamily: "-apple-system, sans-serif", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}>
+        <button onClick={() => toggleExpand(sec.key, hasVisibleEvents)} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "11px 14px", background: `linear-gradient(135deg, ${sec.color}0a, ${sec.color}04)`, border: "none", borderBottom: isExpanded ? `1px solid ${sec.color}15` : "none", color: th.text, cursor: hasVisibleEvents ? "pointer" : "default", textAlign: "left", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}>
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke={sec.color} strokeWidth="1.5" strokeLinecap="round" style={{ transform: isExpanded ? "rotate(90deg)" : "rotate(0deg)", transition: "transform var(--m-base) ease", flexShrink: 0, opacity: hasVisibleEvents ? 1 : 0.4 }}><polyline points="3,1 7,5 3,9" /></svg>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={sec.color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 3px ${sec.color}44)` }}>{sec.icon}</svg>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -656,7 +656,7 @@ export default function UsnAnalysisModal() {
                 fontWeight: 600,
                 padding: "5px 9px",
                 borderRadius: 8,
-                fontFamily: "-apple-system, sans-serif",
+                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif',
                 flexShrink: 0,
               }}
               title={showSuppressed ? "Hide likely-benign suppressed rows" : "Reveal suppressed rows for audit"}
@@ -796,7 +796,7 @@ export default function UsnAnalysisModal() {
               </div>
             )}
             {/* Column header — opaque sticky */}
-            <div style={{ display: "flex", alignItems: "center", gap: 0, padding: "0 10px", fontSize: 9, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", borderBottom: `1px solid ${th.border}30`, fontFamily: "-apple-system, sans-serif", background: th.modalBg || th.panelBg, position: "sticky", top: 0, zIndex: 2 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 0, padding: "0 10px", fontSize: 9, fontWeight: 700, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", borderBottom: `1px solid ${th.border}30`, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', background: th.modalBg || th.panelBg, position: "sticky", top: 0, zIndex: 2 }}>
               {/* Select-all checkbox */}
               <div onClick={toggleAll} style={{ width: 26, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "6px 0", cursor: "pointer" }}>
                 <div style={{ width: 12, height: 12, borderRadius: 3, background: allSelected ? sec.color : "transparent", border: `1.5px solid ${allSelected ? sec.color : th.border}66`, display: "flex", alignItems: "center", justifyContent: "center", transition: "all var(--m-base)" }}>
@@ -881,8 +881,8 @@ export default function UsnAnalysisModal() {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={th.accent} strokeWidth="1.8" strokeLinecap="round"><rect x="3" y="3" width="18" height="18" rx="2" fill={(th.accent) + "18"}/><path d="M7 7h10M7 11h10M7 15h6"/></svg>
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: "-apple-system, sans-serif", letterSpacing: "-0.01em" }}>USN Journal Analysis</h3>
-              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: "-apple-system, sans-serif" }}>Analyze file system activity within a time window</p>
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', letterSpacing: "-0.01em" }}>USN Journal Analysis</h3>
+              <p style={{ margin: "2px 0 0", color: th.textMuted, fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Analyze file system activity within a time window</p>
             </div>
           </div>
           <button onClick={() => setModal(null)} style={{ background: `${th.border}22`, border: `1px solid ${th.border}33`, color: th.textMuted, cursor: "pointer", fontSize: 14, padding: "4px 8px", borderRadius: 6, lineHeight: 1 }}>{"\u2715"}</button>
@@ -923,7 +923,7 @@ export default function UsnAnalysisModal() {
               <div style={ms.fg}>
                 <label style={ms.lb}>Start Time (UTC) — optional</label>
                 <input type="text" value={modal.startTime} onChange={(e) => setModal((p) => ({ ...p, startTime: e.target.value }))} placeholder="Blank = full journal" style={{ ...ms.ip, fontFamily: "'SF Mono',Menlo,monospace" }} autoFocus />
-                <div style={{ fontSize: 9, color: th.textMuted, marginTop: 3, fontFamily: "-apple-system, sans-serif" }}>Leave blank to analyze the whole journal and see where activity is, then narrow.</div>
+                <div style={{ fontSize: 9, color: th.textMuted, marginTop: 3, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Leave blank to analyze the whole journal and see where activity is, then narrow.</div>
               </div>
               <div style={ms.fg}>
                 <label style={ms.lb}>End Time (UTC) — optional</label>
@@ -962,7 +962,7 @@ export default function UsnAnalysisModal() {
               <label style={ms.lb}>Analyses to Run</label>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, marginTop: 4 }}>
                 {usnSections.map((sec) => (
-                  <button key={sec.key} onClick={() => toggleAnalysis(sec.key)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 10px", background: modal.analyses[sec.key] ? `${sec.color}12` : "transparent", border: `1px solid ${modal.analyses[sec.key] ? sec.color + "44" : th.border + "44"}`, borderRadius: 6, color: th.text, cursor: "pointer", fontSize: 11, fontFamily: "-apple-system, sans-serif", textAlign: "left", transition: "all var(--m-base)" }}>
+                  <button key={sec.key} onClick={() => toggleAnalysis(sec.key)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 10px", background: modal.analyses[sec.key] ? `${sec.color}12` : "transparent", border: `1px solid ${modal.analyses[sec.key] ? sec.color + "44" : th.border + "44"}`, borderRadius: 6, color: th.text, cursor: "pointer", fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', textAlign: "left", transition: "all var(--m-base)" }}>
                     <div style={{ width: 14, height: 14, borderRadius: 4, flexShrink: 0, background: modal.analyses[sec.key] ? sec.color : "transparent", border: `1.5px solid ${modal.analyses[sec.key] ? sec.color : th.border}`, display: "flex", alignItems: "center", justifyContent: "center", transition: "all var(--m-base)" }}>
                       {modal.analyses[sec.key] && <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="#fff" strokeWidth="1.5"><polyline points="1.5,4 3.5,6 6.5,2" /></svg>}
                     </div>
@@ -979,7 +979,7 @@ export default function UsnAnalysisModal() {
           {phase === "loading" && (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "60px 0", gap: 16 }}>
               <div style={{ width: 40, height: 40, border: `3px solid ${th.border}33`, borderTopColor: th.accent, borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
-              <span style={{ color: th.textMuted, fontSize: 12, fontFamily: "-apple-system, sans-serif" }}>Analyzing USN Journal...</span>
+              <span style={{ color: th.textMuted, fontSize: 12, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Analyzing USN Journal...</span>
             </div>
           )}
 
@@ -994,7 +994,7 @@ export default function UsnAnalysisModal() {
                 { label: "Path Filter", value: data.summary?.pathFilter || "All paths", accent: "#C96B3C" },
               ].map((s) => (
                 <div key={s.label} style={{ padding: "10px 12px", background: `linear-gradient(135deg, ${s.accent}0a, ${th.modalBg}66)`, border: `1px solid ${s.accent}1a`, borderRadius: 10, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", boxShadow: `0 2px 8px ${s.accent}08, 0 0 0 1px rgba(255,255,255,0.02) inset` }}>
-                  <div style={{ fontSize: 9, color: `${s.accent}bb`, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif", marginBottom: 3 }}>{s.label}</div>
+                  <div style={{ fontSize: 9, color: `${s.accent}bb`, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 3 }}>{s.label}</div>
                   <div style={{ fontSize: 13, color: th.text, fontWeight: 600, fontFamily: "'SF Mono',Menlo,monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.value}</div>
                 </div>
               ))}
@@ -1017,7 +1017,7 @@ export default function UsnAnalysisModal() {
                     { l: "Integrity", v: data.summary.coverage.possibleGaps ? "Possible gaps (trimmed/wrapped)" : "Contiguous", warn: data.summary.coverage.possibleGaps },
                   ].map((c) => (
                     <div key={c.l}>
-                      <div style={{ fontSize: 8, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 2, fontFamily: "-apple-system, sans-serif" }}>{c.l}</div>
+                      <div style={{ fontSize: 8, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 2, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{c.l}</div>
                       <div style={{ fontSize: 11, color: c.warn ? th.warning : th.text, fontWeight: 600, fontFamily: "'SF Mono',Menlo,monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.v}</div>
                     </div>
                   ))}
@@ -1030,7 +1030,7 @@ export default function UsnAnalysisModal() {
               <div style={{ marginBottom: 16, padding: "10px 14px", borderRadius: 12, background: `linear-gradient(135deg, ${th.danger}10, ${th.modalBg}88)`, border: `1px solid ${th.danger}22` }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
                   <div style={{ fontSize: 11, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700 }}>True File Activity Volume</div>
-                  <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>full-window counts, system/replication churn excluded {"—"} independent of the truncated tables below</span>
+                  <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>full-window counts, system/replication churn excluded {"—"} independent of the truncated tables below</span>
                   {data.summary.volume.peakDestructivePerMinute >= 100 && <span style={tagPill(`peak ${data.summary.volume.peakDestructivePerMinute.toLocaleString()}/min`, th.danger)}>{"▲"} peak {data.summary.volume.peakDestructivePerMinute.toLocaleString()}/min</span>}
                 </div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -1044,7 +1044,7 @@ export default function UsnAnalysisModal() {
                     ["Security", data.summary.volume.securityChange, "#B85C38"],
                     ["System-driven", data.summary.volume.systemDriven, th.textMuted],
                   ].filter(([, n]) => Number(n) > 0).map(([lbl, n, c]) => (
-                    <span key={lbl} style={{ padding: "3px 9px", borderRadius: 8, background: `${c}18`, border: `1px solid ${c}33`, color: c, fontSize: 11, fontFamily: "-apple-system, sans-serif" }}>{lbl}: <strong style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>{Number(n).toLocaleString()}</strong></span>
+                    <span key={lbl} style={{ padding: "3px 9px", borderRadius: 8, background: `${c}18`, border: `1px solid ${c}33`, color: c, fontSize: 11, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{lbl}: <strong style={{ fontFamily: "'SF Mono',Menlo,monospace" }}>{Number(n).toLocaleString()}</strong></span>
                   ))}
                 </div>
               </div>
@@ -1066,7 +1066,7 @@ export default function UsnAnalysisModal() {
                 <div style={{ marginBottom: 16, padding: "10px 14px", borderRadius: 12, background: `linear-gradient(135deg, ${th.accent}0a, ${th.modalBg}88)`, border: `1px solid ${th.border}33` }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 8, flexWrap: "wrap" }}>
                     <div style={{ fontSize: 11, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700 }}>Activity Timeline (per {gran})</div>
-                    <div style={{ fontSize: 9, color: th.textMuted, display: "flex", gap: 10, fontFamily: "-apple-system, sans-serif" }}>
+                    <div style={{ fontSize: 9, color: th.textMuted, display: "flex", gap: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>
                       <span><span style={{ color: th.danger }}>{"■"}</span> destructive</span>
                       <span><span style={{ color: "#E8A050" }}>{"■"}</span> created</span>
                       <span><span style={{ color: th.textMuted }}>{"■"}</span> other</span>
@@ -1153,7 +1153,7 @@ export default function UsnAnalysisModal() {
                 <div style={{ fontSize: 11, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700, marginBottom: 8 }}>MFT Record Reuse — covert delete + replace ({data.fileReuse.length})</div>
                 <div style={{ display: "grid", gap: 6 }}>
                   {data.fileReuse.slice(0, 8).map((r) => (
-                    <div key={r.entry} style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", display: "flex", gap: 8, alignItems: "baseline" }}>
+                    <div key={r.entry} style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", gap: 8, alignItems: "baseline" }}>
                       <span style={{ fontFamily: "'SF Mono',Menlo,monospace", color: th.textMuted, flexShrink: 0 }}>#{r.entry}</span>
                       {r.hasExecutable && <span style={tagPill("exe", th.danger)}>exe</span>}
                       <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{(r.generations || []).map((g) => g.name).filter(Boolean).join("  →  ") || r.summary}</span>
@@ -1170,7 +1170,7 @@ export default function UsnAnalysisModal() {
                 <div style={{ fontSize: 11, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700, marginBottom: 8 }}>Masqueraded Payloads ({data.masquerade.length})</div>
                 <div style={{ display: "grid", gap: 6 }}>
                   {data.masquerade.slice(0, 8).map((m, i) => (
-                    <div key={`${m.parent}\\${m.name}:${i}`} style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", display: "flex", gap: 8, alignItems: "baseline", minWidth: 0 }}>
+                    <div key={`${m.parent}\\${m.name}:${i}`} style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", gap: 8, alignItems: "baseline", minWidth: 0 }}>
                       {(m.reasons || []).map((r) => <span key={r} style={tagPill(r, th.danger)}>{r}</span>)}
                       <span style={{ fontFamily: "'SF Mono',Menlo,monospace", color: th.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.name}</span>
                       <span style={{ color: th.textMuted, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>{m.parent}</span>
@@ -1187,7 +1187,7 @@ export default function UsnAnalysisModal() {
                 <div style={{ fontSize: 11, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700, marginBottom: 8 }}>Self-Deleting Executables ({data.selfDeleted.length})</div>
                 <div style={{ display: "grid", gap: 6 }}>
                   {data.selfDeleted.slice(0, 8).map((s, i) => (
-                    <div key={`${s.entry}:${s.seq}:${i}`} style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", display: "flex", gap: 8, alignItems: "baseline", minWidth: 0 }}>
+                    <div key={`${s.entry}:${s.seq}:${i}`} style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", gap: 8, alignItems: "baseline", minWidth: 0 }}>
                       {s.immediate && <span style={tagPill("immediate", th.danger)}>immediate</span>}
                       <span style={{ fontFamily: "'SF Mono',Menlo,monospace", color: th.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</span>
                       <span style={{ color: th.textMuted, flexShrink: 0 }}>{s.lifetimeMin != null ? `lived ${s.lifetimeMin}m` : ""}</span>
@@ -1205,7 +1205,7 @@ export default function UsnAnalysisModal() {
                 <div style={{ fontSize: 11, color: th.textMuted, textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700, marginBottom: 8 }}>ADS / Stream Removal on Payloads ({data.motwStripped.length})</div>
                 <div style={{ display: "grid", gap: 6 }}>
                   {data.motwStripped.slice(0, 8).map((m, i) => (
-                    <div key={`${m.parent}\\${m.file}:${i}`} style={{ fontSize: 10, color: th.textDim, fontFamily: "-apple-system, sans-serif", display: "flex", gap: 8, alignItems: "baseline", minWidth: 0 }}>
+                    <div key={`${m.parent}\\${m.file}:${i}`} style={{ fontSize: 10, color: th.textDim, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', display: "flex", gap: 8, alignItems: "baseline", minWidth: 0 }}>
                       <span style={tagPill(m.isZoneId ? "Zone.Id removed" : "stream removed", "#B85C38")}>{m.isZoneId ? "Zone.Id removed" : "stream removed"}</span>
                       <span style={{ fontFamily: "'SF Mono',Menlo,monospace", color: th.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.file}</span>
                       <span style={{ color: th.textMuted, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>{m.parent}</span>
@@ -1227,7 +1227,7 @@ export default function UsnAnalysisModal() {
                   { label: "Downloaded", value: data.correlation.downloaded.toLocaleString(), accent: "#D4956A", sub: "Zone.Identifier" },
                 ].map((s) => (
                   <div key={s.label} style={{ padding: "10px 12px", background: `linear-gradient(135deg, ${s.accent}0a, ${th.modalBg}66)`, border: `1px solid ${s.accent}1a`, borderRadius: 10, backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", boxShadow: `0 2px 8px ${s.accent}08, 0 0 0 1px rgba(255,255,255,0.02) inset` }}>
-                    <div style={{ fontSize: 9, color: `${s.accent}bb`, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif", marginBottom: 3 }}>{s.label}</div>
+                    <div style={{ fontSize: 9, color: `${s.accent}bb`, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', marginBottom: 3 }}>{s.label}</div>
                     <div style={{ fontSize: 15, color: th.text, fontWeight: 700, fontFamily: "'SF Mono',Menlo,monospace" }}>{s.value}</div>
                     <div style={{ fontSize: 8, color: th.textMuted, marginTop: 1 }}>{s.sub}</div>
                   </div>
@@ -1241,7 +1241,7 @@ export default function UsnAnalysisModal() {
                   {(usnScopeDir || usnSiblingDir || usnFocusEntry || timelineIncidentKey) && <button onClick={clearUsnFocus} style={{ ...ms.bs, padding: "4px 8px", fontSize: 10 }}>Clear Focus</button>}
                 </div>
                 <div style={{ display: "grid", gap: 5 }}>
-                  {(data.narrative || []).map((line, i) => <div key={i} style={{ fontSize: 12, color: th.text, fontFamily: "-apple-system, sans-serif" }}>{"\u2022"} {line}</div>)}
+                  {(data.narrative || []).map((line, i) => <div key={i} style={{ fontSize: 12, color: th.text, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>{"\u2022"} {line}</div>)}
                 </div>
                 {(usnScopeDir || usnSiblingDir || usnFocusEntry || timelineIncidentKey) && (
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
@@ -1530,7 +1530,7 @@ export default function UsnAnalysisModal() {
                 </div>
                 <div style={{ display: "grid", gap: 3, maxHeight: 240, overflow: "auto" }}>
                   {focusedLifecycle.slice(0, 200).map((ev, i) => (
-                    <div key={ev.key || i} style={{ display: "flex", gap: 8, alignItems: "baseline", fontSize: 10, fontFamily: "-apple-system, sans-serif", borderLeft: `2px solid ${th.accent}44`, paddingLeft: 8, paddingBottom: 1 }}>
+                    <div key={ev.key || i} style={{ display: "flex", gap: 8, alignItems: "baseline", fontSize: 10, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', borderLeft: `2px solid ${th.accent}44`, paddingLeft: 8, paddingBottom: 1 }}>
                       <span style={{ color: th.textDim, fontFamily: "'SF Mono',Menlo,monospace", fontSize: 9, flexShrink: 0, width: 132 }}>{(ev.timestamp || "").slice(0, 19)}</span>
                       <span style={{ color: th.accent, flexShrink: 0, minWidth: 92, fontWeight: 600 }}>{ev.reasonLabel || "Activity"}</span>
                       <span style={{ color: th.text, fontFamily: "'SF Mono',Menlo,monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 240 }}>{ev.displayName || ev.name || ""}</span>
@@ -1554,13 +1554,13 @@ export default function UsnAnalysisModal() {
                   const active = modal.usnTriageFilter === chip.key;
                   return (
                     <button key={chip.key} onClick={() => setModal((p) => p?.type === "usnAnalysis" ? { ...p, usnTriageFilter: active ? "" : chip.key } : p)}
-                      style={{ padding: "3px 10px", borderRadius: 999, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, sans-serif", background: active ? chip.color : `${chip.color}14`, color: active ? "#fff" : chip.color, border: `1px solid ${chip.color}${active ? "" : "44"}`, fontWeight: active ? 700 : 500 }}>
+                      style={{ padding: "3px 10px", borderRadius: 999, fontSize: 10, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', background: active ? chip.color : `${chip.color}14`, color: active ? "#fff" : chip.color, border: `1px solid ${chip.color}${active ? "" : "44"}`, fontWeight: active ? 700 : 500 }}>
                       {chip.label} ({Number(chip.count || 0).toLocaleString()})
                     </button>
                   );
                 })}
                 {modal.usnTriageFilter && <button onClick={() => setModal((p) => p?.type === "usnAnalysis" ? { ...p, usnTriageFilter: "" } : p)} style={{ ...ms.bs, padding: "3px 8px", fontSize: 9 }}>Clear</button>}
-                {modal.usnTriageFilter && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: "-apple-system, sans-serif" }}>Showing only {modal.usnTriageFilter} files across all sections below</span>}
+                {modal.usnTriageFilter && <span style={{ fontSize: 9, color: th.textMuted, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Showing only {modal.usnTriageFilter} files across all sections below</span>}
               </div>
             )}
 
@@ -1622,7 +1622,7 @@ export default function UsnAnalysisModal() {
                         document.addEventListener("mouseup", onUp);
                       }}>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={fdSec?.color || th.accent} strokeWidth="1.8" strokeLinecap="round"><polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"/></svg>
-                      <span style={{ color: th.textDim, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "-apple-system, sans-serif", flex: 1 }}>Filter {"\u2014"} {(getColumns(fd.secKey).find((c) => c.key === fd.colKey)?.label) || fd.colKey}</span>
+                      <span style={{ color: th.textDim, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif', flex: 1 }}>Filter {"\u2014"} {(getColumns(fd.secKey).find((c) => c.key === fd.colKey)?.label) || fd.colKey}</span>
                       <button onClick={() => setUsnFd(null)} style={{ background: "none", border: "none", color: th.textMuted, cursor: "pointer", fontSize: 13, padding: "0 2px", lineHeight: 1 }}>{"\u2715"}</button>
                     </div>
                     {/* Search input */}
@@ -1634,9 +1634,9 @@ export default function UsnAnalysisModal() {
                     {/* Select All / Clear */}
                     <div style={{ display: "flex", gap: 4, padding: "2px 8px 4px", flexShrink: 0, alignItems: "center" }}>
                       <button onClick={() => setUsnFd((p) => p ? { ...p, selected: new Set(fdValues.map((v) => v.val)) } : p)}
-                        style={{ padding: "2px 7px", background: "none", border: `1px solid ${th.border}44`, borderRadius: 4, color: th.textDim, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Select All</button>
+                        style={{ padding: "2px 7px", background: "none", border: `1px solid ${th.border}44`, borderRadius: 4, color: th.textDim, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Select All</button>
                       <button onClick={() => setUsnFd((p) => p ? { ...p, selected: new Set() } : p)}
-                        style={{ padding: "2px 7px", background: "none", border: `1px solid ${th.border}44`, borderRadius: 4, color: th.textDim, fontSize: 9, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Clear</button>
+                        style={{ padding: "2px 7px", background: "none", border: `1px solid ${th.border}44`, borderRadius: 4, color: th.textDim, fontSize: 9, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Clear</button>
                       <span style={{ flex: 1 }} />
                       <span style={{ color: th.textMuted, fontSize: 9 }}>{fdValues.length} values</span>
                     </div>
@@ -1680,8 +1680,8 @@ export default function UsnAnalysisModal() {
                           return { ...p, usnCheckboxFilters: newF };
                         });
                         setUsnFd(null);
-                      }} style={{ padding: "3px 10px", background: "none", border: `1px solid ${th.border}44`, borderRadius: 6, color: th.textDim, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Reset</button>
-                      <button onClick={() => setUsnFd(null)} style={{ padding: "3px 10px", background: "none", border: `1px solid ${th.border}44`, borderRadius: 6, color: th.textDim, fontSize: 10, cursor: "pointer", fontFamily: "-apple-system, sans-serif" }}>Cancel</button>
+                      }} style={{ padding: "3px 10px", background: "none", border: `1px solid ${th.border}44`, borderRadius: 6, color: th.textDim, fontSize: 10, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Reset</button>
+                      <button onClick={() => setUsnFd(null)} style={{ padding: "3px 10px", background: "none", border: `1px solid ${th.border}44`, borderRadius: 6, color: th.textDim, fontSize: 10, cursor: "pointer", fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Cancel</button>
                       <button onClick={() => {
                         // Apply — save selected values as filter, then close
                         const selSet = usnFd?.selected;
@@ -1699,7 +1699,7 @@ export default function UsnAnalysisModal() {
                           return { ...p, usnCheckboxFilters: newF, usnSelected: { ...p.usnSelected, [fd.secKey]: new Set() } };
                         });
                         setUsnFd(null);
-                      }} style={{ padding: "3px 12px", background: fdSec?.color || th.accent, color: "#fff", border: "none", borderRadius: 6, fontSize: 10, cursor: "pointer", fontWeight: 600, fontFamily: "-apple-system, sans-serif" }}>Apply</button>
+                      }} style={{ padding: "3px 12px", background: fdSec?.color || th.accent, color: "#fff", border: "none", borderRadius: 6, fontSize: 10, cursor: "pointer", fontWeight: 600, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Variable", Cantarell, Roboto, sans-serif' }}>Apply</button>
                     </div>
                   </div>
                 </>
