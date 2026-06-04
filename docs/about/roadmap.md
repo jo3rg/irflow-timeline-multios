@@ -19,7 +19,7 @@ This page outlines the planned direction for IRFlow Timeline. Priorities may shi
 ## Planned
 
 ### Cross-Platform Support
-- **Windows** installer (NSIS `.exe` + portable) to make IRFlow Timeline fully cross-platform
+- ✅ **Windows** installer (NSIS `.exe` + portable, x64 and arm64) — shipped via the [multi-OS fork](https://github.com/jo3rg/irflow-timeline-multios)
 - ✅ **Linux** builds (AppImage + `.deb`, x86_64 and arm64) — shipped in v1.0.6 via the [multi-OS fork](https://github.com/jo3rg/irflow-timeline-multios)
 
 ### Timeline Diffing

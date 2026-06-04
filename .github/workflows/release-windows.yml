@@ -1,0 +1,219 @@
+name: Release Windows
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Don't run two release workflows at once for the same tag.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # windows-latest is a Server 2022 runner with the Visual Studio build tools
+    # and Node 20 preinstalled. Native modules (better-sqlite3) build via
+    # windows-headers-msvc and the prebuilt better-sqlite3 npm binaries include
+    # win32-x64 / win32-arm64, so npmRebuild is enabled here (no manual lipo).
+    runs-on: windows-latest
+    env:
+      IRFLOW_UPDATE_BASE_URL: ${{ vars.IRFLOW_UPDATE_BASE_URL }}
+      IRFLOW_UPDATE_CHANNEL: ${{ vars.IRFLOW_UPDATE_CHANNEL }}
+      IRFLOW_UPDATE_BUCKET: ${{ vars.IRFLOW_UPDATE_BUCKET }}
+      IRFLOW_UPDATE_PREFIX: ${{ vars.IRFLOW_UPDATE_PREFIX }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      AWS_DEFAULT_REGION: ${{ vars.AWS_REGION }}
+      AWS_ENDPOINT_URL_S3: ${{ vars.AWS_ENDPOINT_URL_S3 }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      # Code-signing certificate (optional — see electron-builder.config.cjs).
+      # If both are set, electron-builder will sign the resulting .exe and
+      # .msi with the provided PFX; the SmartScreen "Unknown publisher"
+      # warning goes away for end users.
+      CSC_LINK: ${{ secrets.CSC_LINK }}
+      CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Python (for node-gyp / native module compilation)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate release configuration
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $missing = @()
+          foreach ($var in @(
+            "IRFLOW_UPDATE_BASE_URL",
+            "IRFLOW_UPDATE_BUCKET",
+            "AWS_REGION",
+            "AWS_ACCESS_KEY_ID",
+            "AWS_SECRET_ACCESS_KEY"
+          )) {
+            if (-not (Test-Path "env:$var") -or [string]::IsNullOrEmpty((Get-Item "env:$var").Value)) {
+              $missing += $var
+            }
+          }
+          if ($missing.Count -gt 0) {
+            Write-Error "Missing required GitHub variables/secrets: $($missing -join ', ')"
+            exit 1
+          }
+
+          $pkgVersion = (node -p "require('./package.json').version")
+          $expectedTag = "v$pkgVersion"
+          if ($env:GITHUB_REF_NAME -ne $expectedTag) {
+            Write-Error "Tag $env:GITHUB_REF_NAME does not match package.json version $pkgVersion. Expected $expectedTag."
+            exit 1
+          }
+
+      - name: Install dependencies
+        shell: pwsh
+        run: npm ci
+
+      - name: Bundle external tools (Hayabusa + bmc-tools)
+        # Uses the PowerShell variants of the bundle scripts, which handle
+        # Windows-specific quirks (PROCESSOR_ARCHITECTURE, .exe extension,
+        # `py` vs `python3` probe). On windows-latest pwsh is preinstalled.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          npm run bundle:tools:ps1
+
+          # Fail loudly if the expected artifacts are missing — a silent miss
+          # would ship a tool-less app.
+          if (-not (Test-Path "hayabusa/hayabusa.exe")) { Write-Error "hayabusa.exe missing after bundle"; exit 1 }
+          if (-not (Test-Path "hayabusa/rules"))         { Write-Error "hayabusa rules dir missing after bundle"; exit 1 }
+          if (-not (Test-Path "tools/bmc-tools/bmc-tools.py")) { Write-Error "bmc-tools.py missing after bundle"; exit 1 }
+          Write-Host "Hayabusa binary size: $((Get-Item hayabusa/hayabusa.exe).Length) bytes"
+          $rules = (Get-ChildItem -Recurse hayabusa/rules/sigma -Filter '*.yml' | Measure-Object).Count
+          Write-Host "Bundled Sigma rule count: $rules"
+
+      - name: Build signed Windows release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $env:IRFLOW_UPDATE_CHANNEL = if ($env:IRFLOW_UPDATE_CHANNEL) { $env:IRFLOW_UPDATE_CHANNEL } else { "latest" }
+          # Clean any stale artifacts from prior runs before building.
+          if (Test-Path release) { Remove-Item -Recurse -Force release }
+          npm run build:renderer
+          npx electron-builder --config electron-builder.config.cjs --win --x64
+
+      - name: List built artifacts
+        id: artifacts
+        shell: pwsh
+        run: |
+          Get-ChildItem release | ForEach-Object { Write-Host "  $($_.Name) ($([math]::Round($_.Length / 1MB, 1)) MB)" }
+          $nsis = Get-ChildItem release -Filter "IRFlow-Timeline-*-x64.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          $portable = Get-ChildItem release -Filter "IRFlow-Timeline-*-x64.exe" -ErrorAction SilentlyContinue | Select-Object -Skip 1 | Select-Object -First 1
+          # The NSIS installer and portable .exe share the same filename pattern
+          # (IRFlow-Timeline-VERSION-x64.exe). electron-builder appends -setup
+          # to the portable variant to disambiguate. Use that to pick them apart.
+          $nsis = Get-ChildItem release -Filter "IRFlow-Timeline-*-x64.exe" -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -notlike "*-portable*" } | Select-Object -First 1
+          $portable = Get-ChildItem release -Filter "IRFlow-Timeline-*-portable-x64.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          $yml = Get-ChildItem release -Filter "latest.yml" -ErrorAction SilentlyContinue | Select-Object -First 1
+          "nsis=$($nsis.Name)"        | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding ASCII
+          "portable=$($portable.Name)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding ASCII
+          "yml=$($yml.Name)"          | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding ASCII
+
+      - name: Read CHANGELOG section for this version
+        id: notes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = (node -p "require('./package.json').version")
+          $tag = "v$version"
+          $notesFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
+          $content = Get-Content "CHANGELOG.md" -Raw
+          # Extract the section between the first "## [$tag]" / "## $tag" heading
+          # and the next "##" heading. Falls back to a generic line if not found.
+          $pattern = "(?ms)^##\s+\[?$([regex]::Escape($tag))\]?[^\n]*\n(.*?)(?=^##\s+|\z)"
+          $match = [regex]::Match($content, $pattern)
+          if ($match.Success -and $match.Groups[1].Value.Trim()) {
+            $notes = $match.Groups[1].Value.Trim()
+          } else {
+            Write-Warning "No CHANGELOG.md section for $tag; using generic release notes."
+            $notes = "Automated Windows release for $tag.`n"
+          }
+          Set-Content -Path $notesFile -Value $notes -Encoding UTF8
+          "notes_file=$notesFile" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding ASCII
+
+      - name: Create / update GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = "v$(node -p "require('./package.json').version")"
+          $title = "IRFlow Timeline $tag"
+          $notesFile = "${{ steps.notes.outputs.notes_file }}"
+
+          # Create or UPDATE the release so re-runs refresh the notes too.
+          if (gh release view $tag 2>$null) {
+            gh release edit $tag --title $title --notes-file $notesFile
+          } else {
+            gh release create $tag --title $title --notes-file $notesFile
+          }
+
+          $nsis = "${{ steps.artifacts.outputs.nsis }}"
+          $portable = "${{ steps.artifacts.outputs.portable }}"
+          $yml = "${{ steps.artifacts.outputs.yml }}"
+          foreach ($f in @($nsis, $portable, $yml)) {
+            if ($f -and (Test-Path "release/$f")) {
+              gh release upload $tag "release/$f" --clobber
+            }
+          }
+
+      - name: Publish updater feed to object storage
+        shell: pwsh
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $prefixRaw = if ($env:IRFLOW_UPDATE_PREFIX) { $env:IRFLOW_UPDATE_PREFIX } else { "" }
+          $prefix = $prefixRaw.Trim('/')
+          $destination = "s3://$($env:IRFLOW_UPDATE_BUCKET)"
+          if ($prefix) { $destination = "$destination/$prefix" }
+
+          $nsis = "${{ steps.artifacts.outputs.nsis }}"
+          $portable = "${{ steps.artifacts.outputs.portable }}"
+          $yml = "${{ steps.artifacts.outputs.yml }}"
+
+          function Copy-ToUpdateFeed {
+            param([string]$Source, [string]$Destination, [string]$CacheControl, [string]$ContentType)
+            if (-not (Test-Path $Source)) { return }
+            $args = @("s3", "cp", $Source, $Destination, "--cache-control", $CacheControl)
+            if ($ContentType) { $args += @("--content-type", $ContentType) }
+            if ($env:AWS_ENDPOINT_URL_S3) {
+              aws @args --endpoint-url $env:AWS_ENDPOINT_URL_S3 | Out-Null
+            } else {
+              aws @args | Out-Null
+            }
+          }
+
+          Copy-ToUpdateFeed -Source "release/$nsis"     -Destination "$destination/$nsis"     -CacheControl "public, max-age=3600, immutable"
+          Copy-ToUpdateFeed -Source "release/$portable" -Destination "$destination/$portable" -CacheControl "public, max-age=3600, immutable"
+          Copy-ToUpdateFeed -Source "release/$yml"      -Destination "$destination/$yml"      -CacheControl "no-cache, no-store, must-revalidate" -ContentType "text/yaml"

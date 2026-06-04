@@ -31,7 +31,7 @@ export default defineConfig({
       '@type': 'SoftwareApplication',
       name: 'IRFlow Timeline',
       description: 'High-performance DFIR timeline analysis for macOS, Linux, and Windows. Handles 30GB+ forensic timelines with SQLite-backed virtual scrolling.',
-      operatingSystem: 'macOS, Linux, Windows',
+      operatingSystem: 'macOS 12+, Linux (Ubuntu 20.04+ / Debian 11+ / Arch / Fedora), Windows 10+ / Server 2022',
       applicationCategory: 'SecurityApplication',
       url: 'https://r3nzsec.github.io/irflow-timeline/',
       author: {

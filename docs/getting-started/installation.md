@@ -56,9 +56,41 @@ irflow-timeline
 
 Tested on Ubuntu 20.04+, Debian 11+, Linux Mint, Pop!_OS, and derivatives.
 
-## Windows (planned)
+## Windows
 
-A Windows installer is planned for a future release. For now, IRFlow Timeline runs on macOS and Linux.
+Two distribution formats are provided.
+
+### NSIS installer (per-user, recommended)
+
+1. Download the `IRFlow-Timeline-VERSION-x64.exe` from the [GitHub Releases](https://github.com/jo3rg/irflow-timeline-multios/releases) page
+2. Run the installer — it asks for an install path (no admin / UAC prompt required)
+3. Launch from the Start menu shortcut, or run `irflow-timeline.exe` from the install directory
+4. First launch may show a SmartScreen "Unknown publisher" warning because the
+   binary is not code-signed by default; click **More info → Run anyway** (the
+   release workflow can sign with a code-signing cert via the `CSC_LINK` /
+   `CSC_KEY_PASSWORD` secrets to remove the warning — see
+   [Code Signing](https://www.electron.build/code-signing) for setup)
+
+User data is stored under `%APPDATA%\irflow-timeline\`.
+
+### Portable .exe (no install)
+
+1. Download the `IRFlow-Timeline-VERSION-portable-x64.exe` (note the `-portable-`
+   segment in the filename)
+2. Save it to a folder of your choice (USB stick, network share, jump bag, etc.)
+3. Double-click to run — no installer, no admin, no system changes
+4. The portable build stores its user data next to the .exe (in the same folder),
+   so it leaves no trace on the host. Useful for incident-response work where
+   you don't want to install software on the target machine.
+
+### Windows on ARM64
+
+If you're on a Windows-on-ARM machine (Surface Pro X, Snapdragon X, etc.) both
+the NSIS installer and portable .exe are also published as `arm64` variants.
+The installer picks the right one automatically; for the portable build, just
+download the `*-portable-arm64.exe` artefact.
+
+Tested on Windows 10 21H2+, Windows 11 22H2+, and Windows Server 2022.
 
 ## Build from Source
 
@@ -83,7 +115,14 @@ npm run dist:universal   # macOS: universal (Intel + Apple Silicon) DMG
 npm run dist:linux       # Linux: AppImage + deb for host arch
 npm run dist:appimage    # Linux: AppImage only
 npm run dist:deb         # Linux: deb only
+npm run dist:win         # Windows: NSIS installer + portable .exe
+npm run dist:nsis        # Windows: NSIS installer only
+npm run dist:portable    # Windows: portable .exe only
 ```
+
+**On Windows hosts** the bundler scripts use the PowerShell variants
+(`scripts/*.ps1`) for native execution. The `.sh` versions still work under
+Git Bash / WSL if you prefer them.
 
 Release build commands automatically bundle external analyzer tools used by IRFlow Timeline, including Hayabusa and ANSSI-FR `bmc-tools`.
 

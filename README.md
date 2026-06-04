@@ -3,7 +3,7 @@
 
 https://github.com/user-attachments/assets/d0a94f52-8b2a-4735-bd01-c55e2459f7b4
 
-A high-performance native DFIR timeline analysis tool, originally written for macOS and now ported to Linux (Windows builds planned). Built on Electron + SQLite to handle millions of rows from CSV, TSV, XLSX, EVTX, Plaso, raw `$MFT`, and `$J` (`$UsnJrnl`) files without breaking a sweat.
+A high-performance native DFIR timeline analysis tool, available on macOS, Linux, and Windows. Built on Electron + SQLite to handle millions of rows from CSV, TSV, XLSX, EVTX, Plaso, raw `$MFT`, and `$J` (`$UsnJrnl`) files without breaking a sweat.
 
 Inspired by Eric Zimmerman's Timeline Explorer for Windows.
 
@@ -25,9 +25,10 @@ For the full feature list and documentation, visit the **[IRFlow Timeline Docs](
 **Prerequisites (for developers only):**
 - Node.js 18+
 - `python3` (for `node-gyp` compiling `better-sqlite3`)
-- macOS 11+ (Big Sur or later) **or** a modern Linux distro (Ubuntu 20.04+, Debian 11+, Arch, Fedora, etc.)
+- macOS 12+ (Monterey or later), **or** a modern Linux distro (Ubuntu 20.04+, Debian 11+, Arch, Fedora, etc.), **or** Windows 10+ / Windows Server 2022
 - **macOS:** Xcode CLI tools: `xcode-select --install`
 - **Linux:** standard `dpkg` / `fakeroot` (for the deb target; AppImage doesn't need them) and the usual X11/Wayland libs Electron already ships
+- **Windows:** PowerShell 7+ (`pwsh`) for the native bundle scripts (the `.sh` versions still work under Git Bash / WSL if you prefer them)
 
 ```bash
 git clone https://github.com/jo3rg/irflow-timeline-multios.git   # this fork
@@ -46,9 +47,12 @@ npm run dist:universal   # macOS: universal (Intel + Apple Silicon) DMG
 npm run dist:linux       # Linux: AppImage + deb for host arch
 npm run dist:appimage    # Linux: AppImage only
 npm run dist:deb         # Linux: deb only
+npm run dist:win         # Windows: NSIS installer + portable .exe
+npm run dist:nsis        # Windows: NSIS installer only
+npm run dist:portable    # Windows: portable .exe only
 ```
 
-The interactive `build.sh` wrapper picks the right choices for your host OS (mac menus vs. Linux AppImage/deb menus).
+The interactive `build.sh` wrapper picks the right choices for your host OS (mac menus vs. Linux AppImage/deb menus vs. Windows NSIS/portable menus).
 
 Output in `release/`.
 
