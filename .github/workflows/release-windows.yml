@@ -17,9 +17,12 @@ concurrency:
 jobs:
   release:
     # windows-latest is a Server 2022 runner with the Visual Studio build tools
-    # and Node 20 preinstalled. Native modules (better-sqlite3) build via
-    # windows-headers-msvc and the prebuilt better-sqlite3 npm binaries include
-    # win32-x64 / win32-arm64, so npmRebuild is enabled here (no manual lipo).
+    # preinstalled. We use Node 22 (not the preinstalled Node 20) because
+    # better-sqlite3@12.10.0 dropped the node-v115 ABI prebuild — only
+    # node-v127+ ship prebuilt. The native module is staged by
+    # scripts/ensure-electron-prebuild.cjs (downloads the Electron-ABI tarball
+    # from the better-sqlite3 GitHub release and extracts it to build/Release/),
+    # so no Python + node-gyp rebuild is required at packaging time.
     runs-on: windows-latest
     env:
       IRFLOW_UPDATE_BASE_URL: ${{ vars.IRFLOW_UPDATE_BASE_URL }}
@@ -47,13 +50,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-
-      - name: Install Python (for node-gyp / native module compilation)
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
 
       - name: Validate release configuration
         shell: pwsh
@@ -117,6 +115,13 @@ jobs:
           # Clean any stale artifacts from prior runs before building.
           if (Test-Path release) { Remove-Item -Recurse -Force release }
           npm run build:renderer
+          # Stage the Electron-ABI better-sqlite3 prebuild (downloads from
+          # the WiseLibs GitHub release if not pre-staged in
+          # node_modules/better-sqlite3/prebuilds/). Avoids relying on
+          # @electron/rebuild's prebuild-install (which times out on slow
+          # networks) and on node-gyp + Python + VS Build Tools (which the
+          # GitHub runner does have, but downstream packagers may not).
+          node scripts/ensure-electron-prebuild.cjs
           npx electron-builder --config electron-builder.config.cjs --win --x64
 
       - name: List built artifacts

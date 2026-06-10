@@ -23,18 +23,18 @@ For the full feature list and documentation, visit the **[IRFlow Timeline Docs](
 ## Building from Source
 
 **Prerequisites (for developers only):**
-- Node.js 18+
-- `python3` (for `node-gyp` compiling `better-sqlite3`)
+- Node.js **22+** (better-sqlite3@12.10.0 dropped the Node 20 ABI prebuild; only node-v127+ ship prebuilt)
 - macOS 12+ (Monterey or later), **or** a modern Linux distro (Ubuntu 20.04+, Debian 11+, Arch, Fedora, etc.), **or** Windows 10+ / Windows Server 2022
 - **macOS:** Xcode CLI tools: `xcode-select --install`
 - **Linux:** standard `dpkg` / `fakeroot` (for the deb target; AppImage doesn't need them) and the usual X11/Wayland libs Electron already ships
 - **Windows:** PowerShell 7+ (`pwsh`) for the native bundle scripts (the `.sh` versions still work under Git Bash / WSL if you prefer them)
 
+`python3` / Visual Studio Build Tools are **not** required for routine builds — the `better-sqlite3` native module ships prebuilt for every supported Node and Electron ABI, and the Windows packaging pipeline stages the Electron-ABI prebuild automatically via `scripts/ensure-electron-prebuild.cjs` (it downloads the right tarball from the [WiseLibs/better-sqlite3 releases](https://github.com/WiseLibs/better-sqlite3/releases) and extracts it to `build/Release/`). If you need a fully offline build, drop the matching `.tar.gz` into `node_modules/better-sqlite3/prebuilds/` before packaging and the script will use it instead of hitting GitHub.
+
 ```bash
 git clone https://github.com/jo3rg/irflow-timeline-multios.git   # this fork
 cd irflow-timeline-multios
 npm install
-npx electron-rebuild -f -w better-sqlite3
 
 # Development (hot-reload)
 npm run dev
@@ -53,6 +53,8 @@ npm run dist:portable    # Windows: portable .exe only
 ```
 
 The interactive `build.sh` wrapper picks the right choices for your host OS (mac menus vs. Linux AppImage/deb menus vs. Windows NSIS/portable menus).
+
+**Headless / VM / Windows Server Core:** if Chromium's GPU process can't initialize a real D3D11+ context (VirtualBox 6.x, RDP sessions, Server Core), launch the app with `IRFLOW_DISABLE_HW_ACCEL=1` (or pass `--disable-gpu`) to fall back to software rendering. This is opt-in; the default is hardware acceleration.
 
 Output in `release/`.
 

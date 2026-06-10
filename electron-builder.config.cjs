@@ -79,7 +79,12 @@ const config = {
     // publisher" warning. The user (or release workflow) can supply a cert via
     // CSC_LINK / CSC_KEY_PASSWORD env vars and electron-builder will sign
     // automatically. We don't enforce signing here so dev builds still work.
-    signingHashAlgorithms: ["sha256"],
+    // (Note: signingHashAlgorithms lives under signtoolOptions in
+    // electron-builder >= 24.x; the top-level field still works for now but
+    // emits a deprecation warning on every build.)
+    signtoolOptions: {
+      signingHashAlgorithms: ["sha256"],
+    },
   },
   // NSIS installer config — TOP-LEVEL (sibling of win:/mac:/linux:), not nested
   // inside win:. oneClick=false asks for an install path; perMachine=false makes
