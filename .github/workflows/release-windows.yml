@@ -122,7 +122,11 @@ jobs:
           # networks) and on node-gyp + Python + VS Build Tools (which the
           # GitHub runner does have, but downstream packagers may not).
           node scripts/ensure-electron-prebuild.cjs
-          npx electron-builder --config electron-builder.config.cjs --win --x64
+          # --config.npmRebuild=false skips @electron/rebuild's always-rebuild
+          # behaviour. The prebuild we just staged already matches the
+          # Electron ABI, so the rebuild would only do a redundant node-gyp
+          # round-trip (or fail outright on hosts without Python + MSVC).
+          npx electron-builder --config electron-builder.config.cjs --win --x64 --config.npmRebuild=false
 
       - name: List built artifacts
         id: artifacts
