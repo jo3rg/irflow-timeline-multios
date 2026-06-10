@@ -1,5 +1,7 @@
-const { notarize } = require("@electron/notarize");
-
+// @electron/notarize v3+ is ESM-only. electron-builder loads afterSign as a
+// CJS module, so a static `require()` of an ESM module throws
+// "require() of ES Module ... not supported". Dynamic import() works in CJS
+// and returns a promise, which we await once at the top of the function.
 exports.default = async function notarizing(context) {
   const { electronPlatformName, appOutDir } = context;
   if (electronPlatformName !== "darwin") return;
@@ -20,6 +22,7 @@ exports.default = async function notarizing(context) {
 
   console.log("Notarizing application...");
 
+  const { notarize } = await import("@electron/notarize");
   await notarize({
     appBundleId: "com.dfir.irflow-timeline",
     appPath: `${appOutDir}/${appName}.app`,

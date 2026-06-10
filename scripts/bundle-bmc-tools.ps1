@@ -24,15 +24,53 @@ if (-not $RepoUrl) { $RepoUrl = "https://github.com/anssi-fr/bmc-tools.git" }
 
 Write-Host "==> Bundling bmc-tools from $RepoUrl ($Ref)"
 
+# Fetch the bmc-tools source as a tarball from GitHub's codeload endpoint.
+# This works for branches, tags, and commit SHAs without requiring a local
+# `git` install (which a fresh Windows machine may not have). The .sh
+# variant in scripts/bundle-bmc-tools.sh still uses `git clone` because
+# macOS/Linux dev hosts have git out of the box; on Windows, we fall back
+# to a tarball here.
+#
+# URL pattern: https://codeload.github.com/<owner>/<repo>/tar.gz/<ref>
+# Resolves to the same tree the .sh version would checkout.
+$RepoPath = $RepoUrl -replace '^https?://github\.com/', '' -replace '\.git$', ''
+$TarballUrl = "https://codeload.github.com/$RepoPath/tar.gz/$Ref"
+
 New-Item -ItemType Directory -Path $TempDir -Force | Out-Null
 try {
   Push-Location $TempDir
-  git clone --depth 1 $RepoUrl bmc-tools 2>&1 | Out-Null
-  if ($Ref -ne "master" -and $Ref -ne "HEAD") {
-    git fetch --depth 1 origin $Ref 2>&1 | Out-Null
-    git checkout --detach FETCH_HEAD 2>&1 | Out-Null
+  $TarballPath = Join-Path $TempDir "bmc-tools.tar.gz"
+  Write-Host "==> Downloading $TarballUrl"
+  try {
+    Invoke-WebRequest -Uri $TarballUrl -OutFile $TarballPath -UseBasicParsing
+  } catch {
+    Write-Error "Tarball download failed: $_"
+    exit 1
   }
-  $Commit = (git rev-parse HEAD).Trim()
+  # tar.exe is built into Windows 10 1803+ so no extra tooling needed.
+  & tar.exe -xzf $TarballPath 2>&1 | Out-Null
+  Remove-Item -Force $TarballPath
+  # The tarball extracts into a single top-level dir named "<repo>-<ref>".
+  # Find it dynamically instead of assuming the exact name (which depends on
+  # whether $Ref is a branch, tag, or SHA — tags and SHAs use the bare ref,
+  # but codeload normalises some characters).
+  $ExtractedRoot = Get-ChildItem -Directory -Path $TempDir | Select-Object -First 1
+  if (-not $ExtractedRoot) {
+    Write-Error "Tarball did not produce a top-level directory"
+    exit 1
+  }
+  Push-Location $ExtractedRoot.FullName
+  # When a SHA is passed as $Ref, codeload returns that exact commit, so
+  # $Ref IS the commit hash. For branches/tags it's the ref name; we record
+  # it verbatim (the .bmc-tools-source.json consumers treat both as opaque
+  # identifiers that can be re-resolved via the same codeload URL).
+  $Commit = $Ref
+  # GitHub's codeload endpoint serves a tarball for any ref the underlying
+  # git repo knows about (branches, tags, commit SHAs). For repos without
+  # tags (like anssi-fr/bmc-tools, which only has a `master` branch), only
+  # branch / SHA refs work. If the user passes an unknown ref the download
+  # above will 404; we leave the error to surface from Invoke-WebRequest
+  # so the user can see which URL failed.
 
   if (-not (Test-Path "bmc-tools.py")) {
     Write-Error "bmc-tools.py was not found in $RepoUrl at $Commit"
@@ -68,6 +106,7 @@ try {
   Set-Content -Path (Join-Path $DestDir ".bmc-tools-source.json") -Value $SourceJson -Encoding UTF8
   Set-Content -Path (Join-Path $DestDir ".bmc-tools-version") -Value $(if ($VersionLine) { $VersionLine } else { "unknown" }) -NoNewline -Encoding ASCII
 } finally {
+  Pop-Location
   Pop-Location
   Remove-Item -Recurse -Force $TempDir
 }

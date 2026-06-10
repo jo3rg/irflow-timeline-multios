@@ -25,9 +25,11 @@ $DestDir = Join-Path $ProjectRoot "hayabusa"
 
 # --- platform detection ---
 # Windows is the only platform targeted by this script (Linux/macOS use the
-# .sh variant). uname isn't available on Windows out of the box, so we infer
-# from $IsWindows / $env:OS. arch is read from $env:PROCESSOR_ARCHITECTURE.
-$IsWindows = $true
+# .sh variant). uname isn't available on Windows out of the box, so we read
+# arch from $env:PROCESSOR_ARCHITECTURE. NOTE: do not assign to $IsWindows —
+# it's a read-only automatic variable in PowerShell 7+ and any assignment
+# raises "Cannot overwrite variable IsWindows because it is read-only or
+# constant", aborting the script.
 $Arch = switch ($env:PROCESSOR_ARCHITECTURE) {
   "AMD64"  { "x86_64" }
   "ARM64"  { "arm64"  }

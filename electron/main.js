@@ -18,6 +18,16 @@ const { createUpdateController } = require("./updater");
 const { JobManager } = require("./jobs/job-manager");
 const { resolveTempDir } = require("./utils/temp-dir");
 
+// Opt-in GPU/CPU rendering mode for headless/VM/server scenarios.
+// In VirtualBox 6.x, Windows Server Core, or RDP sessions without a real
+// D3D11+ driver, Chromium's GPU process fails to init the GLES3 context and
+// crashes the renderer. Set IRFLOW_DISABLE_HW_ACCEL=1 (or pass the
+// --disable-gpu switch) to fall back to software rendering. Default is HW
+// acceleration (no behavior change for normal desktops).
+if (process.env.IRFLOW_DISABLE_HW_ACCEL === "1" || app.commandLine.hasSwitch("disable-gpu")) {
+  app.disableHardwareAcceleration();
+}
+
 // Raise V8 heap limit to 16GB — needed for importing large forensic images (20GB+)
 // app.commandLine.appendSwitch only affects renderer processes; for the main process
 // (where parsing runs), we must set the flag via v8 directly.
